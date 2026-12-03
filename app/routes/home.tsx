@@ -1,5 +1,6 @@
 import type { Route } from "./+types/home";
 import { HeroSection } from "../components/home/HeroSection";
+import { ImpactGrowthSection } from "../components/home/ImpactGrowthSection";
 import { Navbar } from "../components/layout/Navbar";
 
 export function meta({}: Route.MetaArgs) {
@@ -19,6 +20,7 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
+        <ImpactGrowthSection />
       </main>
     </>
   );
