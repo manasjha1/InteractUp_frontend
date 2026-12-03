@@ -1,13 +1,25 @@
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import { HeroSection } from "../components/home/HeroSection";
+import { Navbar } from "../components/layout/Navbar";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "InteractUp — Discover your potential" },
+    {
+      name: "description",
+      content:
+        "Build skills, explore opportunities and connect with people who help you create meaningful impact.",
+    },
   ];
 }
 
 export default function Home() {
-  return <Welcome />;
+  return (
+    <>
+      <Navbar />
+      <main>
+        <HeroSection />
+      </main>
+    </>
+  );
 }
