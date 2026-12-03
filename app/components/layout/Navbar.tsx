@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Hexagon, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { PrimaryButton } from "../ui/Button";
+import { Button } from "../ui/Button";
 
 // These paths are temporary placeholders until the destination routes are implemented.
 export const navigationItems = [
@@ -74,13 +74,12 @@ export function MobileNavigation({
               <NavLink href="/login" onClick={onClose}>
                 Log in
               </NavLink>
-              <PrimaryButton
-                href="/register"
+              <Button
                 onClick={onClose}
                 className="min-h-11 flex-1 px-4 text-xs"
               >
                 Join InteractUp <ArrowUpRight size={15} aria-hidden="true" />
-              </PrimaryButton>
+              </Button>
             </div>
           </nav>
         </motion.div>
@@ -141,9 +140,9 @@ export function Navbar() {
 
         <div className="hidden shrink-0 items-center gap-5 xl:flex">
           <NavLink href="/login">Log in</NavLink>
-          <PrimaryButton href="/register" className="min-h-10 px-4 text-xs">
+          <Button className="min-h-10 px-4 text-xs">
             Join InteractUp <ArrowUpRight size={15} aria-hidden="true" />
-          </PrimaryButton>
+          </Button>
         </div>
 
         {/* <button
