@@ -2,7 +2,7 @@ import { ArrowDownRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { HeroVisual } from "./HeroVisual";
-import { PrimaryButton } from "../ui/Button";
+import { Button } from "~/components/ui/Button";
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -55,37 +55,34 @@ export function HeroSection() {
       <div className="hero-container">
         <div className="hero-panel">
           <div className="hero-content">
-            <div
-              data-hero-eyebrow
-              className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#B69AFF]/20 bg-[#7856F5]/9 px-3.5 py-2 text-[10px] font-semibold tracking-[0.19em] text-[#D4C6FF] sm:text-[11px]"
-            >
-              <Sparkles size={13} strokeWidth={1.8} aria-hidden="true" />
-              THE GROWTH NETWORK
-            </div>
-
             <h1 data-hero-title className="hero-title">
               Discover your potential. <span>Create your impact.</span>
             </h1>
 
             <p
               data-hero-copy
-              className="mt-5 max-w-125 text-[15px] leading-7 text-[#C4BED5] sm:text-base sm:leading-[1.8]"
+              className="mt-5 max-w-125 text-[15px] leading-7 text-[#c3c1c9] font-medium sm:text-base sm:leading-[1.8]"
             >
               A space to build skills, explore opportunities, connect with inspiring
               people and turn your ideas into meaningful impact.
             </p>
 
             <div data-hero-actions className="mt-7 flex flex-wrap items-center gap-3">
-              <PrimaryButton href="/register" className="min-h-12 px-5">
+              <Button
+                render={<a href="/register" />}
+                nativeButton={false}
+                className="min-h-12 rounded-[10px] bg-[#7856F5] px-5 font-semibold text-white hover:bg-[#6947dc]"
+              >
                 Join InteractUp <ArrowUpRight size={17} aria-hidden="true" />
-              </PrimaryButton>
-              <PrimaryButton
-                href="/opportunities"
-                variant="secondary"
-                className="min-h-12 px-5"
+              </Button>
+              <Button
+                render={<a href="/opportunities" />}
+                nativeButton={false}
+                variant="ghost"
+                className="min-h-12 rounded-[10px] bg-transparent px-5 font-semibold text-white hover:bg-transparent hover:text-white"
               >
                 Explore opportunities <ArrowDownRight size={16} aria-hidden="true" />
-              </PrimaryButton>
+              </Button>
             </div>
           </div>
 
