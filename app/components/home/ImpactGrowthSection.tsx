@@ -204,7 +204,7 @@ export function ImpactGrowthSection() {
 
 
         <MotionConfig reducedMotion="user">
-          <div className="growth-cards my-10">
+          <div className="growth-cards">
             {growthPillars.map((pillar) => (
               <div
                 className="growth-card-reveal"
@@ -229,7 +229,7 @@ export function ImpactGrowthSection() {
             ))}
           </div>
         </MotionConfig>
-        <ul className="impact-highlights border-y border-border w-full" aria-label="InteractUp highlights">
+        <ul className="impact-highlights" aria-label="InteractUp highlights">
           {impactHighlights.map((highlight) => (
             <li className="impact-highlight" data-impact-stat key={highlight.value}>
               <span className="impact-highlight-value ">{highlight.value}</span>
