@@ -1916,3 +1916,99 @@ button:focus-visible {
     border-top: 1px solid #dedede;
   }
 }
+
+.impact-section {
+  --impact-card-violet: #7652ed;
+  --impact-card-lilac: #b457ee;
+  --impact-card-rose: #f64b98;
+}
+
+.impact-section .growth-card {
+  background: linear-gradient(
+    110deg,
+    var(--impact-card-lilac) 0%,
+    var(--impact-card-rose) 100%
+  );
+}
+
+.impact-section .pillar-visual-voice {
+  background:
+    radial-gradient(circle at 78% 40%, rgb(118 82 237 / 16%), transparent 48%),
+    linear-gradient(135deg, #fcfaff, #f0ebff);
+}
+
+.impact-section .voice-orbit,
+.impact-section .voice-orbit::before,
+.impact-section .voice-orbit::after {
+  border-color: rgb(118 82 237 / 18%);
+}
+
+.impact-section .voice-mic {
+  background: linear-gradient(145deg, #8864f5, #6843e1);
+}
+
+.impact-section .voice-wave span {
+  background: linear-gradient(180deg, #aa8cff, #7049e8);
+}
+
+.impact-section .voice-caption {
+  border-color: rgb(118 82 237 / 16%);
+  color: #6249a4;
+}
+
+.impact-section .pillar-visual-community {
+  background:
+    radial-gradient(circle at 50% 48%, rgb(146 112 248 / 22%), transparent 44%),
+    linear-gradient(135deg, #fbf9ff, #f2edff);
+}
+
+.impact-section .community-connections path {
+  stroke: #bca9ff;
+}
+
+.impact-section .community-node,
+.impact-section .community-hub {
+  border-color: #e0d8ff;
+  color: var(--impact-card-violet);
+}
+
+.impact-section .pillar-visual-growth {
+  background:
+    radial-gradient(
+      circle at 12% 100%,
+      rgb(139 105 246 / 25%),
+      transparent 42%
+    ),
+    linear-gradient(135deg, #fbf9ff, #f0ebff);
+}
+
+.impact-section .growth-journey {
+  border-color: #e4dcff;
+}
+
+.impact-section .growth-journey-heading svg {
+  color: var(--impact-card-violet);
+}
+
+.impact-section .growth-journey-line {
+  background: #e6dfff;
+}
+
+.impact-section .growth-journey-line span {
+  background: linear-gradient(
+    90deg,
+    var(--impact-card-violet),
+    #a98dff 68%,
+    #e6dfff 68%
+  );
+}
+
+.impact-section .growth-step-marker.is-complete,
+.impact-section .growth-step-marker.is-current {
+  border-color: var(--impact-card-violet);
+  background: var(--impact-card-violet);
+}
+
+.impact-section .growth-step-marker.is-current {
+  box-shadow: 0 0 0 4px #eee9ff;
+}
