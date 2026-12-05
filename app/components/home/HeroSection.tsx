@@ -1,4 +1,12 @@
-import { ArrowDownRight, ArrowUpRight, Sparkles, WandSparkles, LoaderCircle, Check, ChevronRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  ChevronRight,
+  Flag,
+  LoaderCircle,
+  Mic2,
+  WandSparkles,
+} from "lucide-react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { HeroVisual } from "./HeroVisual";
@@ -67,7 +75,7 @@ export function HeroSection() {
               your voice from your first 30-second speech to a national stage.
             </p>
 
-            <div data-hero-actions className="mt-7 flex flex-wrap items-center gap-3">
+            <div data-hero-actions className="my-7 flex flex-wrap items-center gap-3">
               <Button
                 render={<a href="/booth" />}
                 nativeButton={false}
@@ -84,7 +92,7 @@ export function HeroSection() {
                 Join free <ArrowUpRight size={16} aria-hidden="true" />
               </Button>
             </div>
-            <div className="hero-social-proof my-10">
+            <div className="hero-social-proof mt-10 md:mt-20 lg:mt-28">
               <div className="hero-social-avatars" aria-hidden="true">
                 <span><img src="/community-avatars/avatar-1.png" alt="" /></span>
                 <span><img src="/community-avatars/avatar-2.png" alt="" /></span>
@@ -93,26 +101,26 @@ export function HeroSection() {
                 <span><img src="/community-avatars/avatar-5.png" alt="" /></span>
               </div>
               <p className="hero-social-proof-label">
-                <strong>100+</strong> Join our happy community
+                <strong>10+</strong> National core community members
               </p>
             </div>
           </div>
 
           <div data-hero-art className="hero-art-wrap">
             <HeroVisual />
+            <div className="hero-floating-prompt" aria-hidden="true">
+              <span className="hero-prompt-avatar"><WandSparkles size={18} /></span>
+              <span className="hero-prompt-copy">
+                <strong>Ready for a quick practice?</strong>
+                <span>Your next 30-second speech starts here.</span>
+              </span>
+              <span className="hero-prompt-state"><span>Start practice</span><ArrowUpRight size={15} /></span>
+              <span className="hero-prompt-progress">
+                <span className="hero-prompt-progress-label"><LoaderCircle size={15} /> Your voice is getting stronger</span>
+                <span className="hero-prompt-progress-track"><i /></span>
+              </span>
+            </div>
           </div>
-          <div className="hero-floating-settings" aria-hidden="true">
-            <span>Voice level <i /></span>
-            <span>Next milestone <i /></span>
-            <div className="hero-settings-track"><b /></div>
-          </div>
-          <div className="hero-floating-prompt" aria-hidden="true">
-            <span className="hero-prompt-avatar">I</span>
-            <span className="hero-prompt-copy">Practise a 30-second speech<br /><b>Build confidence one step at a time</b></span>
-            <span className="hero-prompt-state"><WandSparkles size={16} /> Speaker Booth</span>
-            <span className="hero-prompt-progress"><LoaderCircle size={16} /> Your voice is getting stronger...</span>
-          </div>
-          <div className="hero-floating-label" aria-hidden="true"><Check size={15} /> Start where you are</div>
         </div>
       </div>
     </section>
