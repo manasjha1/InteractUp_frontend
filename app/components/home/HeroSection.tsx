@@ -84,6 +84,18 @@ export function HeroSection() {
                 Join free <ArrowUpRight size={16} aria-hidden="true" />
               </Button>
             </div>
+            <div className="hero-social-proof my-10">
+              <div className="hero-social-avatars" aria-hidden="true">
+                <span><img src="/community-avatars/avatar-1.png" alt="" /></span>
+                <span><img src="/community-avatars/avatar-2.png" alt="" /></span>
+                <span><img src="/community-avatars/avatar-3.png" alt="" /></span>
+                <span><img src="/community-avatars/avatar-4.png" alt="" /></span>
+                <span><img src="/community-avatars/avatar-5.png" alt="" /></span>
+              </div>
+              <p className="hero-social-proof-label">
+                <strong>100+</strong> Join our happy community
+              </p>
+            </div>
           </div>
 
           <div data-hero-art className="hero-art-wrap">
