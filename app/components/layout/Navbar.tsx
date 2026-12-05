@@ -61,7 +61,7 @@ export function MobileNavigation({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="absolute inset-x-0 top-18 border-b border-[#000000]/10 bg-[#F1F1F1]/95 px-6 pb-7 pt-3 text-black shadow-xl backdrop-blur-2xl xl:hidden"
+          className="absolute inset-x-0 top-18 border-b border-[#000000]/10 bg-white/95 px-6 pb-7 pt-3 text-black shadow-xl backdrop-blur-2xl lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {navigationItems.map((item) => (
@@ -71,7 +71,7 @@ export function MobileNavigation({
                 </span>
               </NavLink>
             ))}
-        <div className="mt-5 flex items-center gap-5">
+            <div className="mt-5 flex items-center gap-5">
               <NavLink href="/login" onClick={onClose}>
                 Log in
               </NavLink>
@@ -117,31 +117,30 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${scrolled || menuOpen
-          ? "border-[#000000]/10 bg-white/90 shadow-[0_8px_32px_rgba(0,0,0,0.10)] backdrop-blur-xl"
-        : "border-transparent bg-white/80 backdrop-blur-md"
+      className={`fixed inset-x-0 top-0 z-50 border-b border-black/[0.04] transition-[background-color,border-color,box-shadow] duration-300 ${scrolled || menuOpen
+          ? "bg-white/95 shadow-[0_8px_32px_rgba(0,0,0,0.06)] backdrop-blur-xl"
+        : "bg-white/90 backdrop-blur-md"
         }`}
     >
-      <div className="mx-auto flex h-18 w-[min(100%-40px,1200px)] items-center justify-between gap-4">
+      <div className="mx-auto grid h-[76px] w-[min(100%-40px,1080px)] grid-cols-[1fr_auto_1fr] items-center gap-5">
         <a
           href="/"
           aria-label="InteractUp home"
-          className="flex shrink-0 items-center gap-2.5"
+          className="flex shrink-0 items-center gap-2.5 justify-self-start"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#A252F3] text-white">
-            <Hexagon size={21} strokeWidth={2.2} aria-hidden="true" />
+          <span className="grid h-9 w-9 place-items-center text-[#ED65AD]">
+            <Hexagon size={24} strokeWidth={2.2} aria-hidden="true" />
           </span>
-          <span className="font-display text-[18px] font-bold tracking-[-0.06em] text-black">
+          <span className="font-display text-[18px] font-semibold tracking-[-0.06em] text-black">
             interact<span className="text-[#A252F3]">up</span>
           </span>
         </a>
 
         <DesktopNavigation />
 
-        <div className="hidden shrink-0 items-center gap-5 lg:flex">
-          <NavLink href="/login">Log in</NavLink>
-          <Button className="min-h-10 rounded-full bg-[#A252F3] px-5 text-xs text-white hover:bg-[#8F3CDE]">
+        <div className="hidden shrink-0 justify-self-end lg:block">
+          <Button className="min-h-10 rounded-full bg-gradient-to-r from-[#B951D7] to-[#FF4E88] px-6 text-xs font-semibold text-white shadow-sm hover:brightness-105">
             Join free <ArrowUpRight size={15} aria-hidden="true" />
           </Button>
         </div>
@@ -152,7 +151,7 @@ export function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((isOpen) => !isOpen)}
-          className="grid h-11 w-11 place-items-center rounded-full border border-[#000000]/10 text-black transition-colors hover:bg-[#F1F1F1] lg:hidden"
+          className="col-start-3 grid h-11 w-11 place-items-center justify-self-end rounded-full border border-[#000000]/10 text-black transition-colors hover:bg-[#F1F1F1] lg:hidden"
         >
           {menuOpen ? <X size={19} /> : <Menu size={19} />}
         </button>
