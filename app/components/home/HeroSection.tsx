@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Sparkles, WandSparkles, LoaderCircle, Check } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Sparkles, WandSparkles, LoaderCircle, Check, ChevronRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { HeroVisual } from "./HeroVisual";
@@ -71,17 +71,17 @@ export function HeroSection() {
               <Button
                 render={<a href="/booth" />}
                 nativeButton={false}
-                className="ui-button-primary min-h-12 px-6 font-semibold"
+                className="ui-button-primary min-h-10 px-6 text-xs font-semibold text-white"
               >
-                Try the booth <ArrowUpRight size={17} aria-hidden="true" />
+                Try the booth <ChevronRight size={17} aria-hidden="true" />
               </Button>
               <Button
                 render={<a href="/register" />}
                 nativeButton={false}
                 variant="ghost"
-                className="ui-button-secondary min-h-12 bg-white px-6 font-semibold hover:text-black"
+                className="ui-button-secondary min-h-12 bg-white px-6 font-semibold hover:bg-black hover:text-white"
               >
-                Join free <ArrowDownRight size={16} aria-hidden="true" />
+                Join free <ArrowUpRight size={16} aria-hidden="true" />
               </Button>
             </div>
           </div>
