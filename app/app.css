@@ -259,10 +259,7 @@ button:focus-visible {
 }
 .ui-button-primary {
   border: 2px solid
-    var(
-      --token-d21fe9f9-a350-4e6f-998f-bc71fe1017fc,
-      rgba(255, 255, 255, 0.5)
-    );
+    var(--token-d21fe9f9-a350-4e6f-998f-bc71fe1017fc, rgba(255, 255, 255, 0.5));
   border-radius: 120px;
   background-color: transparent;
   background-image: none;
@@ -294,7 +291,13 @@ button:focus-visible {
   width: min(100%, 530px);
 }
 .hero-art-image {
-  filter: drop-shadow(0 22px 32px rgb(150 90 220 / 12%));
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    #000 44%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(ellipse at center, #000 44%, transparent 100%);
 }
 .hero-floating-settings,
 .hero-floating-prompt,
@@ -813,10 +816,7 @@ button:focus-visible {
 }
 .ui-button-primary {
   border: 2px solid
-    var(
-      --token-d21fe9f9-a350-4e6f-998f-bc71fe1017fc,
-      rgba(255, 255, 255, 0.5)
-    );
+    var(--token-d21fe9f9-a350-4e6f-998f-bc71fe1017fc, rgba(255, 255, 255, 0.5));
   border-radius: 120px;
   background-color: transparent;
   background-image: none;
