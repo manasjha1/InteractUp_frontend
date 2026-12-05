@@ -117,12 +117,12 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b border-black/[0.04] transition-[background-color,border-color,box-shadow] duration-300 ${scrolled || menuOpen
+      className={`fixed inset-x-0 top-0 z-50 border-b border-black/4 transition-[background-color,border-color,box-shadow] duration-300 ${scrolled || menuOpen
           ? "bg-white/95 shadow-[0_8px_32px_rgba(0,0,0,0.06)] backdrop-blur-xl"
         : "bg-white/90 backdrop-blur-md"
         }`}
     >
-      <div className="mx-auto grid h-[76px] w-[min(100%-40px,1080px)] grid-cols-[1fr_auto_1fr] items-center gap-5">
+      <div className="mx-auto grid h-19 w-[min(100%-40px,1080px)] grid-cols-[1fr_auto_1fr] items-center gap-5">
         <a
           href="/"
           aria-label="InteractUp home"
@@ -140,7 +140,7 @@ export function Navbar() {
         <DesktopNavigation />
 
         <div className="hidden shrink-0 justify-self-end lg:block">
-          <Button className="min-h-10 rounded-full bg-gradient-to-r from-[#B951D7] to-[#FF4E88] px-6 text-xs font-semibold text-white shadow-sm hover:brightness-105">
+          <Button className="min-h-10 rounded-full bg-linear-to-r from-[#B951D7] to-[#FF4E88] px-6 text-xs font-semibold text-white shadow-sm hover:brightness-105">
             Join free <ArrowUpRight size={15} aria-hidden="true" />
           </Button>
         </div>
