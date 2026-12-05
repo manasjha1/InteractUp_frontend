@@ -1680,3 +1680,239 @@ button:focus-visible {
     font-size: 9px;
   }
 }
+
+.impact-section {
+  border: 0;
+  background: #f5f5f5;
+  padding-block: clamp(72px, 8vw, 108px);
+}
+
+.impact-container {
+  width: min(100% - 64px, 1080px);
+}
+
+.impact-intro {
+  align-items: start;
+  gap: clamp(36px, 8vw, 112px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(270px, 0.75fr);
+  margin-bottom: 48px;
+}
+
+.impact-eyebrow {
+  margin-bottom: 16px;
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.impact-eyebrow::before {
+  background: #ed65ad;
+}
+
+.impact-title {
+  max-width: 650px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.7rem, 4.4vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.impact-title-accent {
+  background: none;
+  color: inherit;
+}
+
+.impact-description {
+  max-width: 420px;
+  margin-top: 14px;
+  color: #6f6f6f;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.impact-section .growth-cards {
+  gap: 20px;
+  margin: 0 0 44px;
+}
+
+.growth-card-reveal {
+  min-width: 0;
+}
+
+.growth-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 4px 4px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #bb56d7 0%, #ff4d88 100%);
+  box-shadow: none;
+  transition:
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+.growth-card-reveal:nth-child(2) .growth-card {
+  padding-top: 4px;
+  padding-bottom: 12px;
+}
+
+.growth-card:hover {
+  box-shadow: 0 16px 34px rgb(75 44 87 / 12%);
+  filter: saturate(1.05);
+}
+
+.pillar-visual {
+  flex: 0 0 188px;
+  height: 188px;
+  border-radius: 10px 10px 0 0;
+  background-color: #fff;
+}
+
+.growth-card-copy {
+  flex: 1;
+  padding: 20px 20px 18px;
+  border-radius: 0 0 10px 10px;
+  background: #fff;
+}
+
+.growth-card-category {
+  margin-bottom: 8px;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.growth-card h3 {
+  margin-bottom: 8px;
+  color: #171717;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+
+.growth-card-description {
+  color: #737373;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.impact-highlights {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 20px 0;
+  border-top: 1px solid #dedede;
+  border-bottom: 1px solid #dedede;
+  background: transparent;
+}
+
+.impact-highlight {
+  align-items: center;
+  gap: 5px;
+  padding: 8px 18px;
+  text-align: center;
+}
+
+.impact-highlight + .impact-highlight {
+  border-left: 1px solid #dedede;
+}
+
+.impact-highlight-value {
+  color: #171717;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.impact-highlight-label {
+  color: #747474;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .impact-intro {
+    gap: 22px;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.75fr);
+    margin-bottom: 40px;
+  }
+
+  .impact-title {
+    font-size: clamp(2.5rem, 5.2vw, 3.5rem);
+  }
+
+  .growth-card-copy {
+    padding: 18px 15px 16px;
+  }
+
+  .pillar-visual {
+    flex-basis: 164px;
+    height: 164px;
+  }
+}
+
+@media (max-width: 700px) {
+  .impact-section {
+    padding-block: 72px 80px;
+  }
+
+  .impact-container {
+    width: calc(100% - 40px);
+  }
+
+  .impact-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .impact-title {
+    font-size: clamp(2.35rem, 8vw, 3.2rem);
+  }
+
+  .impact-description {
+    margin-top: 0;
+  }
+
+  .impact-section .growth-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .pillar-visual {
+    flex-basis: 178px;
+    height: 178px;
+  }
+
+  .growth-card-copy {
+    padding: 18px 16px 16px;
+  }
+
+  .growth-card h3 {
+    font-size: 1.55rem;
+  }
+
+  .impact-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px 0;
+  }
+
+  .impact-highlight {
+    min-height: 82px;
+    padding: 10px;
+  }
+
+  .impact-highlight:nth-child(3) {
+    border-left: 0;
+  }
+
+  .impact-highlight:nth-child(n + 3) {
+    border-top: 1px solid #dedede;
+  }
+}
