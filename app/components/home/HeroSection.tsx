@@ -56,32 +56,32 @@ export function HeroSection() {
         <div className="hero-panel">
           <div className="hero-content">
             <h1 data-hero-title className="hero-title">
-              Discover your potential. <span>Create your impact.</span>
+              Start nervous. <span>Leave national.</span>
             </h1>
 
             <p
               data-hero-copy
-              className="mt-5 max-w-125 text-[15px] leading-7 text-[#c3c1c9] font-medium sm:text-base sm:leading-[1.8]"
+              className="mt-5 max-w-125 text-[15px] font-medium leading-7 text-[#666] sm:text-base sm:leading-[1.8]"
             >
-              A space to build skills, explore opportunities, connect with inspiring
-              people and turn your ideas into meaningful impact.
+              Practise speaking, find your circle and build the confidence to take
+              your voice from your first 30-second speech to a national stage.
             </p>
 
             <div data-hero-actions className="mt-7 flex flex-wrap items-center gap-3">
               <Button
-                render={<a href="/register" />}
+                render={<a href="/booth" />}
                 nativeButton={false}
-                className="min-h-12 rounded-[10px] bg-[#7856F5] px-5 font-semibold text-white hover:bg-[#6947dc]"
+                className="ui-button-primary min-h-12 px-6 font-semibold"
               >
-                Join InteractUp <ArrowUpRight size={17} aria-hidden="true" />
+                Try the booth <ArrowUpRight size={17} aria-hidden="true" />
               </Button>
               <Button
-                render={<a href="/opportunities" />}
+                render={<a href="/register" />}
                 nativeButton={false}
                 variant="ghost"
-                className="min-h-12 rounded-[10px] bg-transparent px-5 font-semibold text-white hover:bg-transparent hover:text-white"
+                className="ui-button-secondary min-h-12 bg-white px-6 font-semibold hover:text-black"
               >
-                Explore opportunities <ArrowDownRight size={16} aria-hidden="true" />
+                Join free <ArrowDownRight size={16} aria-hidden="true" />
               </Button>
             </div>
           </div>
