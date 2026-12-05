@@ -229,14 +229,6 @@ export function ImpactGrowthSection() {
             ))}
           </div>
         </MotionConfig>
-        <ul className="impact-highlights" aria-label="InteractUp highlights">
-          {impactHighlights.map((highlight) => (
-            <li className="impact-highlight" data-impact-stat key={highlight.value}>
-              <span className="impact-highlight-value ">{highlight.value}</span>
-              <span className="impact-highlight-label">{highlight.label}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
