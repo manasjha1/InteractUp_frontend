@@ -319,6 +319,7 @@ button:focus-visible {
 .hero-art-wrap {
   right: -6%;
   bottom: -2%;
+  z-index: auto;
   width: 58%;
   height: 105%;
   align-items: center;
@@ -326,6 +327,8 @@ button:focus-visible {
   overflow: visible;
 }
 .hero-art {
+  position: relative;
+  z-index: 1;
   width: min(100%, 530px);
 }
 .hero-art-image {
@@ -342,129 +345,265 @@ button:focus-visible {
 .hero-floating-label {
   position: absolute;
   z-index: 4;
-  border: 1px solid rgb(0 0 0 / 7%);
-  border-radius: 16px;
-  background: rgb(255 255 255 / 88%);
-  box-shadow: 0 12px 30px rgb(0 0 0 / 5%);
-  backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / 85%);
+  background: rgb(255 255 255 / 92%);
+  box-shadow:
+    0 24px 60px rgb(64 42 95 / 12%),
+    0 4px 14px rgb(64 42 95 / 6%),
+    inset 0 1px 0 rgb(255 255 255 / 95%);
+  backdrop-filter: blur(18px);
 }
 .hero-floating-settings {
-  top: 52px;
-  right: -14px;
+  top: 34px;
+  right: 8%;
   display: grid;
-  width: 190px;
-  gap: 14px;
-  padding: 16px;
-  color: #999;
-  font-size: 11px;
+  width: 232px;
+  gap: 13px;
+  padding: 15px;
+  border-color: rgb(162 82 243 / 9%);
+  border-radius: 20px;
+  animation: hero-float 7s ease-in-out infinite;
 }
-.hero-floating-settings span {
+.hero-settings-heading,
+.hero-settings-live,
+.hero-settings-metric,
+.hero-settings-milestone {
   display: flex;
   align-items: center;
+}
+.hero-settings-heading {
   justify-content: space-between;
 }
-.hero-floating-settings i {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background: #a252f3;
+.hero-settings-live {
+  gap: 7px;
+  color: #2f2d31;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
-.hero-floating-settings span:nth-child(2) i {
-  background: #ff7a7a;
+.hero-settings-live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #35c58a;
+  box-shadow: 0 0 0 3px rgb(53 197 138 / 12%);
+}
+.hero-settings-sparkle,
+.hero-settings-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  color: #a252f3;
+}
+.hero-settings-sparkle {
+  width: 28px;
+  height: 28px;
+}
+.hero-settings-metric {
+  gap: 0px;
+}
+.hero-settings-icon {
+  width: 34px;
+  height: 34px;
+}
+.hero-settings-copy {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  color: #2c2a2e;
+  font-size: 12px;
+}
+.hero-settings-copy strong {
+  color: #292330;
+  font-size: 12px;
+  font-weight: 700;
+}
+.hero-settings-metric .hero-settings-copy {
+  grid-template-columns: 1fr auto;
+  align-items: start;
+}
+.hero-settings-metric .hero-settings-copy strong {
+  color: #a252f3;
+  font-size: 12px;
 }
 .hero-settings-track {
-  height: 3px;
-  margin: 0 2px;
+  height: 5px;
+  margin-left: 0px;
+  overflow: hidden;
   border-radius: 99px;
-  background: #e8e8e8;
+  background: #f0ebf4;
 }
 .hero-settings-track b {
   display: block;
-  width: 8px;
-  height: 8px;
-  margin-top: -2.5px;
-  margin-left: 38%;
-  border-radius: 50%;
-  background: #bbb;
+  width: 78%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a252f3, #ed65ad);
+}
+.hero-settings-milestone {
+  gap: 9px;
+  padding-top: 11px;
+  border-top: 1px solid #f1edf4;
+}
+.hero-settings-icon-milestone {
+  width: 30px;
+  height: 30px;
+  color: #ec669f;
+  background: #fff0f5;
+}
+.hero-settings-milestone > svg {
+  color: #b6aebe;
 }
 .hero-floating-prompt {
-  right: 5%;
-  bottom: 50px;
+  right: 8%;
+  bottom: 34px;
   display: grid;
-  width: 410px;
-  grid-template-columns: 34px 1fr auto;
+  width: 440px;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  font-size: 11px;
+  gap: 12px;
+  padding: 15px;
+  border-color: rgb(162 82 243 / 10%);
+  border-radius: 20px;
+  animation: hero-float 7s ease-in-out 1.2s infinite;
 }
 .hero-prompt-avatar {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   place-items: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #b951d7, #ff7a7a);
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #bd58e4, #ff739e);
   color: #fff;
-  font-weight: 700;
+  box-shadow: 0 6px 16px rgb(190 81 215 / 24%);
 }
 .hero-prompt-copy {
-  color: #555;
-  line-height: 1.6;
+  display: grid;
+  gap: 4px;
 }
-.hero-prompt-copy b {
-  color: #999;
-  font-weight: 500;
+.hero-prompt-copy strong {
+  color: #292330;
+  font-size: 12px;
+  font-weight: 650;
+}
+.hero-prompt-copy span {
+  color: #8b8492;
+  font-size: 10px;
 }
 .hero-prompt-state {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 8px 9px;
-  border: 1px solid #eee;
+  gap: 7px;
+  padding: 9px 11px;
+  border: 1px solid rgb(162 82 243 / 12%);
   border-radius: 99px;
-  color: #222;
+  background: #fbf8ff;
+  color: #7040a0;
+  font-size: 10px;
+  font-weight: 650;
   white-space: nowrap;
+  box-shadow: inset 0 1px 0 #fff;
 }
-.hero-prompt-state svg,
-.hero-prompt-progress svg {
-  color: #ed65ad;
+.hero-prompt-state svg {
+  color: #a252f3;
 }
 .hero-prompt-progress {
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 92px;
+  align-items: center;
+  gap: 12px;
+  padding-top: 11px;
+  border-top: 1px solid #f1edf4;
+}
+.hero-prompt-progress-label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 6px 0;
-  border-top: 1px solid #f2f2f2;
-  color: #c35bb9;
+  gap: 7px;
+  color: #a35aaa;
+  font-size: 10px;
+}
+.hero-prompt-progress-label svg {
+  color: #e76ca9;
+  animation: hero-progress-spin 2.4s linear infinite;
+}
+.hero-prompt-progress-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #f0ebf4;
+}
+.hero-prompt-progress-track i {
+  display: block;
+  width: 64%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ed65ad, #a252f3);
 }
 .hero-floating-label {
-  top: 110px;
-  left: 52%;
+  top: 118px;
+  left: 12%;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 13px;
-  color: #ed65ad;
+  gap: 10px;
+  padding: 11px 15px 11px 11px;
+  border-color: rgb(237 101 173 / 12%);
+  border-radius: 16px;
+  animation: hero-float 6.5s ease-in-out 0.6s infinite;
 }
-.hero-floating-label svg {
-  width: 18px;
-  height: 18px;
+.hero-label-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #fff0f7, #f8edff);
+  color: #e95c9d;
+}
+.hero-floating-label > span:last-child {
+  display: grid;
+  gap: 3px;
+}
+.hero-floating-label strong {
+  color: #49364e;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.hero-floating-label small {
+  color: #a195a7;
+  font-size: 9px;
+  white-space: nowrap;
 }
 .hero-floating-settings,
 .hero-floating-prompt,
 .hero-floating-label {
   pointer-events: none;
 }
+@keyframes hero-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+@keyframes hero-progress-spin {
+  to {
+    rotate: 360deg;
+  }
+}
 
 @media (max-width: 1100px) {
   .hero-floating-settings {
-    right: -3px;
+    right: 4%;
   }
   .hero-floating-prompt {
-    right: 1%;
-    width: 370px;
+    right: 4%;
+    width: min(440px, 100%);
   }
 }
 @media (max-width: 900px) {
@@ -490,17 +629,18 @@ button:focus-visible {
     width: min(100%, 440px);
   }
   .hero-floating-settings {
-    top: 58%;
+    top: 7%;
     right: 1%;
+    width: 220px;
   }
   .hero-floating-prompt {
     right: 8%;
-    bottom: 50px;
-    width: min(410px, 78%);
+    bottom: -8px;
+    width: min(420px, 78%);
   }
   .hero-floating-label {
-    top: 49%;
-    left: 8%;
+    top: 8%;
+    left: 4%;
   }
 }
 @media (max-width: 600px) {
@@ -530,36 +670,46 @@ button:focus-visible {
     width: min(100%, 360px);
   }
   .hero-floating-settings {
-    top: 58%;
-    right: -8px;
-    width: 145px;
+    top: 7%;
+    right: -4px;
+    width: 190px;
+    gap: 9px;
     padding: 12px;
-    font-size: 9px;
   }
   .hero-floating-prompt {
     right: 0;
     bottom: -8px;
     width: min(380px, 100%);
-    grid-template-columns: 30px 1fr;
-    padding: 10px;
-    font-size: 10px;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 9px;
+    padding: 12px;
   }
   .hero-prompt-avatar {
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
   }
   .hero-prompt-state {
     grid-column: 2;
     justify-self: start;
+    padding: 7px 9px;
   }
   .hero-prompt-progress {
     grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
   .hero-floating-label {
-    top: 50%;
-    left: -8px;
-    padding: 10px;
-    font-size: 11px;
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-floating-settings,
+  .hero-floating-prompt,
+  .hero-floating-label,
+  .hero-prompt-progress-label svg {
+    animation: none;
   }
 }
 
@@ -663,9 +813,9 @@ button:focus-visible {
   }
 
   .hero-art-wrap {
-    width: calc(100% + 24px);
-    min-height: unset;
-    margin: 18px -12px -8px;
+    width: 100%;
+    min-height: 310px;
+    margin: 14px auto 0;
   }
 
   .hero-art {
