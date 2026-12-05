@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Sparkles, WandSparkles, LoaderCircle, Check } from "lucide-react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { HeroVisual } from "./HeroVisual";
@@ -89,6 +89,18 @@ export function HeroSection() {
           <div data-hero-art className="hero-art-wrap">
             <HeroVisual />
           </div>
+          <div className="hero-floating-settings" aria-hidden="true">
+            <span>Voice level <i /></span>
+            <span>Next milestone <i /></span>
+            <div className="hero-settings-track"><b /></div>
+          </div>
+          <div className="hero-floating-prompt" aria-hidden="true">
+            <span className="hero-prompt-avatar">I</span>
+            <span className="hero-prompt-copy">Practise a 30-second speech<br /><b>Build confidence one step at a time</b></span>
+            <span className="hero-prompt-state"><WandSparkles size={16} /> Speaker Booth</span>
+            <span className="hero-prompt-progress"><LoaderCircle size={16} /> Your voice is getting stronger...</span>
+          </div>
+          <div className="hero-floating-label" aria-hidden="true"><Check size={15} /> Start where you are</div>
         </div>
       </div>
     </section>
