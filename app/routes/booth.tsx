@@ -346,6 +346,9 @@ export default function Booth() {
                     <span className="booth-prompt-category">
                       {prompt.category}
                     </span>
+                    <p className="booth-prompt-instruction">
+                      Answer this question, try to speak clearly.
+                    </p>
                     <p>{prompt.text}</p>
                   </>
                 ) : (
