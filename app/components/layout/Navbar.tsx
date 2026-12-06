@@ -77,7 +77,7 @@ export function MobileNavigation({
               </NavLink>
               <Button
                 onClick={onClose}
-                className="min-h-11 flex-1 px-4 text-xs"
+                className="ui-button-primary min-h-10 px-6 text-xs font-semibold text-white"
               >
                 Join free <ArrowUpRight size={15} aria-hidden="true" />
               </Button>
