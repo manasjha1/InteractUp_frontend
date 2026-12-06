@@ -2206,6 +2206,15 @@ button:focus-visible {
   line-height: 1.4;
 }
 
+.booth-prompt > .booth-prompt-instruction {
+  margin-top: 10px;
+  color: #6b6870;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
 .booth-prompt > .booth-prompt-placeholder {
   display: grid;
   min-height: 96px;
