@@ -21,8 +21,8 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
-        <UniversityImmersionSection />
         <ImpactGrowthSection />
+        <UniversityImmersionSection />
       </main>
     </>
   );
