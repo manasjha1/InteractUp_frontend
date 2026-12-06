@@ -195,9 +195,7 @@ export function ImpactGrowthSection() {
             </h2>
           </div>
           <p className="impact-description" data-impact-description>
-            InteractUp brings ambitious minds together to build confidence,
-            develop practical skills and create meaningful relationships through
-            shared experiences.
+            InteractUp is built on three core pillars designed to make you more confident, supportive, and happy.
           </p>
         </div>
 
