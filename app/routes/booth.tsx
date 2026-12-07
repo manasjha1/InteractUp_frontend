@@ -59,6 +59,7 @@ const prompts: Prompt[] = [
   },
 ];
 
+const durationOptions = [30, 60, 90, 120] as const;
 const waveformBars = [18, 30, 22, 38, 26, 44, 32, 20, 40, 28, 48, 24, 36, 18, 32, 42, 22, 34, 26, 44, 20, 38, 28, 18];
 
 type SpeechResult = {
@@ -129,13 +130,12 @@ function getDiagnostics(
   };
 }
 
-export function meta({}: Route.MetaArgs) {
+export function meta({ }: Route.MetaArgs) {
   return [
     { title: "Speaker Booth — InteractUp" },
     {
       name: "description",
-      content:
-        "Practice a spontaneous 30-second speech and get an instant speaking scorecard.",
+      content: "Practice a spontaneous speech and get an instant speaking scorecard.",
     },
   ];
 }
@@ -144,6 +144,7 @@ export default function Booth() {
   const [phase, setPhase] = useState<"ready" | "running" | "complete">("ready");
   const [prompt, setPrompt] = useState<Prompt | null>(null);
   const [remainingSeconds, setRemainingSeconds] = useState(30);
+  const [selectedDuration, setSelectedDuration] = useState<number>(30);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [voiceTranscript, setVoiceTranscript] = useState("");
   const [typedTranscript, setTypedTranscript] = useState("");
@@ -152,6 +153,7 @@ export default function Booth() {
   );
   const recognitionRef = useRef<SpeechRecognitionController | null>(null);
   const sessionStartedAtRef = useRef(0);
+  const sessionDurationRef = useRef(30);
   const sessionIsActiveRef = useRef(false);
   const previousPromptIdRef = useRef<string | null>(null);
 
@@ -178,12 +180,13 @@ export default function Booth() {
     if (!sessionIsActiveRef.current) return;
 
     sessionIsActiveRef.current = false;
+    const duration = sessionDurationRef.current;
     const elapsed = Math.min(
-      30,
+      duration,
       Math.floor((Date.now() - sessionStartedAtRef.current) / 1000),
     );
     setElapsedSeconds(elapsed);
-    setRemainingSeconds(30 - elapsed);
+    setRemainingSeconds(duration - elapsed);
     setPhase("complete");
     endSpeechCapture();
   }, [endSpeechCapture]);
@@ -202,7 +205,8 @@ export default function Booth() {
     setVoiceTranscript("");
     setTypedTranscript("");
     setElapsedSeconds(0);
-    setRemainingSeconds(30);
+    sessionDurationRef.current = selectedDuration;
+    setRemainingSeconds(selectedDuration);
     setCaptureMessage(
       "Live voice transcription is not available. Type your speech below instead.",
     );
@@ -260,19 +264,20 @@ export default function Booth() {
         "Could not start voice capture. You can still type your speech below.",
       );
     }
-  }, [endSpeechCapture]);
+  }, [endSpeechCapture, selectedDuration]);
 
   useEffect(() => {
     if (phase !== "running") return;
 
     const intervalId = window.setInterval(() => {
+      const duration = sessionDurationRef.current;
       const elapsed = Math.min(
-        30,
+        duration,
         Math.floor((Date.now() - sessionStartedAtRef.current) / 1000),
       );
       setElapsedSeconds(elapsed);
-      setRemainingSeconds(30 - elapsed);
-      if (elapsed >= 30) finishChallenge();
+      setRemainingSeconds(duration - elapsed);
+      if (elapsed >= duration) finishChallenge();
     }, 250);
 
     return () => window.clearInterval(intervalId);
@@ -298,6 +303,8 @@ export default function Booth() {
     .toString()
     .padStart(2, "0");
   const seconds = (remainingSeconds % 60).toString().padStart(2, "0");
+  const displayedDuration =
+    phase === "running" ? sessionDurationRef.current : selectedDuration;
 
   return (
     <>
@@ -319,7 +326,7 @@ export default function Booth() {
               <span>One take at a time.</span>
             </h1>
             <p>
-              Pick a prompt, speak your mind for 30 seconds, and see how you did.
+              Pick a prompt, speak your mind for your chosen time, and see how you did.
             </p>
           </header>
 
@@ -327,8 +334,13 @@ export default function Booth() {
             <section className="booth-session-card" aria-label="Speech challenge">
               <div className="booth-card-heading">
                 <div>
-                  <p className="booth-card-kicker">30-SECOND CHALLENGE</p>
+                  <p className="booth-card-kicker">
+                    {displayedDuration}-SECOND CHALLENGE
+                  </p>
                   <h2>Your turn to speak</h2>
+                  <p className="text-sm text-gray-500 font-medium">
+                    Answer this question, try to speak clearly.
+                  </p>
                 </div>
                 <span className={`booth-status booth-status-${phase}`}>
                   <i aria-hidden="true" />
@@ -340,15 +352,36 @@ export default function Booth() {
                 </span>
               </div>
 
+              <div className="booth-duration-picker">
+                <p id="booth-duration-label">Choose your time</p>
+                <div role="group" aria-labelledby="booth-duration-label">
+                  {durationOptions.map((duration) => (
+                    <button
+                      aria-pressed={selectedDuration === duration}
+                      className={`booth-duration-option ${
+                        selectedDuration === duration ? "is-selected" : ""
+                      }`}
+                      disabled={phase === "running"}
+                      key={duration}
+                      onClick={() => {
+                        setSelectedDuration(duration);
+                        setRemainingSeconds(duration);
+                      }}
+                      type="button"
+                    >
+                      {duration} sec
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div className="booth-prompt">
                 {prompt ? (
                   <>
                     <span className="booth-prompt-category">
                       {prompt.category}
                     </span>
-                    <p className="booth-prompt-instruction">
-                      Answer this question, try to speak clearly.
-                    </p>
+
                     <p>{prompt.text}</p>
                   </>
                 ) : (
@@ -382,7 +415,7 @@ export default function Booth() {
                 </div>
                 <p>
                   {phase === "running"
-                    ? "Your 30 seconds are on the clock"
+                    ? `Your ${sessionDurationRef.current} seconds are on the clock`
                     : phase === "complete"
                       ? "Challenge finished"
                       : "Ready when you are"}
