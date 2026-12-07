@@ -1,12 +1,14 @@
 import type { Route } from "./+types/home";
 import { HeroSection } from "../components/home/HeroSection";
+import { GoodwillFoundationsSection } from "../components/home/GoodwillFoundationsSection";
 import { ImpactGrowthSection } from "../components/home/ImpactGrowthSection";
 import { UniversityImmersionSection } from "../components/home/UniversityImmersionSection";
 import { BoothPromoSection } from "../components/home/BoothPromoSection";
 import { CircleMatchPromoSection } from "../components/home/CircleMatchPromoSection";
+import { StreakArenaPromoSection } from "../components/home/StreakArenaPromoSection";
 import { Navbar } from "../components/layout/Navbar";
 
-export function meta({}: Route.MetaArgs) {
+export function meta({ }: Route.MetaArgs) {
   return [
     { title: "InteractUp — Discover your potential" },
     {
@@ -24,9 +26,15 @@ export default function Home() {
       <main>
         <HeroSection />
         <ImpactGrowthSection />
-        <UniversityImmersionSection />
+
         <BoothPromoSection />
         <CircleMatchPromoSection />
+        <StreakArenaPromoSection />
+        <GoodwillFoundationsSection />
+        <UniversityImmersionSection />
+
+
+
       </main>
     </>
   );
