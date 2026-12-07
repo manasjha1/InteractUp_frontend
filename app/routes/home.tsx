@@ -7,6 +7,7 @@ import { BoothPromoSection } from "../components/home/BoothPromoSection";
 import { CircleMatchPromoSection } from "../components/home/CircleMatchPromoSection";
 import { StreakArenaPromoSection } from "../components/home/StreakArenaPromoSection";
 import { Navbar } from "../components/layout/Navbar";
+import { CommunityTestimonialsSection } from "../components/home/CommunityTestimonialsSection";
 
 export function meta({ }: Route.MetaArgs) {
   return [
@@ -32,9 +33,7 @@ export default function Home() {
         <StreakArenaPromoSection />
         <GoodwillFoundationsSection />
         <UniversityImmersionSection />
-
-
-
+        <CommunityTestimonialsSection />
       </main>
     </>
   );
