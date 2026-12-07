@@ -4463,3 +4463,301 @@ button:focus-visible {
     font-size: 14px;
   }
 }
+
+.launchpad-story-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(80px, 10vw, 136px);
+  background: #fff;
+}
+
+.launchpad-story-section-mind {
+  background:
+    radial-gradient(ellipse at 12% 48%, rgb(165 84 239 / 10%), transparent 48%),
+    #fff;
+}
+
+.launchpad-story-section-startup {
+  background:
+    radial-gradient(
+      ellipse at 92% 18%,
+      rgb(250 122 119 / 10%),
+      transparent 46%
+    ),
+    #fff;
+}
+
+.launchpad-story-container {
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+.launchpad-story-header {
+  display: block;
+  grid-template-columns: minmax(150px, 0.44fr) minmax(0, 1.56fr);
+  align-items: start;
+  gap: clamp(32px, 7vw, 92px);
+  margin-bottom: clamp(56px, 8vw, 104px);
+}
+
+.launchpad-story-copy {
+  max-width: 880px;
+}
+
+.launchpad-story-copy h2 {
+  margin: 0;
+  color: #211b2a;
+  font-size: clamp(2.2rem, 4.65vw, 4.15rem);
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  line-height: 1.13;
+}
+
+.launchpad-story-copy h2 span {
+  display: block;
+  width: fit-content;
+  background: var(--gradient-primary);
+  background-clip: text;
+  color: transparent;
+}
+
+.launchpad-story-copy > p {
+  max-width: 760px;
+  margin: 20px 0 0;
+  color: #68636d;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.launchpad-story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.launchpad-story-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 370px;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(22px, 2.8vw, 32px);
+  border: 1px solid rgb(17 17 17 / 8%);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgb(37 25 48 / 5%);
+}
+
+.launchpad-story-card-light {
+  margin-top: 40px;
+  border-color: rgb(165 84 239 / 18%);
+  background: #fff;
+  color: #292330;
+}
+
+.launchpad-story-card-light::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  background: var(--gradient-primary);
+  content: "";
+}
+
+.launchpad-story-card-purple,
+.launchpad-story-card-rose {
+  border-color: transparent;
+  color: #fff;
+}
+
+.launchpad-story-card-purple {
+  min-height: 410px;
+  background:
+    repeating-linear-gradient(
+      145deg,
+      transparent 0 25px,
+      rgb(255 255 255 / 5%) 25px 28px
+    ),
+    linear-gradient(145deg, #351b50, #652c99 72%, #783aa2);
+}
+
+.launchpad-story-card-rose {
+  min-height: 450px;
+  margin-top: 76px;
+  background:
+    repeating-linear-gradient(
+      145deg,
+      transparent 0 25px,
+      rgb(255 255 255 / 5%) 25px 28px
+    ),
+    linear-gradient(145deg, #48204f, #85316e 72%, #9b3c78);
+}
+
+.launchpad-story-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  color: #a554ef;
+  font-size: clamp(3.6rem, 6vw, 5.3rem);
+  font-weight: 450;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+
+.launchpad-story-card-purple .launchpad-story-metric,
+.launchpad-story-card-rose .launchpad-story-metric {
+  color: #fff;
+}
+
+.launchpad-story-metric-unit {
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.launchpad-story-card h3 {
+  margin: 16px 0 0;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+
+.launchpad-story-card > p {
+  margin: 12px 0 0;
+  color: #625e68;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.launchpad-story-card-purple > p,
+.launchpad-story-card-rose > p {
+  color: rgb(255 255 255 / 84%);
+}
+
+.launchpad-story-card-note {
+  margin-top: auto !important;
+  padding-top: 18px;
+  border-top: 1px solid rgb(165 84 239 / 18%);
+  font-size: 12px !important;
+}
+
+.launchpad-story-card-purple .launchpad-story-card-note,
+.launchpad-story-card-rose .launchpad-story-card-note {
+  border-top-color: rgb(255 255 255 / 24%);
+}
+
+.launchpad-story-benefits {
+  display: grid;
+  gap: 11px;
+  margin: 18px 0 20px;
+  padding: 0;
+  color: rgb(255 255 255 / 90%);
+  font-size: 13px;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.launchpad-story-benefits li {
+  position: relative;
+  padding-left: 17px;
+}
+
+.launchpad-story-benefits li::before {
+  position: absolute;
+  top: 0.58em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff9ac4;
+  content: "";
+}
+
+.launchpad-story-cta {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: #fff;
+  color: #612a88;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  transition:
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.launchpad-story-cta:hover {
+  box-shadow: 0 8px 20px rgb(17 17 17 / 16%);
+  transform: translateY(-2px);
+}
+
+.launchpad-story-cta:focus-visible {
+  outline-color: #ff83b7;
+}
+
+@media (max-width: 900px) {
+  .launchpad-story-header {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 56px;
+  }
+
+  .launchpad-story-label {
+    margin-top: 0;
+  }
+
+  .launchpad-story-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .launchpad-story-card-light,
+  .launchpad-story-card-rose {
+    margin-top: 0;
+  }
+
+  .launchpad-story-card-rose {
+    grid-column: span 2;
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 600px) {
+  .launchpad-story-section {
+    padding-block: 72px;
+  }
+
+  .launchpad-story-container {
+    width: min(100% - 32px, 1200px);
+  }
+
+  .launchpad-story-copy h2 {
+    font-size: clamp(2.2rem, 10vw, 3.35rem);
+  }
+
+  .launchpad-story-copy > p {
+    font-size: 14px;
+  }
+
+  .launchpad-story-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .launchpad-story-card-light,
+  .launchpad-story-card-purple,
+  .launchpad-story-card-rose {
+    grid-column: auto;
+    min-height: 320px;
+    margin-top: 0;
+  }
+}
