@@ -76,6 +76,8 @@ export function MobileNavigation({
                 Log in
               </NavLink>
               <Button
+                render={<a href="/register" />}
+                nativeButton={false}
                 onClick={onClose}
                 className="ui-button-primary min-h-10 px-6 text-xs font-semibold text-white"
               >
@@ -139,8 +141,13 @@ export function Navbar() {
 
         <DesktopNavigation />
 
-        <div className="hidden shrink-0 justify-self-end lg:block">
-          <Button className="min-h-10 rounded-full bg-linear-to-r from-[#B951D7] to-[#FF4E88] px-6 text-xs font-semibold text-white shadow-sm hover:brightness-105">
+        <div className="hidden shrink-0 items-center justify-self-end gap-5 lg:flex">
+          <NavLink href="/login">Log in</NavLink>
+          <Button
+            render={<a href="/register" />}
+            nativeButton={false}
+            className="min-h-10 rounded-full bg-linear-to-r from-[#B951D7] to-[#FF4E88] px-6 text-xs font-semibold text-white shadow-sm hover:brightness-105"
+          >
             Join free <ArrowUpRight size={15} aria-hidden="true" />
           </Button>
         </div>
