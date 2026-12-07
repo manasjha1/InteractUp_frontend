@@ -29,7 +29,7 @@ const testimonials = [
       "InteractUp has helped me bring people together, lead with empathy, and create a space where every voice feels welcome.",
     name: "Megha",
     role: "President",
-    sample: true,
+    sample: false,
   },
   {
     id: "ananya",
@@ -37,7 +37,7 @@ const testimonials = [
       "Being part of the core team has helped me grow in confidence while creating meaningful experiences for our community.",
     name: "Ananya",
     role: "Core Member",
-    sample: true,
+    sample: false,
   },
 ] as const;
 
