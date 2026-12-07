@@ -3991,22 +3991,22 @@ button:focus-visible {
 }
 
 .community-testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 18px;
+  columns: 3;
+  column-gap: 18px;
 }
 
 .community-testimonial {
   display: flex;
   min-width: 0;
-  min-height: 270px;
   flex-direction: column;
+  width: 100%;
+  margin: 0 0 18px;
   padding: clamp(20px, 2.5vw, 28px);
   border: 1px solid rgb(17 17 17 / 8%);
   border-radius: 20px;
   background: #fff;
   box-shadow: 0 8px 26px rgb(37 25 48 / 3%);
+  break-inside: avoid;
   transition:
     border-color 180ms ease,
     box-shadow 180ms ease,
@@ -4014,15 +4014,13 @@ button:focus-visible {
 }
 
 .community-testimonial blockquote {
-  flex: 1;
-  margin: 0;
+  margin: 22px 0 0;
 }
 
 .community-testimonial blockquote p {
   margin: 0;
   color: #4f4a55;
   font-size: 15px;
-  font-style: italic;
   line-height: 1.7;
 }
 
@@ -4030,19 +4028,20 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 24px;
 }
 
 .community-testimonial-avatar {
   display: grid;
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   flex: 0 0 auto;
   place-items: center;
   border: 1px solid rgb(165 84 239 / 12%);
   border-radius: 50%;
   background: var(--gradient-soft);
   color: #a554ef;
+  font-size: 18px;
+  font-weight: 750;
 }
 
 .community-testimonial-author > span:last-child {
@@ -4062,6 +4061,18 @@ button:focus-visible {
   line-height: 1.4;
 }
 
+.community-testimonial-author .community-testimonial-sample {
+  width: fit-content;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--gradient-soft);
+  color: #8451af;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 @media (max-width: 850px) {
   .community-testimonials-header {
     grid-template-columns: 1fr;
@@ -4073,11 +4084,7 @@ button:focus-visible {
   }
 
   .community-testimonials-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .community-testimonial:last-child {
-    grid-column: span 2;
+    columns: 2;
   }
 }
 
@@ -4095,11 +4102,11 @@ button:focus-visible {
   }
 
   .community-testimonials-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    columns: 1;
+    column-gap: 14px;
   }
 
-  .community-testimonial:last-child {
-    grid-column: auto;
+  .community-testimonial {
+    margin-bottom: 14px;
   }
 }
