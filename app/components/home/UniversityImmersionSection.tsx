@@ -58,7 +58,7 @@ export function UniversityImmersionSection() {
             </p>
             <a
               className="immersion-link"
-              href="https://www.interactup.in/immersion"
+              href="https://www.interactup.in/immersion.html"
             >
               Explore the program
               <ArrowUpRight size={17} aria-hidden="true" />
