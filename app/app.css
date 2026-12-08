@@ -3492,9 +3492,6 @@ button:focus-visible {
     border-color 180ms ease,
     box-shadow 180ms ease,
     transform 180ms ease;
-}
-
-.goodwill-foundation-card:hover {
   border-color: rgb(165 84 239 / 24%);
   box-shadow: 0 16px 38px -28px rgb(37 25 48 / 28%);
   transform: translateY(-3px);
@@ -3824,59 +3821,6 @@ button:focus-visible {
   text-decoration: underline;
 }
 
-.auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 18px;
-  color: #98939c;
-  font-size: 11px;
-}
-
-.auth-divider::before,
-.auth-divider::after {
-  height: 1px;
-  flex: 1;
-  background: rgb(17 17 17 / 9%);
-  content: "";
-}
-
-.auth-google {
-  display: inline-flex;
-  width: 100%;
-  min-height: 46px;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 14px;
-  border: 1px solid rgb(17 17 17 / 12%);
-  border-radius: 999px;
-  background: white;
-  color: #302b35;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease;
-}
-
-.auth-google:hover:not(:disabled) {
-  border-color: rgb(17 17 17 / 22%);
-  background: #faf9fb;
-}
-
-.auth-google:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-.auth-google svg {
-  width: 18px;
-  height: 18px;
-}
-
 .verification-message strong {
   color: #302b35;
   overflow-wrap: anywhere;
@@ -3947,7 +3891,7 @@ button:focus-visible {
 
 .community-testimonials-section {
   padding-block: clamp(72px, 9vw, 120px);
-  background: #fff;
+  background: #ffffff;
 }
 
 .community-testimonials-container {
@@ -4020,7 +3964,8 @@ button:focus-visible {
 .community-testimonial blockquote p {
   margin: 0;
   color: #000;
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 500;
   line-height: 1.7;
 }
 
@@ -4032,8 +3977,8 @@ button:focus-visible {
 
 .community-testimonial-avatar {
   display: grid;
-  width: 52px;
-  height: 52px;
+  width: 42px;
+  height: 42px;
   flex: 0 0 auto;
   place-items: center;
   border: 1px solid rgb(165 84 239 / 12%);
@@ -4143,19 +4088,20 @@ button:focus-visible {
 
 .startup-launchpad-header h2 {
   margin: 0;
-  color: #202a3d;
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
-  font-weight: 850;
+  color: #19171f;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  font-weight: 400;
   letter-spacing: -0.045em;
-  line-height: 1.12;
-  text-transform: uppercase;
+  line-height: 1.08;
 }
 
 .startup-launchpad-header h2 span {
-  text-decoration: underline;
-  text-decoration-color: #6725bd;
-  text-decoration-thickness: 4px;
-  text-underline-offset: 8px;
+  display: block;
+  width: fit-content;
+  background: #000;
+  background-clip: text;
+  color: transparent;
 }
 
 .startup-launchpad-header > p:last-child {
@@ -4310,26 +4256,24 @@ button:focus-visible {
   border-radius: 4px;
   color: #202a3d;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .mind-nutrients-header h2 {
   margin: 0;
   color: #202a3d;
   font-size: clamp(2.2rem, 4vw, 3.2rem);
-  font-weight: 850;
+  font-weight: 800;
   letter-spacing: -0.045em;
-  line-height: 1.12;
-  text-transform: uppercase;
 }
 
-.mind-nutrients-header h2 span {
-  text-decoration: underline;
-  text-decoration-color: #6725bd;
-  text-decoration-thickness: 4px;
-  text-underline-offset: 8px;
+.mind-nutrients-header span {
+  display: block;
+  width: fit-content;
+  background: #000;
+  background-clip: text;
+  color: transparent;
 }
 
 .mind-nutrients-header > p:last-child {
@@ -4420,11 +4364,9 @@ button:focus-visible {
   background: #111a2e;
   color: #fff;
   font-size: 13px;
-  font-weight: 850;
+  font-weight: 600;
   letter-spacing: 0.035em;
   text-align: center;
-  text-decoration: none;
-  text-transform: uppercase;
   transition:
     background-color 160ms ease,
     transform 160ms ease;
@@ -4455,9 +4397,9 @@ button:focus-visible {
     margin-bottom: 22px;
   }
 
-  .mind-nutrients-header h2 {
+  /* .mind-nutrients-header h2 {
     font-size: clamp(1.9rem, 9vw, 2.7rem);
-  }
+  } */
 
   .mind-nutrients-header > p:last-child {
     font-size: 14px;
@@ -4470,6 +4412,7 @@ button:focus-visible {
   overflow: hidden;
   padding-block: clamp(80px, 10vw, 136px);
   background: #fff;
+  font-family: Georgia, "Times New Roman", Times, serif;
 }
 
 .launchpad-story-section-mind {
@@ -4486,6 +4429,17 @@ button:focus-visible {
       transparent 46%
     ),
     #fff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.launchpad-story-section-startup .launchpad-story-copy h2 {
+  color: #000;
+  font-weight: 800;
+}
+
+.launchpad-story-section-startup .launchpad-story-copy h2 span {
+  background: none;
+  color: inherit;
 }
 
 .launchpad-story-container {
@@ -4764,6 +4718,7 @@ button:focus-visible {
 
 .mind-nutrients-section {
   padding-block: clamp(72px, 9vw, 120px);
+  font-family: "Plus Jakarta Sans", sans-serif;
 }
 
 .mind-nutrients-header {
