@@ -10,18 +10,16 @@ export function MindNutrientsSection() {
       className="launchpad-story-section launchpad-story-section-mind mind-nutrients-section"
       aria-labelledby="mind-nutrients-title"
     >
-      <div className="launchpad-story-container">
-        <header className="mind-nutrients-header">
-          <div className="launchpad-story-copy">
-            <h2 id="mind-nutrients-title">
-              Mind Nutrients
-              <span>make learning multiply.</span>
-            </h2>
-            <p>
-              Weekly peer-sharing sessions where builders study complex modern
-              frameworks, then take turns teaching what they learn.
-            </p>
-          </div>
+      <div className="goodwill-foundations-container">
+        <header className="goodwill-foundations-header">
+          <h2 id="mind-nutrients-title">
+            Mind Nutrients
+            <span>make learning multiply.</span>
+          </h2>
+          <p>
+            Weekly peer-sharing sessions where builders study complex modern
+            frameworks, then take turns teaching what they learn.
+          </p>
         </header>
 
         <BentoGrid className="mind-nutrients-bento-grid">
