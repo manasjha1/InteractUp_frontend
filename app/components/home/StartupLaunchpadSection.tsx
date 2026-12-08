@@ -9,18 +9,16 @@ export function StartupLaunchpadSection() {
       className="launchpad-story-section launchpad-story-section-startup"
       aria-labelledby="startup-launchpad-title"
     >
-      <div className="launchpad-story-container">
-        <header className="launchpad-story-header">
-          <div className="launchpad-story-copy">
-            <h2 id="startup-launchpad-title">
-              Startup Launchpad
-              <span>turns ideas into action.</span>
-            </h2>
-            <p>
-              Co-create early-stage products, find complementary co-founders,
-              and track the operational steps that move an idea forward.
-            </p>
-          </div>
+      <div className="goodwill-foundations-container">
+        <header className="goodwill-foundations-header">
+          <h2 id="startup-launchpad-title">
+            Startup Launchpad
+            <span>turns ideas into action.</span>
+          </h2>
+          <p>
+            Co-create early-stage products, find complementary co-founders,
+            and track the operational steps that move an idea forward.
+          </p>
         </header>
 
         <div className="launchpad-story-grid">
