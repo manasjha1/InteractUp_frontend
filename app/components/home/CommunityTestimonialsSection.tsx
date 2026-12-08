@@ -76,11 +76,6 @@ export function CommunityTestimonialsSection() {
                 <span>
                   <strong id={`community-testimonial-${id}`}>{name}</strong>
                   <small>{role}</small>
-                  {sample && (
-                    <small className="community-testimonial-sample">
-                      Sample quote
-                    </small>
-                  )}
                 </span>
               </div>
               <blockquote>
