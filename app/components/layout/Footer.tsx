@@ -1,0 +1,159 @@
+import { ArrowUp, Moon } from "lucide-react";
+import { smoothScrollTo } from "~/lib/gsap";
+import { InkButton } from "~/components/ui/InkButton";
+import { navigationItems } from "./Navbar";
+
+export function Footer({
+  focusMode,
+  onToggleFocus,
+}: {
+  focusMode: boolean;
+  onToggleFocus: () => void;
+}) {
+  return (
+    <div className="nc-footer-wrap">
+      <footer className="nc-footer" aria-label="Footer">
+        {/* Top-right notched cutout housing Back to top */}
+        <div className="nc-footer-top-notch">
+          <InkButton
+            variant="light"
+            onClick={() => smoothScrollTo(0, 0, 1.2)}
+            icon={<ArrowUp size={15} />}
+            aria-label="Back to top"
+          >
+            Back to top
+          </InkButton>
+        </div>
+
+        <div className="mx-auto max-w-[1240px]">
+          <div className="nc-footer-grid">
+            <div>
+              <h2 className="m-0 text-4xl md:text-5xl font-normal tracking-tight leading-[1.02] text-white font-display-nc">
+                Start nervous.{" "}
+                <span className="text-[#ff5230]">Leave national.</span>
+              </h2>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#a7a7a6]">
+                Practise speaking, find your circle and build the confidence to
+                take your voice from your first 30-second speech to a national
+                stage.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <InkButton href="/booth" variant="light">
+                  Try the booth
+                </InkButton>
+                <InkButton href="/register" variant="purple">
+                  Join free
+                </InkButton>
+              </div>
+            </div>
+
+            <div>
+              <p className="m-0 mb-4 font-mono-nc text-[11px] uppercase tracking-widest text-[#8c8c8a]">
+                Explore
+              </p>
+              <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-sm">
+                {navigationItems.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      data-cursor="Open"
+                      className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p className="m-0 mb-4 font-mono-nc text-[11px] uppercase tracking-widest text-[#8c8c8a]">
+                Spaces
+              </p>
+              <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-sm">
+                <li>
+                  <a
+                    href="/booth"
+                    data-cursor="Open"
+                    className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
+                  >
+                    Speaker Booth
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/circle-match"
+                    data-cursor="Open"
+                    className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
+                  >
+                    Circle Match
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/streak-arena"
+                    data-cursor="Open"
+                    className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
+                  >
+                    Streak Arena
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/login"
+                    data-cursor="Open"
+                    className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
+                  >
+                    Log in
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="m-0 mb-4 font-mono-nc text-[11px] uppercase tracking-widest text-[#8c8c8a]">
+                University Immersion
+              </p>
+              <a
+                href="https://www.interactup.in/immersion.html"
+                data-cursor="Open"
+                className="block rounded-[22px] border border-white/10 bg-[#202020] p-5 no-underline transition-colors hover:border-[#ff5230]"
+              >
+                <span className="font-mono-nc text-[10px] uppercase tracking-widest text-[#ff5230]">
+                  New Delhi
+                </span>
+                <p className="mt-2 mb-0 text-base font-medium text-white">
+                  Explore the program →
+                </p>
+                <p className="mt-1 mb-0 text-xs text-[#8c8c8a]">
+                  Hands-on market sprints &amp; cultural immersion.
+                </p>
+              </a>
+            </div>
+          </div>
+
+          <div className="nc-footer-bottom-bar">
+            <span>INTERACTUP · SPEAKING &amp; PERSONAL GROWTH</span>
+            <button
+              type="button"
+              onClick={onToggleFocus}
+              data-cursor={focusMode ? "Bring planes back" : "Open"}
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono-nc text-[11px] transition-colors cursor-pointer ${
+                focusMode
+                  ? "border-[#ff5230] bg-[#ff5230] text-white"
+                  : "border-white/15 bg-white/5 text-white/80 hover:border-white/35"
+              }`}
+            >
+              <Moon size={13} aria-hidden="true" />
+              <span>{focusMode ? "FOCUS ON" : "FOCUS OFF"}</span>
+            </button>
+          </div>
+        </div>
+
+        <p className="nc-footer-wordmark" aria-hidden="true">
+          INTERACTUP
+        </p>
+      </footer>
+    </div>
+  );
+}
