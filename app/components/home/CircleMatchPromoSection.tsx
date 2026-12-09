@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { CircleUserRound, Sparkles, UsersRound } from "lucide-react";
 import {
+  createEditorialTrigger,
+  createLineSplit,
   Draggable,
   DrawSVGPlugin,
   gsap,
@@ -9,7 +11,6 @@ import {
   registerGsapPlugins,
   ScrambleTextPlugin,
   ScrollTrigger,
-  SplitText,
   TextPlugin,
 } from "~/lib/gsap";
 import { InkButton } from "~/components/ui/InkButton";
@@ -33,20 +34,10 @@ export function CircleMatchPromoSection() {
     const ctx = gsap.context(() => {
       media.add("(prefers-reduced-motion: no-preference)", () => {
         const heading = section.querySelector<HTMLElement>("#circle-promo-title");
-        const split = heading
-          ? SplitText.create(heading, {
-              type: "lines",
-              mask: "lines",
-              linesClass: "nc-split-line-mask",
-            })
-          : null;
+        const split = createLineSplit(heading);
 
         const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top 78%",
-            once: true,
-          },
+          scrollTrigger: createEditorialTrigger(section),
           defaults: { ease: "power3.out" },
         });
 
@@ -66,16 +57,37 @@ export function CircleMatchPromoSection() {
           .from(
             "[data-circle-fade]",
             { y: 20, autoAlpha: 0, duration: 0.55, stagger: 0.08 },
-            0.22,
+            0.2,
+          )
+          .fromTo(
+            "[data-circle-visual]",
+            {
+              clipPath: "inset(10% 0% 10% 0% round 28px)",
+              scale: 0.93,
+              autoAlpha: 0,
+            },
+            {
+              clipPath: "inset(0% 0% 0% 0% round 28px)",
+              scale: 1,
+              autoAlpha: 1,
+              duration: 0.85,
+            },
+            0.16,
           )
           .from(
             "[data-circle-path]",
-            { drawSVG: "0%", duration: 1.25, ease: "power2.out" },
-            0.25,
+            { drawSVG: "0%", duration: 1.2, ease: "power2.out" },
+            0.28,
           )
           .from(
             ".circle-promo-avatar, .circle-promo-hub",
-            { scale: 0.65, autoAlpha: 0, duration: 0.65, stagger: 0.08, ease: "back.out(1.7)" },
+            {
+              scale: 0.65,
+              autoAlpha: 0,
+              duration: 0.6,
+              stagger: 0.08,
+              ease: "back.out(1.7)",
+            },
             0.35,
           );
 
@@ -125,57 +137,62 @@ export function CircleMatchPromoSection() {
     >
       <div className="booth-promo-container">
         <div className="circle-promo-grid">
-          <div className="booth-promo-visual circle-promo-art">
-            <div className="circle-promo-visual" aria-hidden="true">
-              <div className="circle-promo-visual-heading">
-                <span>GROW BETTER, TOGETHER</span>
-                <Sparkles size={16} className="text-[#a574f4]" />
-              </div>
-              <div className="circle-promo-network">
-                <svg viewBox="0 0 420 230" fill="none">
-                  <path
-                    data-circle-path
-                    d="M92 52 207 112 327 55M92 52l115 60 17 89M327 55 224 201M92 52l17 149 98-89M327 55l-103 57"
-                  />
-                  <circle data-circle-pulse r="5" fill="#ff5230" cx="92" cy="52" />
-                </svg>
-                <span
-                  data-cursor="Drag"
-                  className="circle-promo-avatar circle-promo-avatar-one"
-                >
-                  <img src="/community-avatars/avatar-1.png" alt="" draggable={false} />
-                </span>
-                <span
-                  data-cursor="Drag"
-                  className="circle-promo-avatar circle-promo-avatar-two"
-                >
-                  <img src="/community-avatars/avatar-2.png" alt="" draggable={false} />
-                </span>
-                <span
-                  data-cursor="Drag"
-                  className="circle-promo-avatar circle-promo-avatar-three"
-                >
-                  <img src="/community-avatars/avatar-3.png" alt="" draggable={false} />
-                </span>
-                <span
-                  data-cursor="Drag"
-                  className="circle-promo-avatar circle-promo-avatar-four"
-                >
-                  <img src="/community-avatars/avatar-4.png" alt="" draggable={false} />
-                </span>
-                <span className="circle-promo-hub">
-                  <CircleUserRound size={21} />
-                </span>
-              </div>
-              <div className="circle-promo-tags">
-                <span>Shared goals</span>
-                <span>Supportive peers</span>
-                <span>Room to grow</span>
+          <div data-speed="1.09">
+            <div
+              data-circle-visual
+              className="booth-promo-visual circle-promo-art"
+            >
+              <div className="circle-promo-visual" aria-hidden="true">
+                <div className="circle-promo-visual-heading">
+                  <span>GROW BETTER, TOGETHER</span>
+                  <Sparkles size={16} className="text-[#a574f4]" />
+                </div>
+                <div className="circle-promo-network">
+                  <svg viewBox="0 0 420 230" fill="none">
+                    <path
+                      data-circle-path
+                      d="M92 52 207 112 327 55M92 52l115 60 17 89M327 55 224 201M92 52l17 149 98-89M327 55l-103 57"
+                    />
+                    <circle data-circle-pulse r="5" fill="#ff5230" cx="92" cy="52" />
+                  </svg>
+                  <span
+                    data-cursor="Drag"
+                    className="circle-promo-avatar circle-promo-avatar-one"
+                  >
+                    <img src="/community-avatars/avatar-1.png" alt="" draggable={false} />
+                  </span>
+                  <span
+                    data-cursor="Drag"
+                    className="circle-promo-avatar circle-promo-avatar-two"
+                  >
+                    <img src="/community-avatars/avatar-2.png" alt="" draggable={false} />
+                  </span>
+                  <span
+                    data-cursor="Drag"
+                    className="circle-promo-avatar circle-promo-avatar-three"
+                  >
+                    <img src="/community-avatars/avatar-3.png" alt="" draggable={false} />
+                  </span>
+                  <span
+                    data-cursor="Drag"
+                    className="circle-promo-avatar circle-promo-avatar-four"
+                  >
+                    <img src="/community-avatars/avatar-4.png" alt="" draggable={false} />
+                  </span>
+                  <span className="circle-promo-hub">
+                    <CircleUserRound size={21} />
+                  </span>
+                </div>
+                <div className="circle-promo-tags">
+                  <span>Shared goals</span>
+                  <span>Supportive peers</span>
+                  <span>Room to grow</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="booth-promo-copy circle-match-copy">
+          <div className="booth-promo-copy circle-match-copy" data-speed="0.95">
             <p className="booth-promo-eyebrow">
               <UsersRound size={15} className="text-[#ff5230]" aria-hidden="true" />
               <span data-circle-eyebrow-text>CIRCLE MATCH</span>
