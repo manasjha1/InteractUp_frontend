@@ -1,11 +1,94 @@
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import {
+  gsap,
+  registerGsapPlugins,
+  ScrambleTextPlugin,
+  ScrollTrigger,
+  SplitText,
+} from "~/lib/gsap";
+import { InkButton } from "~/components/ui/InkButton";
 
 const pitchDeckFormUrl =
   "https://docs.google.com/forms/d/e/1FAIpQLSeScSZcuZVs191TnoDtgXVewBNt3OhssblJOaF_JRnWg0Ch0g/viewform";
 
 export function StartupLaunchpadSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    registerGsapPlugins();
+    void ScrollTrigger;
+    void ScrambleTextPlugin;
+
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const media = gsap.matchMedia();
+    const ctx = gsap.context(() => {
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const heading = section.querySelector<HTMLElement>(
+          "#startup-launchpad-title",
+        );
+        const split = heading
+          ? SplitText.create(heading, {
+              type: "lines",
+              mask: "lines",
+              linesClass: "nc-split-line-mask",
+            })
+          : null;
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top 78%",
+            once: true,
+          },
+          defaults: { ease: "power3.out" },
+        });
+
+        tl.from(
+          split ? split.lines : "#startup-launchpad-title",
+          { yPercent: 110, autoAlpha: 0, duration: 0.75, stagger: 0.08 },
+          0,
+        )
+          .from(
+            "[data-launchpad-sub]",
+            { y: 18, autoAlpha: 0, duration: 0.55 },
+            0.16,
+          )
+          .from(
+            ".launchpad-story-section-startup .launchpad-story-card",
+            { y: 34, autoAlpha: 0, duration: 0.65, stagger: 0.12 },
+            0.22,
+          );
+
+        section
+          .querySelectorAll<HTMLElement>(".launchpad-story-metric")
+          .forEach((metric) => {
+            const finalNum = metric.textContent?.trim() || "";
+            gsap.to(metric, {
+              duration: 0.7,
+              scrambleText: { text: finalNum, chars: "0123456789", speed: 0.75 },
+              scrollTrigger: {
+                trigger: metric,
+                start: "top 86%",
+                once: true,
+              },
+            });
+          });
+
+        return () => split?.revert();
+      });
+    }, section);
+
+    return () => {
+      media.revert();
+      ctx.revert();
+    };
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       className="launchpad-story-section launchpad-story-section-startup"
       aria-labelledby="startup-launchpad-title"
     >
@@ -15,7 +98,7 @@ export function StartupLaunchpadSection() {
             Startup Launchpad
             <span>turns ideas into action.</span>
           </h2>
-          <p>
+          <p data-launchpad-sub>
             Co-create early-stage products, find complementary co-founders,
             and track the operational steps that move an idea forward.
           </p>
@@ -55,15 +138,16 @@ export function StartupLaunchpadSection() {
               Share outlines and pitch files inside safe weekend showcases.
               Turn a promising idea into a clear next step.
             </p>
-            <a
-              className="launchpad-story-cta"
-              href={pitchDeckFormUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Submit pitch deck
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            <div className="mt-auto pt-4">
+              <InkButton
+                href={pitchDeckFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="light"
+              >
+                Submit pitch deck
+              </InkButton>
+            </div>
           </article>
         </div>
       </div>
