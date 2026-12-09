@@ -9,13 +9,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import {
+  createEditorialTrigger,
+  createLineSplit,
   Flip,
   gsap,
   MorphSVGPlugin,
   registerGsapPlugins,
   ScrambleTextPlugin,
   ScrollTrigger,
-  SplitText,
 } from "~/lib/gsap";
 
 const foundations: {
@@ -90,20 +91,10 @@ export function GoodwillFoundationsSection() {
     const ctx = gsap.context(() => {
       media.add("(prefers-reduced-motion: no-preference)", () => {
         const heading = section.querySelector<HTMLElement>("#goodwill-foundations-title");
-        const split = heading
-          ? SplitText.create(heading, {
-              type: "lines",
-              mask: "lines",
-              linesClass: "nc-split-line-mask",
-            })
-          : null;
+        const split = createLineSplit(heading);
 
         const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top 78%",
-            once: true,
-          },
+          scrollTrigger: createEditorialTrigger(section),
           defaults: { ease: "power3.out" },
         });
 
@@ -115,12 +106,18 @@ export function GoodwillFoundationsSection() {
           .from(
             "[data-goodwill-sub]",
             { y: 18, autoAlpha: 0, duration: 0.55 },
-            0.18,
+            0.16,
           )
           .from(
             ".nc-faq-item",
-            { y: 24, autoAlpha: 0, duration: 0.55, stagger: 0.09 },
-            0.22,
+            {
+              y: 28,
+              scale: 0.97,
+              autoAlpha: 0,
+              duration: 0.6,
+              stagger: 0.09,
+            },
+            0.2,
           );
 
         return () => split?.revert();
@@ -138,7 +135,7 @@ export function GoodwillFoundationsSection() {
     const list = listRef.current;
     const state = list ? Flip.getState(list.querySelectorAll(".nc-faq-item")) : null;
 
-    setOpenId((prev) => (prev === id ? id : id));
+    setOpenId(id);
 
     if (morphPathRef.current) {
       gsap.to(morphPathRef.current, {
@@ -167,7 +164,7 @@ export function GoodwillFoundationsSection() {
     >
       <div className="goodwill-foundations-container">
         <div className="nc-faq-layout">
-          <header className="goodwill-foundations-header mb-0">
+          <header className="goodwill-foundations-header mb-0" data-speed="0.95">
             <div className="flex items-center gap-3 mb-4">
               <span className="nc-faq-badge mb-0">FOUNDATIONS</span>
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
@@ -188,7 +185,7 @@ export function GoodwillFoundationsSection() {
             </p>
           </header>
 
-          <div ref={listRef} className="nc-faq-list">
+          <div ref={listRef} className="nc-faq-list" data-speed="1.05">
             {foundations.map(
               ({ id, num, icon: Icon, visualLabel, title, description, morphShape }) => {
                 const isOpen = openId === id;
