@@ -1,8 +1,4 @@
-import {
-  ArrowUpRight,
-  ChevronRight,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight, ChevronRight, Sparkles } from "lucide-react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { HeroVisual } from "./HeroVisual";
@@ -51,31 +47,28 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="hero"
-      className="hero-shell inspecta-hero"
-    >
+    <section ref={sectionRef} id="hero" className="hero-shell inspecta-hero">
       <div className="hero-container">
         <div className="hero-panel">
           <div className="hero-content inspecta-hero-content">
-            <p className="text-xs text-gray-600 font-mono font-medium mx-auto my-5" data-hero-eyebrow>
-              INTERACTUP <span aria-hidden="true">·</span> SPEAKING &amp; PERSONAL
-              GROWTH
+            <p
+              className="text-xs text-gray-600 font-mono font-medium mx-auto my-5"
+              data-hero-eyebrow
+            >
+              INTERACTUP <span aria-hidden="true">·</span> SPEAKING &amp;
+              PERSONAL GROWTH
             </p>
 
             <h1
               data-hero-title
-              className="hero-title inspecta-hero-title"
+              className="text-4xl"
               aria-label="Start nervous. Leave national."
             >
-              <span className="hero-title-line">
-                Start{" "}
-                <span className="hero-title-capsule">nervous.</span>
+              <span className="">
+                Start <span className="hero-title-capsule">nervous.</span>
               </span>
               <span className="hero-title-line">
-                Leave{" "}
-                <span className="hero-title-accent">national.</span>
+                Leave <span className="hero-title-accent">national.</span>
               </span>
             </h1>
 
@@ -89,7 +82,7 @@ export function HeroSection() {
               <Button
                 render={<a href="/booth" />}
                 nativeButton={false}
-                className="ui-button-primary min-h-10 px-6 text-xs font-semibold text-white"
+                className="min-h-10 px-6 text-xs font-medium text-white bg-black rounded-full"
               >
                 Try the booth <ChevronRight size={17} aria-hidden="true" />
               </Button>
@@ -113,19 +106,7 @@ export function HeroSection() {
             </div> */}
           </div>
 
-          <div className="hero-doodle hero-doodle-mic" aria-hidden="true">
-            <img className="hero-sticker-image" src="/hero-sticker.svg" alt="" />
-            <Sparkles className="hero-doodle-spark" size={16} />
-          </div>
-          <div className="hero-doodle hero-doodle-bulb" aria-hidden="true">
-            <img className="w-60 h-40" src="/hero-bulb.svg" alt="" />
-          </div>
-          <div className="hero-doodle hero-doodle-left-spark" aria-hidden="true">
-            <img className="w-20 h-18 rotate-6" src="/hero-spark.svg" alt="" />
-          </div>
-          <div className="hero-doodle hero-doodle-right-spark" aria-hidden="true">
-            <img className="w-20 h-18 rotate-6" src="/hero-spark-orange.svg" alt="" />
-          </div>
+
 
           <div data-hero-art className="hero-art-wrap inspecta-compass-wrap">
             <HeroVisual />
@@ -137,6 +118,35 @@ export function HeroSection() {
             </div> */}
           </div>
         </div>
+
+
+      </div>
+      <div className="hero-doodle hero-doodle-mic" aria-hidden="true">
+        <img
+          className="hero-sticker-image"
+          src="/hero-sticker.svg"
+          alt=""
+        />
+        <Sparkles className="hero-doodle-spark" size={16} />
+      </div>
+      <div className="hero-doodle hero-doodle-bulb" aria-hidden="true">
+        <img className="w-60 h-40" src="/hero-bulb.svg" alt="" />
+      </div>
+      <div
+        className="hero-doodle hero-doodle-left-spark"
+        aria-hidden="true"
+      >
+        <img className="w-20 h-18 rotate-6" src="/hero-spark.svg" alt="" />
+      </div>
+      <div
+        className="hero-doodle hero-doodle-right-spark"
+        aria-hidden="true"
+      >
+        <img
+          className="w-20 h-18 rotate-6"
+          src="/hero-spark-orange.svg"
+          alt=""
+        />
       </div>
     </section>
   );
