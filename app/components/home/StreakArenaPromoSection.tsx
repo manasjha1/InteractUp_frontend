@@ -1,8 +1,94 @@
-import { ArrowUpRight, Flame } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Flame } from "lucide-react";
+import {
+  gsap,
+  registerGsapPlugins,
+  ScrambleTextPlugin,
+  ScrollTrigger,
+  SplitText,
+} from "~/lib/gsap";
+import { InkButton } from "~/components/ui/InkButton";
 
 export function StreakArenaPromoSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    registerGsapPlugins();
+    void ScrollTrigger;
+    void ScrambleTextPlugin;
+
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const media = gsap.matchMedia();
+    const ctx = gsap.context(() => {
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const heading = section.querySelector<HTMLElement>("#streak-arena-promo-title");
+        const split = heading
+          ? SplitText.create(heading, {
+              type: "lines",
+              mask: "lines",
+              linesClass: "nc-split-line-mask",
+            })
+          : null;
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top 78%",
+            once: true,
+          },
+          defaults: { ease: "power3.out" },
+        });
+
+        tl.to("[data-streak-eyebrow-text]", {
+          duration: 0.6,
+          scrambleText: {
+            text: "STREAK ARENA",
+            chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ ",
+            speed: 0.75,
+          },
+        })
+          .from(
+            split ? split.lines : "#streak-arena-promo-title",
+            { yPercent: 110, autoAlpha: 0, duration: 0.75, stagger: 0.09 },
+            0.08,
+          )
+          .from(
+            "[data-streak-fade]",
+            { y: 20, autoAlpha: 0, duration: 0.55, stagger: 0.08 },
+            0.22,
+          )
+          .from(
+            "[data-streak-visual]",
+            { scale: 0.94, y: 26, autoAlpha: 0, duration: 0.85 },
+            0.18,
+          );
+
+        gsap.to("[data-streak-visual]", {
+          y: -18,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.7,
+          },
+        });
+
+        return () => split?.revert();
+      });
+    }, section);
+
+    return () => {
+      media.revert();
+      ctx.revert();
+    };
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       className="booth-promo-section streak-arena-promo-section"
       aria-labelledby="streak-arena-promo-title"
     >
@@ -10,28 +96,29 @@ export function StreakArenaPromoSection() {
         <div className="booth-promo-grid">
           <div className="booth-promo-copy">
             <p className="booth-promo-eyebrow">
-              <Flame size={15} aria-hidden="true" />
-              STREAK ARENA
+              <Flame size={15} className="text-[#ff5230]" aria-hidden="true" />
+              <span data-streak-eyebrow-text>STREAK ARENA</span>
             </p>
             <h2 id="streak-arena-promo-title">
               Small wins make
               <span className="pb-4">lasting streaks.</span>
             </h2>
-            <p className="booth-promo-description">
+            <p data-streak-fade className="booth-promo-description">
               Turn steady effort into a habit. Track your daily progress,
               celebrate each milestone, and keep your momentum going in Streak
               Arena.
             </p>
-            <a
-              className="booth-promo-button booth-promo-button-primary"
-              href="/streak-arena"
-            >
-              Enter Streak Arena
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
+            <div data-streak-fade>
+              <InkButton href="/streak-arena" variant="dark">
+                Enter Streak Arena
+              </InkButton>
+            </div>
           </div>
 
-          <div className="booth-promo-visual streak-arena-promo-visual">
+          <div
+            data-streak-visual
+            className="booth-promo-visual streak-arena-promo-visual"
+          >
             <img
               src="/streak-arena-preview.svg"
               alt="Streak Arena preview showing a seven-day streak and weekly activity"
