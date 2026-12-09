@@ -25,7 +25,7 @@ export function Footer({
           </InkButton>
         </div>
 
-        <div className="mx-auto max-w-[1240px]">
+        <div className="mx-auto max-w-310">
           <div className="nc-footer-grid">
             <div>
               <h2 className="m-0 text-4xl md:text-5xl font-normal tracking-tight leading-[1.02] text-white font-display-nc">
