@@ -4835,3 +4835,503 @@ button:focus-visible {
     min-height: 245px;
   }
 }
+
+:root {
+  color-scheme: light;
+  --midnight: #000000;
+  --deep-violet: #a574f4;
+  --purple: #a574f4;
+  --lavender: #a574f4;
+  --coral: #ff5230;
+  --secondary-text: #3a3a3a;
+  --soft-panel: #efefed;
+  --light-gray: #f7f7f5;
+  --border-subtle: rgb(0 0 0 / 12%);
+  --gradient-primary: linear-gradient(110deg, #a574f4 0%, #ff5230 100%);
+  --gradient-accent: linear-gradient(110deg, #a574f4 0%, #ff5230 100%);
+  --background: #efefed;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #a574f4;
+  --primary-foreground: #ffffff;
+  --secondary: #efefed;
+  --secondary-foreground: #000000;
+  --muted: #e7e7e4;
+  --muted-foreground: #3a3a3a;
+  --accent: #ff5230;
+  --accent-foreground: #ffffff;
+  --border: rgb(0 0 0 / 12%);
+  --input: rgb(0 0 0 / 12%);
+  --ring: #a574f4;
+}
+
+html,
+body {
+  background: #efefed;
+  color: #000000;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline-color: #a574f4;
+}
+
+.inspecta-hero.hero-shell {
+  min-height: 790px;
+  overflow: hidden;
+  padding: 0;
+  background-color: #efefed;
+  background-image: radial-gradient(rgb(0 0 0 / 15%) 0.65px, transparent 0.85px);
+  background-position: 0 0;
+  background-size: 5px 5px;
+}
+
+.inspecta-hero.hero-shell::before {
+  display: none;
+}
+
+.inspecta-hero .hero-container {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+.inspecta-hero .hero-panel {
+  display: block;
+  min-height: 790px;
+  overflow: hidden;
+  padding: 166px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.inspecta-hero .hero-panel::before {
+  display: none;
+}
+
+.inspecta-hero .hero-content {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+.hero-eyebrow {
+  margin: 0 0 26px;
+  color: #666663;
+  font-family: "Inter Variable", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+
+.hero-eyebrow span {
+  padding-inline: 5px;
+  color: #ff5230;
+}
+
+.inspecta-hero .hero-title {
+  display: grid;
+  justify-items: center;
+  max-width: none;
+  margin: 0;
+  color: #000000;
+  font-family: "Inter Variable", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(3.5rem, 8.2vw, 7.1rem);
+  font-weight: 300;
+  letter-spacing: -0.078em;
+  line-height: 0.98;
+}
+
+.inspecta-hero .hero-title .hero-title-line {
+  background: none;
+  background-clip: border-box;
+  color: #000000;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+}
+
+.hero-title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.inspecta-hero .hero-title .hero-title-capsule {
+  display: inline-block;
+  padding: 0.035em 0.26em 0.105em;
+  border-radius: 999px;
+  background: #a574f4;
+  background-clip: border-box;
+  color: #ffffff;
+  letter-spacing: -0.075em;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.inspecta-hero .hero-title .hero-title-accent {
+  background: none;
+  background-clip: border-box;
+  color: #ff5230;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: #ff5230;
+}
+
+.inspecta-hero .hero-description {
+  max-width: 570px;
+  margin: 27px auto 0;
+  color: #3a3a3a;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.inspecta-hero .hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.inspecta-hero .hero-actions a {
+  min-height: 42px;
+  padding-inline: 20px;
+  font-size: 12px;
+}
+
+.inspecta-hero .ui-button-primary {
+  background: #000000;
+  box-shadow: none;
+}
+
+.inspecta-hero .ui-button-primary:hover {
+  background: #3a3a3a;
+  filter: none;
+}
+
+.inspecta-hero .ui-button-secondary {
+  border-color: rgb(0 0 0 / 17%);
+  background: rgb(255 255 255 / 55%);
+}
+
+.inspecta-hero .hero-social-proof {
+  justify-content: center;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.inspecta-hero .hero-social-avatars span {
+  width: 25px;
+  height: 25px;
+  flex-basis: 25px;
+  margin-left: -7px;
+  border-color: #efefed;
+}
+
+.inspecta-hero .hero-social-proof-label {
+  color: #666663;
+  font-size: 11px;
+}
+
+.inspecta-hero .hero-social-proof-label strong {
+  color: #000000;
+}
+
+.hero-doodle {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.hero-doodle-mic {
+  top: 262px;
+  left: max(4%, calc(50% - 580px));
+  width: 168px;
+  height: 176px;
+  transform: rotate(-9deg);
+  color: #ff5230;
+}
+
+.hero-sticker-image {
+  display: block;
+  width: 300%;
+  height: auto;
+}
+
+.hero-doodle-bulb {
+  top: 244px;
+  right: max(5%, calc(50% - 590px));
+  width: 156px;
+  height: 164px;
+  transform: rotate(7deg);
+  color: #a574f4;
+}
+
+.hero-doodle-spark {
+  position: absolute;
+  top: -5px;
+  right: -3px;
+}
+
+.hero-doodle-left-spark {
+  top: 455px;
+  left: max(5%, calc(50% - 650px));
+  width: 42px;
+  height: 42px;
+  color: #a574f4;
+}
+
+.hero-doodle-right-spark {
+  top: 445px;
+  right: max(6%, calc(50% - 650px));
+  width: 42px;
+  height: 42px;
+  color: #ff5230;
+}
+
+.inspecta-hero .inspecta-compass-wrap {
+  position: absolute;
+  z-index: 0;
+  right: auto;
+  bottom: -232px;
+  left: 50%;
+  display: block;
+  width: min(980px, 90vw);
+  height: 440px;
+  transform: translateX(-50%);
+}
+
+.inspecta-hero .hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.hero-compass {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hero-compass-outer,
+.hero-compass-inner {
+  fill: none;
+  stroke: rgb(0 0 0 / 19%);
+}
+
+.hero-compass-outer {
+  stroke-width: 2.5;
+}
+
+.hero-compass-inner {
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+
+.hero-compass-tick {
+  stroke: rgb(0 0 0 / 26%);
+  stroke-width: 1.5;
+}
+
+.hero-compass-tick.is-major {
+  stroke: rgb(0 0 0 / 48%);
+  stroke-width: 2.5;
+}
+
+.hero-compass-tick:nth-of-type(4n + 1) {
+  stroke: #ff5230;
+}
+
+.hero-compass-needle {
+  fill: none;
+  stroke: #000000;
+  stroke-width: 1.7;
+}
+
+.hero-compass-center {
+  fill: #efefed;
+  stroke: #ff5230;
+  stroke-width: 2.5;
+}
+
+.hero-compass-marker {
+  fill: none;
+  stroke: #ff5230;
+  stroke-width: 2.3;
+}
+
+.hero-compass-label {
+  fill: #777773;
+  font-family: "Inter Variable", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  top: -68px;
+  left: 50%;
+  display: flex;
+  min-width: 82px;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #000000;
+  color: #ffffff;
+  font-family: "Inter Variable", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.hero-scroll-arrow {
+  color: #ff5230;
+  font-size: 14px;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .inspecta-hero.hero-shell,
+  .inspecta-hero .hero-panel {
+    min-height: 820px;
+  }
+
+  .inspecta-hero .hero-panel {
+    padding-top: 155px;
+  }
+
+  .inspecta-hero .hero-title {
+    font-size: clamp(4rem, 10vw, 6rem);
+  }
+
+  .hero-doodle {
+    opacity: 0.72;
+    transform: scale(0.82);
+  }
+
+  .hero-doodle-mic {
+    top: 345px;
+    left: 4%;
+  }
+
+  .hero-doodle-bulb {
+    top: 335px;
+    right: 4%;
+  }
+
+  .hero-doodle-left-spark,
+  .hero-doodle-right-spark {
+    display: none;
+  }
+
+  .inspecta-hero .inspecta-compass-wrap {
+    bottom: -205px;
+    width: min(900px, 112vw);
+  }
+}
+
+@media (max-width: 600px) {
+  .inspecta-hero.hero-shell,
+  .inspecta-hero .hero-panel {
+    min-height: 810px;
+  }
+
+  .inspecta-hero .hero-container {
+    width: calc(100% - 32px);
+  }
+
+  .inspecta-hero .hero-panel {
+    padding: 142px 0 0;
+  }
+
+  .hero-eyebrow {
+    max-width: 310px;
+    margin: 0 auto 23px;
+    font-size: 9px;
+  }
+
+  .inspecta-hero .hero-title {
+    font-size: clamp(2.55rem, 10.2vw, 4rem);
+    letter-spacing: -0.075em;
+    line-height: 1.04;
+  }
+
+  .hero-title-capsule {
+    padding-inline: 0.22em;
+  }
+
+  .inspecta-hero .hero-description {
+    max-width: 440px;
+    margin-top: 22px;
+    font-size: 14px;
+  }
+
+  .inspecta-hero .hero-actions {
+    flex-wrap: wrap;
+    margin-top: 19px;
+  }
+
+  .inspecta-hero .hero-actions a {
+    min-height: 40px;
+    padding-inline: 15px;
+    font-size: 11px;
+  }
+
+  .inspecta-hero .hero-social-proof {
+    margin-top: 12px;
+  }
+
+  .inspecta-hero .hero-social-proof-label {
+    font-size: 10px;
+  }
+
+  .hero-doodle-mic {
+    top: 430px;
+    left: 3%;
+    transform: scale(0.62) rotate(-9deg);
+  }
+
+  .hero-doodle-bulb {
+    top: 421px;
+    right: 3%;
+    transform: scale(0.65) rotate(7deg);
+  }
+
+  .inspecta-hero .inspecta-compass-wrap {
+    bottom: -180px;
+    width: 150vw;
+    max-width: 760px;
+  }
+
+  .hero-compass-label {
+    font-size: 12px;
+  }
+
+  .hero-scroll-cue {
+    top: -53px;
+  }
+}
+
+@media (max-width: 390px) {
+  .inspecta-hero .hero-title {
+    font-size: clamp(2.35rem, 10vw, 2.7rem);
+  }
+
+  .inspecta-hero .hero-description {
+    font-size: 13px;
+  }
+}
