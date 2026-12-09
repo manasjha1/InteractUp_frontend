@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "../ui/Button";
-import interactUp_logo from "/interact-up-logo.png"
 
 export const navigationItems = [
   { label: "How it Works", href: "/#how-it-works" },
@@ -37,11 +36,17 @@ export function NavLink({
 
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <img
-      src="/interact-up-logo.png"
-      alt="InteractUp_logo"
-      className={`object-contain w-fit flex justify-center mx-auto`}
-    />
+    <div className="flex h-full w-full items-center justify-center overflow-hidden bg-transparent">
+      <h2
+        className={`flex max-w-full items-baseline justify-center gap-1 whitespace-nowrap font-heading font-semibold text-white ${compact ? "text-sm" : "text-lg"
+          }`}
+      >
+        Interact
+        <span className="rounded-full bg-purple-600 px-2 py-1 text-center text-sm font-medium text-white">
+          Up
+        </span>
+      </h2>
+    </div>
   );
 }
 
@@ -55,7 +60,7 @@ export function DesktopNavigation() {
         <NavLink
           key={item.href}
           href={item.href}
-          className="group relative rounded-full px-3.5 py-2.5 text-[13px] font-medium text-white/65 hover:bg-white/10 hover:text-white"
+          className="group relative rounded-full px-3.5 py-2.5 text-[13px] font-medium text-white/65 hover:bg-white hover:text-black"
         >
           <span className="relative block overflow-hidden">
             <span className="block transition-transform duration-300 ease-[cubic-bezier(0.6,0,0.2,1)] group-hover:-translate-y-full">
@@ -90,7 +95,7 @@ export function MobileNavigation({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -18 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-x-0 top-0 z-[-1] min-h-[70vh] rounded-b-[36px] bg-[#151515] px-5 pb-8 pt-24 text-white shadow-2xl lg:hidden"
+          className="absolute inset-x-0 top-0 z-[-1] min-h-[70vh] rounded-b-[36px] bg-black px-5 pb-8 pt-24 text-white shadow-2xl lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {navigationItems.map((item, index) => (
@@ -117,7 +122,7 @@ export function MobileNavigation({
               <NavLink
                 href="/register"
                 onClick={onClose}
-                className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#A574F4] to-[#FF5230] text-sm font-semibold text-white"
+                className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-white text-sm font-semibold text-black"
               >
                 Join free <ArrowUpRight size={16} aria-hidden="true" />
               </NavLink>
@@ -169,12 +174,12 @@ export function Navbar() {
 
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 hidden h-19 will-change-transform md:block"
+          className="absolute inset-x-0 top-0 h-19 will-change-transform block"
           style={{ filter: "url(#nav-shape)" }}
         >
           <div className="absolute -inset-x-10 -top-6 h-12 rounded-b-3xl bg-[#151515]" />
-          <div className="absolute left-6 top-0 h-18 w-45 rounded-b-3xl bg-[#151515]" />
-          <div className="absolute right-6 top-0 h-18 w-130 rounded-b-3xl bg-[#151515]" />
+          <div className="absolute left-6 top-0 h-18 w-30 rounded-b-3xl bg-[#151515]" />
+          <div className="absolute right-6 top-0 h-18 w-fit lg:w-190 rounded-b-3xl bg-[#151515]" />
         </div>
 
         <div className="relative hidden h-19 items-center justify-between px-6 md:flex">
@@ -182,14 +187,14 @@ export function Navbar() {
             href="/"
             aria-label="InteractUp home"
             onClick={() => setMenuOpen(false)}
-            className="pointer-events-auto grid h-16 w-16 place-items-center"
+            className="pointer-events-auto flex h-16 w-30 items-center justify-center overflow-hidden bg-transparent"
           >
             <Brand />
           </a>
 
           <nav
             aria-label="Main navigation"
-            className="pointer-events-auto flex h-13 items-center gap-1 rounded-b-3xl bg-[#151515] px-2"
+            className="pointer-events-auto flex h-13 items-center gap-1 rounded-b-3xl px-2"
           >
             <DesktopNavigation />
             <div className="ml-1 flex shrink-0 items-center border-l border-white/10 pl-2">
@@ -215,7 +220,7 @@ export function Navbar() {
             href="/"
             aria-label="InteractUp home"
             onClick={() => setMenuOpen(false)}
-            className="pointer-events-auto flex h-14 items-center rounded-b-[20px] bg-black px-0.5 shadow-sm"
+            className="pointer-events-auto flex h-14 w-30 items-center justify-center overflow-hidden rounded-b-[20px] bg-transparent shadow-none"
           >
             <Brand compact />
           </a>
