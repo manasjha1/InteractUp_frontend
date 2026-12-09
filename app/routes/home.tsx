@@ -45,7 +45,7 @@ export default function Home() {
     const smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
-      smooth: 1.15,
+      smooth: 1.8,
       effects: true,
       smoothTouch: 0.1,
     });
@@ -53,6 +53,10 @@ export default function Home() {
     const refreshId = window.setTimeout(() => {
       ScrollTrigger.refresh();
     }, 250);
+
+    document.fonts?.ready.then(() => {
+      ScrollTrigger.refresh();
+    });
 
     return () => {
       window.clearTimeout(refreshId);
