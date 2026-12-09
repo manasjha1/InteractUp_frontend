@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Hexagon, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "../ui/Button";
+import interactUp_logo from "/interact-up-logo.png"
 
-// These paths are temporary placeholders until the destination routes are implemented.
 export const navigationItems = [
   { label: "How it Works", href: "/#how-it-works" },
   { label: "Programs", href: "/programs" },
@@ -17,28 +17,57 @@ export function NavLink({
   href,
   children,
   onClick,
+  className = "",
 }: {
   href: string;
   children: React.ReactNode;
   onClick?: () => void;
+  className?: string;
 }) {
   return (
     <a
       href={href}
       onClick={onClick}
-      className="text-[13px] font-medium text-[#666666] transition-colors hover:text-[#A252F3]"
+      className={`transition-colors duration-300 ${className}`}
     >
       {children}
     </a>
   );
 }
 
+function Brand({ compact = false }: { compact?: boolean }) {
+  return (
+    <img
+      src="/interact-up-logo.png"
+      alt="InteractUp_logo"
+      className={`object-contain w-fit flex justify-center mx-auto`}
+    />
+  );
+}
+
 export function DesktopNavigation() {
   return (
-    <nav aria-label="Main navigation" className="hidden items-center gap-4 lg:flex xl:gap-6">
+    <nav
+      aria-label="Main navigation"
+      className="hidden items-center gap-1 lg:flex"
+    >
       {navigationItems.map((item) => (
-        <NavLink key={item.href} href={item.href}>
-          {item.label}
+        <NavLink
+          key={item.href}
+          href={item.href}
+          className="group relative rounded-full px-3.5 py-2.5 text-[13px] font-medium text-white/65 hover:bg-white/10 hover:text-white"
+        >
+          <span className="relative block overflow-hidden">
+            <span className="block transition-transform duration-300 ease-[cubic-bezier(0.6,0,0.2,1)] group-hover:-translate-y-full">
+              {item.label}
+            </span>
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 block translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.6,0,0.2,1)] group-hover:translate-y-0"
+            >
+              {item.label}
+            </span>
+          </span>
         </NavLink>
       ))}
     </nav>
@@ -57,32 +86,41 @@ export function MobileNavigation({
       {open && (
         <motion.div
           id="mobile-navigation"
-          initial={{ opacity: 0, y: -8 }}
+          initial={{ opacity: 0, y: -18 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
-          className="absolute inset-x-0 top-18 border-b border-[#000000]/10 bg-white/95 px-6 pb-7 pt-3 text-black shadow-xl backdrop-blur-2xl lg:hidden"
+          exit={{ opacity: 0, y: -18 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-x-0 top-0 z-[-1] min-h-[70vh] rounded-b-[36px] bg-[#151515] px-5 pb-8 pt-24 text-white shadow-2xl lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
-            {navigationItems.map((item) => (
-              <NavLink key={item.href} href={item.href} onClick={onClose}>
-                <span className="block border-b border-white/[0.07] py-3.5 text-[15px]">
-                  {item.label}
-                </span>
-              </NavLink>
+            {navigationItems.map((item, index) => (
+              <motion.a
+                key={item.href}
+                href={item.href}
+                onClick={onClose}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08 + index * 0.035 }}
+                className="border-b border-white/10 py-3.5 text-[24px] font-semibold uppercase tracking-[-0.04em]"
+              >
+                {item.label}
+              </motion.a>
             ))}
-            <div className="mt-5 flex items-center gap-5">
-              <NavLink href="/login" onClick={onClose}>
+            <div className="mt-7 grid grid-cols-2 gap-3">
+              <NavLink
+                href="/login"
+                onClick={onClose}
+                className="flex min-h-12 items-center justify-center rounded-full border border-white/15 text-sm font-medium text-white"
+              >
                 Log in
               </NavLink>
-              <Button
-                render={<a href="/register" />}
-                nativeButton={false}
+              <NavLink
+                href="/register"
                 onClick={onClose}
-                className="ui-button-primary min-h-10 px-6 text-xs font-semibold text-white"
+                className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#A574F4] to-[#FF5230] text-sm font-semibold text-white"
               >
-                Join free <ArrowUpRight size={15} aria-hidden="true" />
-              </Button>
+                Join free <ArrowUpRight size={16} aria-hidden="true" />
+              </NavLink>
             </div>
           </nav>
         </motion.div>
@@ -92,15 +130,7 @@ export function MobileNavigation({
 }
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const updateScrollState = () => setScrolled(window.scrollY > 24);
-    updateScrollState();
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    return () => window.removeEventListener("scroll", updateScrollState);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -118,52 +148,93 @@ export function Navbar() {
   }, [menuOpen]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b border-black/4 transition-[background-color,border-color,box-shadow] duration-300 ${scrolled || menuOpen
-        ? "bg-white/95 shadow-[0_8px_32px_rgba(0,0,0,0.06)] backdrop-blur-xl"
-        : "bg-white/90 backdrop-blur-md"
-        }`}
-    >
-      <div className="mx-auto grid h-19 w-full md:w-[90%] lg:w-[80%] grid-cols-[1fr_auto_1fr] items-center gap-5">
-        <a
-          href="/"
-          aria-label="InteractUp home"
-          className="flex shrink-0 items-center gap-2.5 justify-self-start"
-          onClick={() => setMenuOpen(false)}
-        >
-          <span className="grid h-9 w-9 place-items-center text-[#ED65AD]">
-            <Hexagon size={24} strokeWidth={2.2} aria-hidden="true" />
-          </span>
-          <span className="font-display text-[18px] font-semibold tracking-[-0.06em] text-black">
-            interact<span className="text-[#A252F3]">up</span>
-          </span>
-        </a>
-
-        <DesktopNavigation />
-
-        <div className="hidden shrink-0 items-center justify-self-end gap-5 lg:flex">
-          <NavLink href="/login">Log in</NavLink>
-          <Button
-            render={<a href="/register" />}
-            nativeButton={false}
-            className="min-h-10 rounded-full bg-linear-to-r from-[#B951D7] to-[#FF4E88] px-6 text-xs font-semibold text-white shadow-sm hover:brightness-105"
+    <>
+      <header
+        data-hero-nav="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-50"
+      >
+        <svg className="absolute size-0" aria-hidden="true">
+          <filter
+            id="nav-shape"
+            x="-10%"
+            y="-50%"
+            width="120%"
+            height="200%"
+            colorInterpolationFilters="sRGB"
           >
-            Join free <ArrowUpRight size={15} aria-hidden="true" />
-          </Button>
+            <feGaussianBlur in="SourceGraphic" stdDeviation="8" />
+            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" />
+          </filter>
+        </svg>
+
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 hidden h-19 will-change-transform md:block"
+          style={{ filter: "url(#nav-shape)" }}
+        >
+          <div className="absolute -inset-x-10 -top-6 h-12 rounded-b-3xl bg-[#151515]" />
+          <div className="absolute left-6 top-0 h-18 w-45 rounded-b-3xl bg-[#151515]" />
+          <div className="absolute right-6 top-0 h-18 w-130 rounded-b-3xl bg-[#151515]" />
         </div>
 
-        <button
-          type="button"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((isOpen) => !isOpen)}
-          className="col-start-3 grid h-11 w-11 place-items-center justify-self-end rounded-full border border-[#000000]/10 text-black transition-colors hover:bg-[#F1F1F1] lg:hidden"
-        >
-          {menuOpen ? <X size={19} /> : <Menu size={19} />}
-        </button>
+        <div className="relative hidden h-19 items-center justify-between px-6 md:flex">
+          <a
+            href="/"
+            aria-label="InteractUp home"
+            onClick={() => setMenuOpen(false)}
+            className="pointer-events-auto grid h-16 w-16 place-items-center"
+          >
+            <Brand />
+          </a>
+
+          <nav
+            aria-label="Main navigation"
+            className="pointer-events-auto flex h-13 items-center gap-1 rounded-b-3xl bg-[#151515] px-2"
+          >
+            <DesktopNavigation />
+            <div className="ml-1 flex shrink-0 items-center border-l border-white/10 pl-2">
+              <NavLink
+                href="/login"
+                className="rounded-full px-3 py-2.5 text-[13px] font-medium text-white/65 hover:text-white"
+              >
+                Log in
+              </NavLink>
+              <Button
+                render={<a href="/register" />}
+                nativeButton={false}
+                className="min-h-10 rounded-full bg-[#A574F4] px-5 text-xs font-semibold text-white shadow-sm hover:brightness-105"
+              >
+                Join free <ArrowUpRight size={15} aria-hidden="true" />
+              </Button>
+            </div>
+          </nav>
+        </div>
+
+        <div className="relative flex h-17 items-start justify-between px-4 pt-2.5 md:hidden">
+          <a
+            href="/"
+            aria-label="InteractUp home"
+            onClick={() => setMenuOpen(false)}
+            className="pointer-events-auto flex h-14 items-center rounded-b-[20px] bg-black px-0.5 shadow-sm"
+          >
+            <Brand compact />
+          </a>
+          <button
+            type="button"
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((isOpen) => !isOpen)}
+            className="pointer-events-auto grid h-12 w-12 place-items-center rounded-b-[20px] bg-[#151515] text-white"
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+
         <MobileNavigation open={menuOpen} onClose={() => setMenuOpen(false)} />
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
