@@ -1,11 +1,7 @@
 import {
   ArrowUpRight,
-  Check,
   ChevronRight,
-  Flag,
-  LoaderCircle,
-  Mic2,
-  WandSparkles,
+  Sparkles,
 } from "lucide-react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
@@ -58,24 +54,38 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       id="hero"
-      className="hero-shell pt-27 pb-12"
+      className="hero-shell inspecta-hero"
     >
       <div className="hero-container">
         <div className="hero-panel">
-          <div className="hero-content">
-            <h1 data-hero-title className="hero-title">
-              Start nervous. <span>Leave national.</span>
-            </h1>
-
-            <p
-              data-hero-copy
-              className="mt-5 max-w-125 text-[15px] font-medium leading-7 text-[#666] sm:text-base sm:leading-[1.8]"
-            >
-              Practise speaking, find your circle and build the confidence to take
-              your voice from your first 30-second speech to a national stage.
+          <div className="hero-content inspecta-hero-content">
+            <p className="text-xs text-gray-600 font-mono font-medium mx-auto my-5" data-hero-eyebrow>
+              INTERACTUP <span aria-hidden="true">·</span> SPEAKING &amp; PERSONAL
+              GROWTH
             </p>
 
-            <div data-hero-actions className="my-7 flex flex-wrap items-center gap-3">
+            <h1
+              data-hero-title
+              className="hero-title inspecta-hero-title"
+              aria-label="Start nervous. Leave national."
+            >
+              <span className="hero-title-line">
+                Start{" "}
+                <span className="hero-title-capsule">nervous.</span>
+              </span>
+              <span className="hero-title-line">
+                Leave{" "}
+                <span className="hero-title-accent">national.</span>
+              </span>
+            </h1>
+
+            <p data-hero-copy className="hero-description">
+              Practise speaking, find your circle and build the confidence to
+              take your voice from your first 30-second speech to a national
+              stage.
+            </p>
+
+            <div data-hero-actions className="hero-actions">
               <Button
                 render={<a href="/booth" />}
                 nativeButton={false}
@@ -92,7 +102,7 @@ export function HeroSection() {
                 Join free <ArrowUpRight size={16} aria-hidden="true" />
               </Button>
             </div>
-            <div className="hero-social-proof mt-10 md:mt-20 lg:mt-28">
+            {/* <div className="hero-social-proof">
               <div className="hero-social-avatars" aria-hidden="true">
                 <span><img src="/community-avatars/avatar-1.png" alt="" /></span>
                 <span><img src="/community-avatars/avatar-2.png" alt="" /></span>
@@ -100,26 +110,31 @@ export function HeroSection() {
                 <span><img src="/community-avatars/avatar-4.png" alt="" /></span>
                 <span><img src="/community-avatars/avatar-5.png" alt="" /></span>
               </div>
-              <p className="hero-social-proof-label">
-                <strong>10+</strong> National core community members
-              </p>
-            </div>
+            </div> */}
           </div>
 
-          <div data-hero-art className="hero-art-wrap">
+          <div className="hero-doodle hero-doodle-mic" aria-hidden="true">
+            <img className="hero-sticker-image" src="/hero-sticker.svg" alt="" />
+            <Sparkles className="hero-doodle-spark" size={16} />
+          </div>
+          <div className="hero-doodle hero-doodle-bulb" aria-hidden="true">
+            <img className="w-60 h-40" src="/hero-bulb.svg" alt="" />
+          </div>
+          <div className="hero-doodle hero-doodle-left-spark" aria-hidden="true">
+            <img className="w-20 h-18 rotate-6" src="/hero-spark.svg" alt="" />
+          </div>
+          <div className="hero-doodle hero-doodle-right-spark" aria-hidden="true">
+            <img className="w-20 h-18 rotate-6" src="/hero-spark-orange.svg" alt="" />
+          </div>
+
+          <div data-hero-art className="hero-art-wrap inspecta-compass-wrap">
             <HeroVisual />
-            <div className="hero-floating-prompt" aria-hidden="true">
-              <span className="hero-prompt-avatar"><WandSparkles size={18} /></span>
-              <span className="hero-prompt-copy">
-                <strong>Ready for a quick practice?</strong>
-                <span>Your next 30-second speech starts here.</span>
+            {/* <div className="hero-scroll-cue">
+              <span>SCROLL TO EXPLORE</span>
+              <span className="hero-scroll-arrow" aria-hidden="true">
+                ↓
               </span>
-              <span className="hero-prompt-state"><span>Start practice</span><ArrowUpRight size={15} /></span>
-              <span className="hero-prompt-progress">
-                <span className="hero-prompt-progress-label"><LoaderCircle size={15} /> Your voice is getting stronger</span>
-                <span className="hero-prompt-progress-track"><i /></span>
-              </span>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
