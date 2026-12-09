@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, Mic, Sparkles } from "lucide-react";
 import {
+  createEditorialTrigger,
+  createLineSplit,
   gsap,
   registerGsapPlugins,
   ScrambleTextPlugin,
   ScrollTrigger,
-  SplitText,
 } from "~/lib/gsap";
 import { InkButton } from "~/components/ui/InkButton";
 
@@ -24,20 +25,10 @@ export function BoothPromoSection() {
     const ctx = gsap.context(() => {
       media.add("(prefers-reduced-motion: no-preference)", () => {
         const heading = section.querySelector<HTMLElement>("#booth-promo-title");
-        const split = heading
-          ? SplitText.create(heading, {
-              type: "lines",
-              mask: "lines",
-              linesClass: "nc-split-line-mask",
-            })
-          : null;
+        const split = createLineSplit(heading);
 
         const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top 78%",
-            once: true,
-          },
+          scrollTrigger: createEditorialTrigger(section),
           defaults: { ease: "power3.out" },
         });
 
@@ -56,25 +47,24 @@ export function BoothPromoSection() {
           )
           .from(
             "[data-booth-fade]",
-            { y: 20, autoAlpha: 0, duration: 0.55, stagger: 0.08 },
-            0.22,
+            { y: 22, autoAlpha: 0, duration: 0.55, stagger: 0.08 },
+            0.2,
           )
-          .from(
+          .fromTo(
             "[data-booth-visual]",
-            { scale: 0.94, y: 26, autoAlpha: 0, duration: 0.85 },
-            0.18,
+            {
+              clipPath: "inset(10% 0% 10% 0% round 28px)",
+              scale: 0.92,
+              autoAlpha: 0,
+            },
+            {
+              clipPath: "inset(0% 0% 0% 0% round 28px)",
+              scale: 1,
+              autoAlpha: 1,
+              duration: 0.9,
+            },
+            0.16,
           );
-
-        gsap.to("[data-booth-visual]", {
-          y: -18,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.7,
-          },
-        });
 
         return () => split?.revert();
       });
@@ -94,7 +84,7 @@ export function BoothPromoSection() {
     >
       <div className="booth-promo-container">
         <div className="booth-promo-grid">
-          <div className="booth-promo-copy">
+          <div className="booth-promo-copy" data-speed="0.95">
             <p className="booth-promo-eyebrow">
               <Mic size={15} className="text-[#a574f4]" aria-hidden="true" />
               <span data-booth-eyebrow-text>SPEAKING PRACTICE</span>
@@ -124,22 +114,24 @@ export function BoothPromoSection() {
             </p>
           </div>
 
-          <div data-booth-visual className="booth-promo-visual">
-            <img
-              src="/speaker-booth-preview.svg"
-              alt="Speaker Booth preview showing a speech prompt, countdown timer, waveform, and performance scorecard"
-              width="760"
-              height="600"
-              loading="lazy"
-            />
-            <a
-              className="booth-promo-visual-link"
-              href="/booth"
-              data-cursor="Open"
-            >
-              Open Speaker Booth
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
+          <div data-speed="1.09">
+            <div data-booth-visual className="booth-promo-visual">
+              <img
+                src="/speaker-booth-preview.svg"
+                alt="Speaker Booth preview showing a speech prompt, countdown timer, waveform, and performance scorecard"
+                width="760"
+                height="600"
+                loading="lazy"
+              />
+              <a
+                className="booth-promo-visual-link"
+                href="/booth"
+                data-cursor="Open"
+              >
+                Open Speaker Booth
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
