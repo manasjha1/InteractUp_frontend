@@ -83,7 +83,7 @@ export function QuickDock() {
             aria-modal="true"
             aria-label="InteractUp quick spaces"
           >
-            <div className="mx-auto max-w-[1160px]">
+            <div className="mx-auto max-w-290">
               <div className="flex items-center justify-between gap-4 pb-6 border-b border-black/10">
                 <div className="flex items-center gap-3">
                   <h2 className="m-0 text-3xl font-normal tracking-tight font-display-nc">
