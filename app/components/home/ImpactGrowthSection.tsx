@@ -7,13 +7,14 @@ import {
   UsersRound,
 } from "lucide-react";
 import {
+  createEditorialTrigger,
+  createLineSplit,
   DrawSVGPlugin,
   gsap,
   MotionPathPlugin,
   registerGsapPlugins,
   ScrambleTextPlugin,
   ScrollTrigger,
-  SplitText,
 } from "~/lib/gsap";
 
 const growthPillars = [
@@ -24,6 +25,7 @@ const growthPillars = [
     description:
       "Build confidence through public speaking, impromptu challenges, fluency practice, debates and opportunities to express your ideas.",
     visual: "voice",
+    speed: "0.96",
   },
   {
     id: "community",
@@ -32,6 +34,7 @@ const growthPillars = [
     description:
       "Connect with supportive peers, discover shared interests and become part of communities where people learn and grow together.",
     visual: "community",
+    speed: "1.06",
   },
   {
     id: "growth",
@@ -40,6 +43,7 @@ const growthPillars = [
     description:
       "Develop practical soft skills, explore new interests, participate in collaborative learning and turn experiences into achievements.",
     visual: "growth",
+    speed: "0.94",
   },
 ] as const;
 
@@ -156,20 +160,10 @@ export function ImpactGrowthSection() {
     const context = gsap.context(() => {
       media.add("(prefers-reduced-motion: no-preference)", () => {
         const titleEl = section.querySelector<HTMLElement>("[data-impact-heading]");
-        const split = titleEl
-          ? SplitText.create(titleEl, {
-              type: "lines",
-              mask: "lines",
-              linesClass: "nc-split-line-mask",
-            })
-          : null;
+        const split = createLineSplit(titleEl);
 
         const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top 78%",
-            once: true,
-          },
+          scrollTrigger: createEditorialTrigger(section),
           defaults: { ease: "power3.out" },
         });
 
@@ -189,21 +183,35 @@ export function ImpactGrowthSection() {
           )
           .from(
             "[data-impact-description]",
-            { autoAlpha: 0, y: 18, duration: 0.55 },
-            0.22,
+            { autoAlpha: 0, y: 20, duration: 0.55 },
+            0.2,
           )
           .from(
             "[data-growth-card-reveal]",
-            { y: 32, autoAlpha: 0, duration: 0.65, stagger: 0.12 },
+            {
+              y: 36,
+              scale: 0.96,
+              autoAlpha: 0,
+              duration: 0.7,
+              stagger: 0.12,
+            },
+            0.24,
+          )
+          .from(
+            ".growth-card .pillar-visual",
+            {
+              clipPath: "inset(10% 0% 10% 0% round 18px)",
+              duration: 0.75,
+              stagger: 0.12,
+            },
             0.28,
           )
           .from(
             "[data-impact-network-path]",
-            { drawSVG: "0%", duration: 1.1, ease: "power2.out" },
-            0.45,
+            { drawSVG: "0%", duration: 1.05, ease: "power2.out" },
+            0.42,
           );
 
-        // Ambient voice wave pulse
         gsap.to("[data-voice-bar]", {
           scaleY: 1.35,
           duration: 0.6,
@@ -213,7 +221,6 @@ export function ImpactGrowthSection() {
           stagger: { each: 0.06, from: "center" },
         });
 
-        // MotionPath traveling pulse on Community network
         const pulseDot = section.querySelector("[data-impact-pulse]");
         const netPath = section.querySelector("[data-impact-network-path]");
         if (pulseDot && netPath) {
@@ -248,7 +255,7 @@ export function ImpactGrowthSection() {
     >
       <div id="how-it-works" className="impact-container">
         <div className="impact-intro">
-          <div className="impact-intro-heading">
+          <div className="impact-intro-heading" data-speed="0.97">
             <p className="impact-eyebrow" data-impact-eyebrow>
               OUR GROWTH PROMISE
             </p>
@@ -261,7 +268,11 @@ export function ImpactGrowthSection() {
               <span className="impact-title-accent">together.</span>
             </h2>
           </div>
-          <p className="impact-description" data-impact-description>
+          <p
+            className="impact-description"
+            data-impact-description
+            data-speed="1.03"
+          >
             InteractUp is built on three core pillars designed to make you more
             confident, supportive, and happy.
           </p>
@@ -269,24 +280,22 @@ export function ImpactGrowthSection() {
 
         <div className="growth-cards">
           {growthPillars.map((pillar) => (
-            <div
-              className="growth-card-reveal"
-              data-growth-card-reveal
-              key={pillar.id}
-            >
-              <article
-                aria-labelledby={`growth-pillar-${pillar.id}`}
-                className="growth-card hover:-translate-y-1.5"
-              >
-                <PillarVisual visual={pillar.visual} />
-                <div className="growth-card-copy">
-                  <p className="growth-card-category">{pillar.category}</p>
-                  <h3 id={`growth-pillar-${pillar.id}`}>{pillar.title}</h3>
-                  <p className="growth-card-description">
-                    {pillar.description}
-                  </p>
-                </div>
-              </article>
+            <div key={pillar.id} data-speed={pillar.speed}>
+              <div className="growth-card-reveal" data-growth-card-reveal>
+                <article
+                  aria-labelledby={`growth-pillar-${pillar.id}`}
+                  className="growth-card hover:-translate-y-1.5"
+                >
+                  <PillarVisual visual={pillar.visual} />
+                  <div className="growth-card-copy">
+                    <p className="growth-card-category">{pillar.category}</p>
+                    <h3 id={`growth-pillar-${pillar.id}`}>{pillar.title}</h3>
+                    <p className="growth-card-description">
+                      {pillar.description}
+                    </p>
+                  </div>
+                </article>
+              </div>
             </div>
           ))}
         </div>
