@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
 import { Flame } from "lucide-react";
 import {
+  createEditorialTrigger,
+  createLineSplit,
   gsap,
   registerGsapPlugins,
   ScrambleTextPlugin,
   ScrollTrigger,
-  SplitText,
 } from "~/lib/gsap";
 import { InkButton } from "~/components/ui/InkButton";
 
@@ -24,20 +25,10 @@ export function StreakArenaPromoSection() {
     const ctx = gsap.context(() => {
       media.add("(prefers-reduced-motion: no-preference)", () => {
         const heading = section.querySelector<HTMLElement>("#streak-arena-promo-title");
-        const split = heading
-          ? SplitText.create(heading, {
-              type: "lines",
-              mask: "lines",
-              linesClass: "nc-split-line-mask",
-            })
-          : null;
+        const split = createLineSplit(heading);
 
         const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top 78%",
-            once: true,
-          },
+          scrollTrigger: createEditorialTrigger(section),
           defaults: { ease: "power3.out" },
         });
 
@@ -57,24 +48,23 @@ export function StreakArenaPromoSection() {
           .from(
             "[data-streak-fade]",
             { y: 20, autoAlpha: 0, duration: 0.55, stagger: 0.08 },
-            0.22,
+            0.2,
           )
-          .from(
+          .fromTo(
             "[data-streak-visual]",
-            { scale: 0.94, y: 26, autoAlpha: 0, duration: 0.85 },
-            0.18,
+            {
+              clipPath: "inset(10% 0% 10% 0% round 28px)",
+              scale: 0.92,
+              autoAlpha: 0,
+            },
+            {
+              clipPath: "inset(0% 0% 0% 0% round 28px)",
+              scale: 1,
+              autoAlpha: 1,
+              duration: 0.9,
+            },
+            0.16,
           );
-
-        gsap.to("[data-streak-visual]", {
-          y: -18,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.7,
-          },
-        });
 
         return () => split?.revert();
       });
@@ -94,7 +84,7 @@ export function StreakArenaPromoSection() {
     >
       <div className="booth-promo-container">
         <div className="booth-promo-grid">
-          <div className="booth-promo-copy">
+          <div className="booth-promo-copy" data-speed="0.95">
             <p className="booth-promo-eyebrow">
               <Flame size={15} className="text-[#ff5230]" aria-hidden="true" />
               <span data-streak-eyebrow-text>STREAK ARENA</span>
@@ -115,17 +105,19 @@ export function StreakArenaPromoSection() {
             </div>
           </div>
 
-          <div
-            data-streak-visual
-            className="booth-promo-visual streak-arena-promo-visual"
-          >
-            <img
-              src="/streak-arena-preview.svg"
-              alt="Streak Arena preview showing a seven-day streak and weekly activity"
-              width="760"
-              height="600"
-              loading="lazy"
-            />
+          <div data-speed="1.09">
+            <div
+              data-streak-visual
+              className="booth-promo-visual streak-arena-promo-visual"
+            >
+              <img
+                src="/streak-arena-preview.svg"
+                alt="Streak Arena preview showing a seven-day streak and weekly activity"
+                width="760"
+                height="600"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
       </div>
