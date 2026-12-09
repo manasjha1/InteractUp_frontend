@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { MotionConfig, motion } from "framer-motion";
 import {
   Check,
   Mic2,
@@ -7,17 +6,15 @@ import {
   UserRound,
   UsersRound,
 } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
-
-const impactHighlights = [
-  { value: "14+", label: "Active initiatives" },
-  { value: "100%", label: "Free community" },
-  { value: "Peers", label: "A supportive network" },
-  { value: "Practice", label: "Learning through experience" },
-] as const;
+import {
+  DrawSVGPlugin,
+  gsap,
+  MotionPathPlugin,
+  registerGsapPlugins,
+  ScrambleTextPlugin,
+  ScrollTrigger,
+  SplitText,
+} from "~/lib/gsap";
 
 const growthPillars = [
   {
@@ -57,7 +54,7 @@ function VoiceVisual() {
       </div>
       <div className="voice-wave">
         {waveformHeights.map((height, index) => (
-          <span key={index} style={{ height }} />
+          <span key={index} data-voice-bar style={{ height }} />
         ))}
       </div>
       <span className="voice-caption">YOUR VOICE MATTERS</span>
@@ -74,7 +71,11 @@ function CommunityVisual() {
         fill="none"
         aria-hidden="true"
       >
-        <path d="M64 45 150 82 252 42M64 45l86 82 102-85M150 82l102-40" />
+        <path
+          data-impact-network-path
+          d="M64 45 150 82 252 42M64 45l86 82 102-85M150 82l102-40"
+        />
+        <circle data-impact-pulse r="4" fill="#ff5230" cx="64" cy="45" />
       </svg>
       <span className="community-node community-node-one">
         <UserRound size={17} />
@@ -105,7 +106,7 @@ function GrowthVisual() {
           <TrendingUp size={17} strokeWidth={1.8} />
         </div>
         <div className="growth-journey-line">
-          <span />
+          <span data-growth-line-fill />
         </div>
         <div className="growth-steps">
           <div className="growth-step">
@@ -128,7 +129,11 @@ function GrowthVisual() {
   );
 }
 
-function PillarVisual({ visual }: { visual: (typeof growthPillars)[number]["visual"] }) {
+function PillarVisual({
+  visual,
+}: {
+  visual: (typeof growthPillars)[number]["visual"];
+}) {
   if (visual === "voice") return <VoiceVisual />;
   if (visual === "community") return <CommunityVisual />;
   return <GrowthVisual />;
@@ -138,35 +143,93 @@ export function ImpactGrowthSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    registerGsapPlugins();
+    void ScrollTrigger;
+    void DrawSVGPlugin;
+    void MotionPathPlugin;
+    void ScrambleTextPlugin;
+
     const section = sectionRef.current;
     if (!section) return;
 
     const media = gsap.matchMedia();
     const context = gsap.context(() => {
       media.add("(prefers-reduced-motion: no-preference)", () => {
+        const titleEl = section.querySelector<HTMLElement>("[data-impact-heading]");
+        const split = titleEl
+          ? SplitText.create(titleEl, {
+              type: "lines",
+              mask: "lines",
+              linesClass: "nc-split-line-mask",
+            })
+          : null;
+
         const timeline = gsap.timeline({
           scrollTrigger: {
             trigger: section,
-            start: "top 75%",
+            start: "top 78%",
             once: true,
           },
-          defaults: { ease: "power2.out" },
+          defaults: { ease: "power3.out" },
         });
 
         timeline
-          .from("[data-impact-eyebrow]", { y: 8, duration: 0.35 })
-          .from("[data-impact-heading]", { y: 18, duration: 0.6 }, "-=0.1")
-          .from("[data-impact-description]", { y: 14, duration: 0.5 }, "-=0.28")
+          .to("[data-impact-eyebrow]", {
+            duration: 0.65,
+            scrambleText: {
+              text: "OUR GROWTH PROMISE",
+              chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ ",
+              speed: 0.7,
+            },
+          })
           .from(
-            "[data-impact-stat]",
-            { y: 12, duration: 0.42, stagger: 0.08 },
-            "-=0.14",
+            split ? split.lines : "[data-impact-heading]",
+            { yPercent: 110, autoAlpha: 0, duration: 0.75, stagger: 0.08 },
+            0.08,
+          )
+          .from(
+            "[data-impact-description]",
+            { autoAlpha: 0, y: 18, duration: 0.55 },
+            0.22,
           )
           .from(
             "[data-growth-card-reveal]",
-            { y: 18, duration: 0.55, stagger: 0.12 },
-            "-=0.1",
+            { y: 32, autoAlpha: 0, duration: 0.65, stagger: 0.12 },
+            0.28,
+          )
+          .from(
+            "[data-impact-network-path]",
+            { drawSVG: "0%", duration: 1.1, ease: "power2.out" },
+            0.45,
           );
+
+        // Ambient voice wave pulse
+        gsap.to("[data-voice-bar]", {
+          scaleY: 1.35,
+          duration: 0.6,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          stagger: { each: 0.06, from: "center" },
+        });
+
+        // MotionPath traveling pulse on Community network
+        const pulseDot = section.querySelector("[data-impact-pulse]");
+        const netPath = section.querySelector("[data-impact-network-path]");
+        if (pulseDot && netPath) {
+          gsap.to(pulseDot, {
+            duration: 4.4,
+            repeat: -1,
+            ease: "none",
+            motionPath: {
+              path: netPath as SVGPathElement,
+              align: netPath as SVGPathElement,
+              alignOrigin: [0.5, 0.5],
+            },
+          });
+        }
+
+        return () => split?.revert();
       });
     }, section);
 
@@ -183,50 +246,50 @@ export function ImpactGrowthSection() {
       className="impact-section"
       aria-labelledby="impact-growth-title"
     >
-      <div className="impact-container">
+      <div id="how-it-works" className="impact-container">
         <div className="impact-intro">
           <div className="impact-intro-heading">
             <p className="impact-eyebrow" data-impact-eyebrow>
               OUR GROWTH PROMISE
             </p>
-            <h2 id="impact-growth-title" className="impact-title" data-impact-heading>
+            <h2
+              id="impact-growth-title"
+              className="impact-title"
+              data-impact-heading
+            >
               Growth is better when we grow{" "}
               <span className="impact-title-accent">together.</span>
             </h2>
           </div>
           <p className="impact-description" data-impact-description>
-            InteractUp is built on three core pillars designed to make you more confident, supportive, and happy.
+            InteractUp is built on three core pillars designed to make you more
+            confident, supportive, and happy.
           </p>
         </div>
 
-
-
-        <MotionConfig reducedMotion="user">
-          <div className="growth-cards">
-            {growthPillars.map((pillar) => (
-              <div
-                className="growth-card-reveal"
-                data-growth-card-reveal
-                key={pillar.id}
+        <div className="growth-cards">
+          {growthPillars.map((pillar) => (
+            <div
+              className="growth-card-reveal"
+              data-growth-card-reveal
+              key={pillar.id}
+            >
+              <article
+                aria-labelledby={`growth-pillar-${pillar.id}`}
+                className="growth-card hover:-translate-y-1.5"
               >
-                <motion.article
-                  aria-labelledby={`growth-pillar-${pillar.id}`}
-                  className="growth-card"
-                  whileHover={{ y: -4 }}
-                  whileTap={{ scale: 0.995 }}
-                  transition={{ duration: 0.22, ease: "easeOut" }}
-                >
-                  <PillarVisual visual={pillar.visual} />
-                  <div className="growth-card-copy">
-                    <p className="growth-card-category">{pillar.category}</p>
-                    <h3 id={`growth-pillar-${pillar.id}`}>{pillar.title}</h3>
-                    <p className="growth-card-description">{pillar.description}</p>
-                  </div>
-                </motion.article>
-              </div>
-            ))}
-          </div>
-        </MotionConfig>
+                <PillarVisual visual={pillar.visual} />
+                <div className="growth-card-copy">
+                  <p className="growth-card-category">{pillar.category}</p>
+                  <h3 id={`growth-pillar-${pillar.id}`}>{pillar.title}</h3>
+                  <p className="growth-card-description">
+                    {pillar.description}
+                  </p>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
