@@ -110,6 +110,28 @@ export function handleInkPointerMove(event: React.MouseEvent<HTMLElement>) {
   event.currentTarget.style.setProperty("--y", `${y}%`);
 }
 
+export function createEditorialTrigger(
+  trigger: gsap.DOMTarget,
+  overrides: Partial<ScrollTrigger.Vars> = {},
+): ScrollTrigger.Vars {
+  return {
+    trigger,
+    start: "top 86%",
+    end: "bottom 14%",
+    toggleActions: "play reverse play reverse",
+    ...overrides,
+  };
+}
+
+export function createLineSplit(target: gsap.DOMTarget | null) {
+  if (!target) return null;
+  return SplitText.create(target, {
+    type: "lines",
+    mask: "lines",
+    linesClass: "nc-split-line-mask",
+  });
+}
+
 export {
   gsap,
   ScrollTrigger,
