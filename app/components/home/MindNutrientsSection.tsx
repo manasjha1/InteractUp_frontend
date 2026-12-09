@@ -121,7 +121,7 @@ export function MindNutrientsSection() {
             <div className="mind-nutrients-bento-footer">
               <h3>Join the circle.</h3>
               <a
-                className="mind-nutrients-bento-cta nc-ink-btn !min-h-0 !p-0"
+                className="mind-nutrients-bento-cta nc-ink-btn min-h-0! p-0!"
                 href={inviteFormUrl}
                 target="_blank"
                 rel="noopener noreferrer"
