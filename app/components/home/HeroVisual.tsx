@@ -28,6 +28,22 @@ const lowerTicks = Array.from({ length: 23 }, (_, index) => {
   };
 });
 
+const compassNumbers = Array.from({ length: 7 }, (_, index) => {
+  const svgAngleDeg = 270 - index * 30;
+  const angleRad = (svgAngleDeg * Math.PI) / 180;
+  const labelRadius = 276;
+  const x = 400 + Math.cos(angleRad) * labelRadius;
+  const y = 400 + Math.sin(angleRad) * labelRadius;
+  const uprightRotation = -(90 + index * 30);
+
+  return {
+    label: String(index + 1).padStart(2, "0"),
+    x,
+    y,
+    uprightRotation,
+  };
+});
+
 export function HeroVisual() {
   return (
     <div className="hero-art" aria-hidden="true">
@@ -81,25 +97,20 @@ export function HeroVisual() {
             y2={tick.y2}
           />
         ))}
-        <text
-          className="hero-compass-label"
-          x="146"
-          y="338"
-          transform="rotate(-38 146 338)"
-        >
-          FIND YOUR VOICE
-        </text>
-        <text className="hero-compass-label" x="330" y="113">
-          PRACTISE
-        </text>
-        <text
-          className="hero-compass-label"
-          x="540"
-          y="338"
-          transform="rotate(38 540 338)"
-        >
-          TAKE THE STAGE
-        </text>
+        {compassNumbers.map((item, index) => (
+          <text
+            key={item.label}
+            className="hero-compass-label hero-compass-number"
+            data-compass-number={index}
+            x={item.x}
+            y={item.y}
+            dominantBaseline="central"
+            transform={`rotate(${item.uprightRotation} ${item.x} ${item.y})`}
+            style={{ opacity: 0 }}
+          >
+            {item.label}
+          </text>
+        ))}
         <path className="hero-compass-needle" d="M400 402 L400 236" />
         <circle className="hero-compass-center" cx="400" cy="236" r="7" />
         <path className="hero-compass-marker" d="M400 400 L400 207" />
