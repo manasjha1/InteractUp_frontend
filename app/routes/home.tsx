@@ -13,7 +13,6 @@ import { MindNutrientsSection } from "../components/home/MindNutrientsSection";
 import { AmbientLayers } from "../components/nicecrate/AmbientLayers";
 import { CustomCursor } from "../components/nicecrate/CustomCursor";
 import { ScrollProgressRail } from "../components/nicecrate/ScrollProgressRail";
-import { IntroPreloader } from "../components/nicecrate/IntroPreloader";
 import { QuickDock } from "../components/nicecrate/QuickDock";
 import {
   prefersReducedMotion,
@@ -22,7 +21,7 @@ import {
   ScrollTrigger,
 } from "~/lib/gsap";
 
-export function meta({}: Route.MetaArgs) {
+export function meta({ }: Route.MetaArgs) {
   return [
     { title: "InteractUp — Discover your potential" },
     {
@@ -64,7 +63,6 @@ export default function Home() {
 
   return (
     <>
-      <IntroPreloader />
       <AmbientLayers focusMode={focusMode} />
       <CustomCursor />
       <ScrollProgressRail />
