@@ -171,8 +171,8 @@ const PhotoCard = memo<PhotoCardProps>(
               mode === 'dark'
                 ? '1px solid rgba(255, 255, 255, 0.1)'
                 : mode === 'custom'
-                ? '1px solid rgba(232, 121, 46, 0.18)'
-                : '1px solid rgba(0, 0, 0, 0.08)',
+                  ? '1px solid rgba(232, 121, 46, 0.18)'
+                  : '1px solid rgba(0, 0, 0, 0.08)',
             boxShadow:
               mode === 'dark'
                 ? '0 16px 40px -16px rgba(0, 0, 0, 0.65)'
@@ -218,8 +218,8 @@ const PhotoCard = memo<PhotoCardProps>(
               className={cn(
                 'absolute inset-0 flex flex-col justify-end gap-2 p-6',
                 mode === 'dark'
-                  ? 'bg-gradient-to-br from-zinc-900 to-zinc-950 text-zinc-100'
-                  : 'bg-gradient-to-br from-zinc-100 to-zinc-200/80 text-zinc-900'
+                  ? 'bg-linear-to-br from-zinc-900 to-zinc-950 text-zinc-100'
+                  : 'bg-linear-to-br from-zinc-100 to-zinc-200/80 text-zinc-900'
               )}
             >
               {category && (
@@ -305,12 +305,12 @@ export const WheelCarousel = forwardRef<WheelCarouselRef, WheelCarouselProps>(
       () =>
         mode === 'custom'
           ? {
-              bg: background || '#fff6ec',
-              text: textColor || 'rgba(180, 90, 20, 0.45)',
-              sel: selectedColor || '#b4541e',
-              marker: markerColor || selectedColor || '#b4541e',
-              panel: background || '#fff6ec',
-            }
+            bg: background || '#fff6ec',
+            text: textColor || 'rgba(180, 90, 20, 0.45)',
+            sel: selectedColor || '#b4541e',
+            marker: markerColor || selectedColor || '#b4541e',
+            panel: background || '#fff6ec',
+          }
           : THEME_PRESETS[mode] || THEME_PRESETS.light,
       [background, markerColor, mode, selectedColor, textColor],
     );
@@ -582,7 +582,7 @@ export const WheelCarousel = forwardRef<WheelCarouselRef, WheelCarouselProps>(
 
         try {
           e.currentTarget.setPointerCapture(e.pointerId);
-        } catch {}
+        } catch { }
         scheduleLoop();
       },
       [controlledPosition, disableDrag, externalControl, scheduleLoop]
@@ -623,7 +623,7 @@ export const WheelCarousel = forwardRef<WheelCarouselRef, WheelCarouselProps>(
           isDragging.current = false;
           try {
             e.currentTarget.releasePointerCapture(e.pointerId);
-          } catch {}
+          } catch { }
           scheduleLoop();
         }
       },
@@ -828,14 +828,14 @@ export const WheelCarouselDemo: React.FC = () => {
       style={{ backgroundColor: customBg }}
     >
       <div
-        className="pointer-events-none absolute top-[12%] left-[10%] h-[450px] w-[450px] animate-pulse rounded-full opacity-60 blur-[70px]"
+        className="pointer-events-none absolute top-[12%] left-[10%] h-112.5 w-112.5 animate-pulse rounded-full opacity-60 blur-[70px]"
         style={{
           background:
             'radial-gradient(circle, rgba(232, 121, 46, 0.18) 0%, transparent 70%)',
         }}
       />
       <div
-        className="pointer-events-none absolute right-[15%] bottom-[10%] h-[500px] w-[500px] rounded-full opacity-60 blur-[80px]"
+        className="pointer-events-none absolute right-[15%] bottom-[10%] h-125 w-125 rounded-full opacity-60 blur-[80px]"
         style={{
           background:
             'radial-gradient(circle, rgba(180, 84, 30, 0.14) 0%, transparent 70%)',
