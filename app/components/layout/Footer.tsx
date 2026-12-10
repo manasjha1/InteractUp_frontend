@@ -138,11 +138,10 @@ export function Footer({
               type="button"
               onClick={onToggleFocus}
               data-cursor={focusMode ? "Bring planes back" : "Open"}
-              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono-nc text-[11px] transition-colors cursor-pointer ${
-                focusMode
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono-nc text-[11px] transition-colors cursor-pointer ${focusMode
                   ? "border-[#ff5230] bg-[#ff5230] text-white"
                   : "border-white/15 bg-white/5 text-white/80 hover:border-white/35"
-              }`}
+                }`}
             >
               <Moon size={13} aria-hidden="true" />
               <span>{focusMode ? "FOCUS ON" : "FOCUS OFF"}</span>
