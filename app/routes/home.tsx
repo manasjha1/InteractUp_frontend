@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
 import type { Route } from "./+types/home";
 import { HeroSection } from "../components/home/HeroSection";
+import { StagesWheelSection } from "../components/home/StagesWheelSection";
 import { GoodwillFoundationsSection } from "../components/home/GoodwillFoundationsSection";
 import { ImpactGrowthSection } from "../components/home/ImpactGrowthSection";
 import { UniversityImmersionSection } from "../components/home/UniversityImmersionSection";
-import { BoothPromoSection } from "../components/home/BoothPromoSection";
-import { CircleMatchPromoSection } from "../components/home/CircleMatchPromoSection";
-import { StreakArenaPromoSection } from "../components/home/StreakArenaPromoSection";
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
 import { CommunityTestimonialsSection } from "../components/home/CommunityTestimonialsSection";
@@ -77,10 +75,8 @@ export default function Home() {
         <div id="smooth-content">
           <main>
             <HeroSection />
+            <StagesWheelSection />
             <ImpactGrowthSection />
-            <BoothPromoSection />
-            <CircleMatchPromoSection />
-            <StreakArenaPromoSection />
             <GoodwillFoundationsSection />
             <UniversityImmersionSection />
             <StartupLaunchpadSection />
