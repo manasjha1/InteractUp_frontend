@@ -13,8 +13,8 @@ export function AmbientLayers({ focusMode }: { focusMode: boolean }) {
   const planesLayerRef = useRef<HTMLDivElement>(null);
   const purplePlaneRef = useRef<HTMLDivElement>(null);
   const orangePlaneRef = useRef<HTMLDivElement>(null);
-  const purpleTrailRef = useRef<SVGPathElement>(null);
-  const orangeTrailRef = useRef<SVGPathElement>(null);
+  // const purpleTrailRef = useRef<SVGPathElement>(null);
+  // const orangeTrailRef = useRef<SVGPathElement>(null);
 
   // Ambient caustic shadow light canvas
   useEffect(() => {
@@ -95,9 +95,9 @@ export function AmbientLayers({ focusMode }: { focusMode: boolean }) {
     const layer = planesLayerRef.current;
     const purplePlane = purplePlaneRef.current;
     const orangePlane = orangePlaneRef.current;
-    const purpleTrail = purpleTrailRef.current;
-    const orangeTrail = orangeTrailRef.current;
-    if (!layer || !purplePlane || !orangePlane || !purpleTrail || !orangeTrail) {
+    // const purpleTrail = purpleTrailRef.current;
+    // const orangeTrail = orangeTrailRef.current;
+    if (!layer || !purplePlane || !orangePlane) {
       return;
     }
 
@@ -111,81 +111,81 @@ export function AmbientLayers({ focusMode }: { focusMode: boolean }) {
         transformOrigin: "50% 50%",
       });
 
-      const orangeTl = gsap.timeline({ repeat: -1, repeatDelay: 1.5 });
-      orangeTl
-        .set(orangeTrail, { drawSVG: "0% 0%", opacity: 0.45 })
-        .to(
-          orangePlane,
-          {
-            duration: 13,
-            ease: "sine.inOut",
-            motionPath: {
-              path: orangeTrail,
-              align: orangeTrail,
-              alignOrigin: [0.5, 0.5],
-              autoRotate: true,
-            },
-          },
-          0,
-        )
-        .to(
-          orangeTrail,
-          {
-            duration: 6.5,
-            drawSVG: "0% 34%",
-            ease: "sine.out",
-          },
-          0,
-        )
-        .to(
-          orangeTrail,
-          {
-            duration: 6.5,
-            drawSVG: "72% 100%",
-            opacity: 0,
-            ease: "sine.in",
-          },
-          6.5,
-        );
+      // const orangeTl = gsap.timeline({ repeat: -1, repeatDelay: 1.5 });
+      // orangeTl
+      //   .set(orangeTrail, { drawSVG: "0% 0%", opacity: 0.45 })
+      //   .to(
+      //     orangePlane,
+      //     {
+      //       duration: 13,
+      //       ease: "sine.inOut",
+      //       motionPath: {
+      //         path: orangeTrail,
+      //         align: orangeTrail,
+      //         alignOrigin: [0.5, 0.5],
+      //         autoRotate: true,
+      //       },
+      //     },
+      //     0,
+      //   )
+      //   .to(
+      //     orangeTrail,
+      //     {
+      //       duration: 6.5,
+      //       drawSVG: "0% 34%",
+      //       ease: "sine.out",
+      //     },
+      //     0,
+      //   )
+      //   .to(
+      //     orangeTrail,
+      //     {
+      //       duration: 6.5,
+      //       drawSVG: "72% 100%",
+      //       opacity: 0,
+      //       ease: "sine.in",
+      //     },
+      //     6.5,
+      //   );
 
-      const purpleTl = gsap.timeline({ repeat: -1, delay: 4.2, repeatDelay: 2.2 });
-      purpleTl
-        .set(purpleTrail, { drawSVG: "0% 0%", opacity: 0.45 })
-        .to(
-          purplePlane,
-          {
-            duration: 15,
-            ease: "sine.inOut",
-            motionPath: {
-              path: purpleTrail,
-              align: purpleTrail,
-              alignOrigin: [0.5, 0.5],
-              autoRotate: true,
-            },
-          },
-          0,
-        )
-        .to(
-          purpleTrail,
-          {
-            duration: 7.5,
-            drawSVG: "0% 34%",
-            ease: "sine.out",
-          },
-          0,
-        )
-        .to(
-          purpleTrail,
-          {
-            duration: 7.5,
-            drawSVG: "70% 100%",
-            opacity: 0,
-            ease: "sine.in",
-          },
-          7.5,
-        );
+      // const purpleTl = gsap.timeline({ repeat: -1, delay: 4.2, repeatDelay: 2.2 });
+      // purpleTl
+      //   .set(purpleTrail, { drawSVG: "0% 0%", opacity: 0.45 })
+      //   .to(
+      //     purplePlane,
+      //     {
+      //       duration: 15,
+      //       ease: "sine.inOut",
+      //       motionPath: {
+      //         path: purpleTrail,
+      //         align: purpleTrail,
+      //         alignOrigin: [0.5, 0.5],
+      //         autoRotate: true,
+      //       },
+      //     },
+      //     0,
+      //   )
+      //   .to(
+      //     purpleTrail,
+      //     {
+      //       duration: 7.5,
+      //       drawSVG: "0% 34%",
+      //       ease: "sine.out",
+      //     },
+      //     0,
+      //   )
+      //   .to(
+      //     purpleTrail,
+      //     {
+      //       duration: 7.5,
+      //       drawSVG: "70% 100%",
+      //       opacity: 0,
+      //       ease: "sine.in",
+      //     },
+      //     7.5,
+      //   );
 
-      attachMotionPathDebug(orangePlane, orangeTrail);
+      attachMotionPathDebug(orangePlane, purplePlane);
     }, layer);
 
     return () => ctx.revert();
@@ -203,7 +203,7 @@ export function AmbientLayers({ focusMode }: { focusMode: boolean }) {
         className={`nc-planes-layer ${focusMode ? "is-hidden" : ""}`}
         aria-hidden="true"
       >
-        <svg
+        {/* <svg
           className="nc-plane-trail-svg"
           viewBox="0 0 1440 900"
           preserveAspectRatio="none"
@@ -228,7 +228,7 @@ export function AmbientLayers({ focusMode }: { focusMode: boolean }) {
             strokeLinecap="round"
             opacity="0"
           />
-        </svg>
+        </svg> */}
 
         <div ref={orangePlaneRef} className="nc-plane-item">
           <svg viewBox="0 0 64 64" fill="none">
