@@ -209,8 +209,8 @@ body {
   }
 }
 
-/* Intro Preloader */
-.nc-preloader {
+/* Loading Progressor */
+.nc-loading-progressor {
   position: fixed;
   inset: 0;
   z-index: 150;
@@ -221,7 +221,7 @@ body {
   padding: 24px;
 }
 
-.nc-preloader-box {
+.nc-loading-progressor-box {
   position: relative;
   width: min(90vw, 440px);
   padding: 36px 28px;
@@ -232,7 +232,7 @@ body {
   text-align: center;
 }
 
-.nc-preloader-frame {
+.nc-loading-progressor-frame {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -240,7 +240,7 @@ body {
   pointer-events: none;
 }
 
-.nc-preloader-kicker {
+.nc-loading-progressor-kicker {
   margin: 0;
   color: var(--nc-grey-100);
   font-family: var(--font-geist-mono);
@@ -249,7 +249,7 @@ body {
   text-transform: uppercase;
 }
 
-.nc-preloader-pct {
+.nc-loading-progressor-pct {
   font-family: var(--font-geist-mono);
   font-size: clamp(2.6rem, 6vw, 4rem);
   font-weight: 500;
@@ -258,7 +258,7 @@ body {
   color: #ffffff;
 }
 
-.nc-preloader-step {
+.nc-loading-progressor-step {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -268,7 +268,7 @@ body {
   color: var(--nc-grey-100);
 }
 
-.nc-preloader-dot {
+.nc-loading-progressor-dot {
   width: 8px;
   height: 8px;
   border-radius: 999px;
