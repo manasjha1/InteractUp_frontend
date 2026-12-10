@@ -8,6 +8,7 @@ import {
   SplitText,
 } from "~/lib/gsap";
 import { BentoGrid } from "../ui/bento-grid";
+import { InkButton } from "../ui/InkButton";
 
 const inviteFormUrl =
   "https://docs.google.com/forms/d/e/1FAIpQLSdMgxPpXSfm_bcM1-k07zxvt1ebTF9380SFG9hGs9sjRzjGEw/viewform";
@@ -118,22 +119,9 @@ export function MindNutrientsSection() {
               Batches are invite-only to preserve high-quality sharing. Apply
               to the weekend active showcase to secure your invitation badge.
             </p>
-            <div className="mind-nutrients-bento-footer">
-              <h3>Join the circle.</h3>
-              <a
-                className="mind-nutrients-bento-cta nc-ink-btn min-h-0! p-0!"
-                href={inviteFormUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Apply for invite allocation"
-                data-cursor="Open"
-                onMouseEnter={handleInkPointerMove}
-                onMouseMove={handleInkPointerMove}
-              >
-                <span className="nc-ink-flood" aria-hidden="true" />
-                <ArrowUpRight size={19} aria-hidden="true" />
-              </a>
-            </div>
+            <InkButton className="w-fit my-auto">
+              Join the circle
+            </InkButton>
           </article>
         </BentoGrid>
       </div>
