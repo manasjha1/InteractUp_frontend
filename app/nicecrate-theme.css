@@ -827,6 +827,29 @@ body {
   color: var(--nc-orange) !important;
 }
 
+.impact-section {
+  background-color: #000 !important;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.065) 0.55px,
+    transparent 0.95px
+  ) !important;
+}
+
+.impact-section .impact-title,
+.impact-section .impact-title-accent {
+  -webkit-text-fill-color: #fff !important;
+  color: #fff !important;
+}
+
+.impact-section .impact-eyebrow {
+  color: var(--nc-grey-100) !important;
+}
+
+.impact-section .impact-description {
+  color: var(--nc-grey-200) !important;
+}
+
 .impact-eyebrow,
 .booth-promo-eyebrow {
   display: inline-flex !important;
