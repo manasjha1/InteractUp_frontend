@@ -54,7 +54,7 @@ const testimonials = [
 ] as const;
 
 export function CommunityTestimonialsSection() {
-  const [viewMode, setViewMode] = useState<"carousel" | "grid">("carousel");
+  const [viewMode, setViewMode] = useState<"carousel" | "grid">("grid");
   const [activeIdx, setActiveIdx] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -68,7 +68,7 @@ export function CommunityTestimonialsSection() {
     void InertiaPlugin;
 
     const section = sectionRef.current;
-    if (!section) return;
+    if (!section || section.closest(".home-page")) return;
 
     const media = gsap.matchMedia();
     const ctx = gsap.context(() => {
@@ -115,6 +115,7 @@ export function CommunityTestimonialsSection() {
 
   // Draggable + Inertia horizontal showcase with NiceCrate velocity skew
   useEffect(() => {
+    if (sectionRef.current?.closest(".home-page")) return;
     if (viewMode !== "carousel") return;
     registerGsapPlugins();
 
@@ -197,6 +198,11 @@ export function CommunityTestimonialsSection() {
     const targetX = Math.max(minX, Math.min(0, -clamped * step));
     setActiveIdx(clamped);
 
+    if (sectionRef.current?.closest(".home-page")) {
+      track.style.transform = `translateX(${targetX}px)`;
+      return;
+    }
+
     gsap.to(track, {
       x: targetX,
       duration: 0.65,
@@ -207,6 +213,10 @@ export function CommunityTestimonialsSection() {
 
   const switchView = (next: "carousel" | "grid") => {
     if (next === viewMode) return;
+    if (sectionRef.current?.closest(".home-page")) {
+      setViewMode(next);
+      return;
+    }
     registerGsapPlugins();
     const container = containerRef.current;
     const state = container
@@ -229,7 +239,7 @@ export function CommunityTestimonialsSection() {
   return (
     <section
       ref={sectionRef}
-      className="community-testimonials-section"
+      className="community-testimonials-section home-band-dark"
       aria-labelledby="community-testimonials-title"
     >
       <div ref={containerRef} className="community-testimonials-container">
