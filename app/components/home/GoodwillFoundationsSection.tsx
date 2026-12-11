@@ -85,7 +85,7 @@ export function GoodwillFoundationsSection() {
     void MorphSVGPlugin;
 
     const section = sectionRef.current;
-    if (!section) return;
+    if (!section || section.closest(".home-page")) return;
 
     const media = gsap.matchMedia();
     const ctx = gsap.context(() => {
@@ -131,6 +131,11 @@ export function GoodwillFoundationsSection() {
   }, []);
 
   const handleToggle = (id: string, morphShape: string) => {
+    if (sectionRef.current?.closest(".home-page")) {
+      setOpenId(id);
+      morphPathRef.current?.setAttribute("d", morphShape);
+      return;
+    }
     registerGsapPlugins();
     const list = listRef.current;
     const state = list ? Flip.getState(list.querySelectorAll(".nc-faq-item")) : null;
@@ -159,7 +164,7 @@ export function GoodwillFoundationsSection() {
   return (
     <section
       ref={sectionRef}
-      className="goodwill-foundations-section"
+      className="goodwill-foundations-section home-band-dark"
       aria-labelledby="goodwill-foundations-title"
     >
       <div className="goodwill-foundations-container">
