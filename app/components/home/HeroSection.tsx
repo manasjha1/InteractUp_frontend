@@ -22,7 +22,7 @@ export function HeroSection() {
     void InertiaPlugin;
 
     const stage = stageRef.current;
-    if (!stage) return;
+    if (!stage || stage.closest(".home-page")) return;
 
     const media = gsap.matchMedia();
     const ctx = gsap.context(() => {
@@ -144,7 +144,7 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section ref={stageRef} id="hero" className="nc-hero-stage">
+    <section ref={stageRef} id="hero" className="nc-hero-stage home-band-light">
       <div className="nc-hero-sticky">
         <div className="hero-shell inspecta-hero">
           <div className="hero-container">
@@ -158,7 +158,7 @@ export function HeroSection() {
                   PERSONAL GROWTH
                 </p>
 
-                <h1 className="text-5xl md:text-7xl lg:text-8xl font-inter-tight">
+                <h1 className="text-5xl md:text-7xl lg:text-8xl font-inter-tight text-center">
                   Start
                   <span
                     ref={capsuleRef}
