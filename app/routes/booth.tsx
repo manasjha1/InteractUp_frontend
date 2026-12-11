@@ -12,6 +12,8 @@ import {
   UsersRound,
 } from "lucide-react";
 import { Navbar } from "../components/layout/Navbar";
+import { getFirebaseErrorMessage, savePracticeSession } from "../lib/firebase";
+import { useFirebaseAuth } from "../lib/useFirebaseAuth";
 
 type Prompt = {
   id: string;
@@ -141,6 +143,7 @@ export function meta({ }: Route.MetaArgs) {
 }
 
 export default function Booth() {
+  const { user } = useFirebaseAuth();
   const [phase, setPhase] = useState<"ready" | "running" | "complete">("ready");
   const [prompt, setPrompt] = useState<Prompt | null>(null);
   const [remainingSeconds, setRemainingSeconds] = useState(30);
@@ -156,6 +159,9 @@ export default function Booth() {
   const sessionDurationRef = useRef(30);
   const sessionIsActiveRef = useRef(false);
   const previousPromptIdRef = useRef<string | null>(null);
+  const savedSessionIdRef = useRef(0);
+  const [sessionNumber, setSessionNumber] = useState(0);
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
 
   const endSpeechCapture = useCallback((abort = false) => {
     const recognition = recognitionRef.current;
@@ -188,6 +194,7 @@ export default function Booth() {
     setElapsedSeconds(elapsed);
     setRemainingSeconds(duration - elapsed);
     setPhase("complete");
+    setSessionNumber((current) => current + 1);
     endSpeechCapture();
   }, [endSpeechCapture]);
 
@@ -299,6 +306,24 @@ export default function Booth() {
     phase === "complete" && prompt
       ? getDiagnostics(prompt, transcript, elapsedSeconds)
       : null;
+
+  useEffect(() => {
+    if (!user || phase !== "complete" || !prompt || !diagnostics || sessionNumber === 0 || savedSessionIdRef.current === sessionNumber) return;
+    savedSessionIdRef.current = sessionNumber;
+    setSaveMessage("Saving your session…");
+    void savePracticeSession({
+      uid: user.uid,
+      promptId: prompt.id,
+      prompt: prompt.text,
+      durationSeconds: elapsedSeconds,
+      transcript,
+      fluency: diagnostics.fluency,
+      relevance: diagnostics.relevance,
+      wordsPerMinute: diagnostics.wordsPerMinute,
+      fillerCount: diagnostics.fillerCount,
+    }).then(() => setSaveMessage("Session saved to your practice history."))
+      .catch((error: unknown) => setSaveMessage(getFirebaseErrorMessage(error)));
+  }, [diagnostics, elapsedSeconds, phase, prompt, sessionNumber, transcript, user]);
   const minutes = Math.floor(remainingSeconds / 60)
     .toString()
     .padStart(2, "0");
@@ -559,6 +584,8 @@ export default function Booth() {
             Voice transcription depends on your browser and microphone
             permissions. You can always type your response instead.
           </p>
+          {saveMessage && <p className="booth-save-note" role="status">{saveMessage}</p>}
+          {!user && <p className="booth-save-note">Sign in to save completed practice sessions to your dashboard.</p>}
         </div>
       </main>
     </>
