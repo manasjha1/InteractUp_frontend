@@ -1,6 +1,9 @@
 import type { Route } from "./+types/streak-arena";
+import { useEffect, useState } from "react";
 import { ArrowLeft, Flame } from "lucide-react";
 import { Navbar } from "../components/layout/Navbar";
+import { getPracticeSummary } from "../lib/firebase";
+import { useFirebaseAuth } from "../lib/useFirebaseAuth";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -14,6 +17,21 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function StreakArena() {
+  const { user } = useFirebaseAuth();
+  const [practiceDays, setPracticeDays] = useState(0);
+  const [sessionsThisWeek, setSessionsThisWeek] = useState(0);
+
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    void getPracticeSummary(user.uid).then((summary) => {
+      if (!active) return;
+      setPracticeDays(summary.activeDays);
+      setSessionsThisWeek(summary.sessionsThisWeek);
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, [user]);
+
   return (
     <>
       <Navbar />
@@ -52,6 +70,11 @@ export default function StreakArena() {
                 height="600"
               />
             </div>
+          </section>
+          <section className="streak-progress-card" aria-label="Your practice progress">
+            <div><span className="streak-progress-icon"><Flame size={19} /></span><p>Practice days saved</p><strong>{user ? practiceDays : "—"}</strong></div>
+            <div><span className="streak-progress-icon"><Flame size={19} /></span><p>Sessions this week</p><strong>{user ? sessionsThisWeek : "—"}</strong></div>
+            <a href={user ? "/booth" : "/login"}>{user ? "Practice today" : "Sign in to track your progress"}<span aria-hidden="true">↗</span></a>
           </section>
         </div>
       </main>
