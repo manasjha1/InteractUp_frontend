@@ -91,6 +91,11 @@ export default function Home() {
           <main>
             <HeroSection />
             <section className="nc-wheel-section" aria-label="Explore InteractUp">
+              <div className="nc-wheel-heading">
+                <p className="nc-wheel-eyebrow">INTERACTUP EXPERIENCES</p>
+                <h2>Find your next move.</h2>
+                <p>Practise, connect, and build momentum with tools made for everyday growth.</p>
+              </div>
               <div className="nc-wheel-frame">
                 <WheelCarousel
                   items={defaultCarouselItems}
@@ -120,12 +125,6 @@ export default function Home() {
                   selectedColor="#b4541e"
                   markerColor="#b4541e"
                   style={{ width: "100%", height: "100%" }}
-                  onItemChange={(_item, index) => {
-                    if (index === defaultCarouselItems.length - 1) {
-                      wheelTriggerRef.current?.kill();
-                      wheelTriggerRef.current = null;
-                    }
-                  }}
                 />
               </div>
             </section>
