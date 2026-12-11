@@ -16,7 +16,7 @@ export function UniversityImmersionSection() {
     void ScrollTrigger;
 
     const section = sectionRef.current;
-    if (!section) return;
+    if (!section || section.closest(".home-page")) return;
 
     const media = gsap.matchMedia();
     const ctx = gsap.context(() => {
@@ -107,7 +107,7 @@ export function UniversityImmersionSection() {
     <section
       ref={sectionRef}
       id="university-immersion"
-      className="university-immersion-section nc-dark-drop"
+      className="university-immersion-section home-band-light"
       aria-labelledby="university-immersion-title"
     >
       {/* NiceCrate top curved notch bridge */}
