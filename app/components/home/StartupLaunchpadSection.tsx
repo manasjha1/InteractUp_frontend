@@ -20,7 +20,7 @@ export function StartupLaunchpadSection() {
     void ScrambleTextPlugin;
 
     const section = sectionRef.current;
-    if (!section) return;
+    if (!section || section.closest(".home-page")) return;
 
     const media = gsap.matchMedia();
     const ctx = gsap.context(() => {
@@ -89,7 +89,7 @@ export function StartupLaunchpadSection() {
   return (
     <section
       ref={sectionRef}
-      className="launchpad-story-section launchpad-story-section-startup"
+      className="launchpad-story-section launchpad-story-section-startup home-band-dark"
       aria-labelledby="startup-launchpad-title"
     >
       <div className="goodwill-foundations-container">
