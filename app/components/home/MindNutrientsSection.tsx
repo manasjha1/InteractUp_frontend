@@ -21,7 +21,7 @@ export function MindNutrientsSection() {
     void ScrollTrigger;
 
     const section = sectionRef.current;
-    if (!section) return;
+    if (!section || section.closest(".home-page")) return;
 
     const media = gsap.matchMedia();
     const ctx = gsap.context(() => {
@@ -29,10 +29,10 @@ export function MindNutrientsSection() {
         const heading = section.querySelector<HTMLElement>("#mind-nutrients-title");
         const split = heading
           ? SplitText.create(heading, {
-              type: "lines",
-              mask: "lines",
-              linesClass: "nc-split-line-mask",
-            })
+            type: "lines",
+            mask: "lines",
+            linesClass: "nc-split-line-mask",
+          })
           : null;
 
         const tl = gsap.timeline({
@@ -73,7 +73,7 @@ export function MindNutrientsSection() {
   return (
     <section
       ref={sectionRef}
-      className="launchpad-story-section launchpad-story-section-mind mind-nutrients-section"
+      className="launchpad-story-section launchpad-story-section-mind mind-nutrients-section home-band-light"
       aria-labelledby="mind-nutrients-title"
     >
       <div className="goodwill-foundations-container">
@@ -119,7 +119,7 @@ export function MindNutrientsSection() {
               Batches are invite-only to preserve high-quality sharing. Apply
               to the weekend active showcase to secure your invitation badge.
             </p>
-            <InkButton className="w-fit my-auto">
+            <InkButton href={inviteFormUrl} className="w-fit">
               Join the circle
             </InkButton>
           </article>
