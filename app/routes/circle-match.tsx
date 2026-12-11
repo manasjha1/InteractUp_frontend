@@ -1,7 +1,10 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { useNavigate } from "react-router";
 import type { Route } from "./+types/circle-match";
 import { ArrowLeft, ArrowRight, CircleUserRound } from "lucide-react";
 import { Navbar } from "../components/layout/Navbar";
+import { getCircleMatch, getFirebaseErrorMessage, saveCircleMatch } from "../lib/firebase";
+import { useFirebaseAuth } from "../lib/useFirebaseAuth";
 
 type AnswerKey = "profile" | "priority" | "commitment";
 
@@ -56,17 +59,44 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function CircleMatch() {
+  const { user } = useFirebaseAuth();
+  const navigate = useNavigate();
   const [answers, setAnswers] = useState<Record<AnswerKey, string>>({
     profile: "",
     priority: "",
     commitment: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const isComplete = Object.values(answers).every(Boolean);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    void getCircleMatch(user.uid).then((saved) => {
+      if (active && saved) setAnswers((current) => ({ ...current, ...saved }));
+    }).catch(() => { if (active) setError("We couldn't load your saved preferences."); });
+    return () => { active = false; };
+  }, [user]);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (isComplete) setSubmitted(true);
+    if (!isComplete) return;
+    if (!user) {
+      navigate(`/login?redirect=${encodeURIComponent("/circle-match")}`);
+      return;
+    }
+    setSaving(true);
+    setError(null);
+    try {
+      await saveCircleMatch(user.uid, answers);
+      setSubmitted(true);
+    } catch (caughtError) {
+      setError(getFirebaseErrorMessage(caughtError));
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -143,18 +173,19 @@ export default function CircleMatch() {
               <button
                 className="circle-match-submit"
                 type="submit"
-                disabled={!isComplete}
+                disabled={!isComplete || saving}
               >
-                Continue
+                {saving ? "Saving…" : "Save preferences"}
                 <ArrowRight size={17} aria-hidden="true" />
               </button>
               <p>Choose one answer for each question to continue.</p>
             </div>
 
+            {error && <p className="auth-error" role="alert">{error}</p>}
+
             {submitted && (
               <p className="circle-match-confirmation" role="status">
-                Your preferences are ready. Circle-match details will be added
-                in the next step.
+                Your preferences are saved. We’ll use them to shape your circle-match experience.
               </p>
             )}
           </form>
