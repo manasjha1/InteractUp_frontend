@@ -641,6 +641,40 @@ body {
   padding-block: clamp(56px, 7vw, 96px);
 }
 
+.nc-wheel-heading {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: left;
+}
+
+.nc-wheel-eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-geist-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #555552;
+}
+
+.nc-wheel-heading h2 {
+  margin: 0;
+  color: #11110f;
+  font-family: var(--font-inter-tight);
+  font-size: clamp(2.8rem, 5.4vw, 4.75rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.nc-wheel-heading > p:last-child {
+  max-width: 520px;
+  margin: 18px 0 0;
+  color: #4a4a47;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
 .nc-wheel-frame {
   height: 480px;
   width: 100%;
