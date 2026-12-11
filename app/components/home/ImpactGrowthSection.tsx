@@ -154,7 +154,7 @@ export function ImpactGrowthSection() {
     void ScrambleTextPlugin;
 
     const section = sectionRef.current;
-    if (!section) return;
+    if (!section || section.closest(".home-page")) return;
 
     const media = gsap.matchMedia();
     const context = gsap.context(() => {
@@ -250,7 +250,7 @@ export function ImpactGrowthSection() {
     <section
       ref={sectionRef}
       id="impact-growth"
-      className="impact-section"
+      className="impact-section home-band-light"
       aria-labelledby="impact-growth-title"
     >
       <div id="how-it-works" className="impact-container">
