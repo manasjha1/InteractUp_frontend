@@ -689,11 +689,11 @@ export const WheelCarousel = forwardRef<WheelCarouselRef, WheelCarouselProps>(
                   {activeItem.category}
                 </p>
               )}
-              <h2 className="m-0 text-4xl font-normal leading-[1.05] tracking-[-0.05em] text-black md:text-5xl">
+              <h2 className="m-0 text-4xl font-normal leading-[1.05] tracking-tighter text-black md:text-5xl">
                 {activeItem?.label}
               </h2>
               {activeItem?.description && (
-                <p className="mt-5 max-w-[32rem] text-base leading-6 text-[#4a4a47]">
+                <p className="mt-5 max-w-lg text-base leading-6 text-[#4a4a47]">
                   {activeItem.description}
                 </p>
               )}
