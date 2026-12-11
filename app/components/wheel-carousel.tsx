@@ -12,6 +12,7 @@ import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
+import { InkButton } from './ui/InkButton';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -78,18 +79,27 @@ export const defaultCarouselItems: WheelCarouselItem[] = [
     label: 'Streak Arena',
     image: '/streak-arena-preview.svg',
     category: 'Daily Progress',
+    description: 'Turn steady effort into a habit. Track your daily progress and keep your momentum going.',
+    href: '/streak-arena',
+    cta: 'Enter Streak Arena',
   },
   {
     id: 'speaker-booth',
     label: 'Speaker Booth',
     image: '/speaker-booth-preview.svg',
     category: 'Speaking Practice',
+    description: 'Practice a spontaneous prompt, find your delivery flow, and get a little better every time.',
+    href: '/booth',
+    cta: 'Try the booth',
   },
   {
     id: 'circle-match',
     label: 'Circle Match',
     image: '/circle-match-preview.svg',
     category: 'Community',
+    description: 'Find supportive people who share your goals, interests, and pace of growth.',
+    href: '/circle-match',
+    cta: 'Build my circle',
   },
 ];
 
@@ -144,15 +154,9 @@ const PhotoCard = memo<PhotoCardProps>(
 
     return (
       <div
+        className='w-screen h-full flex align-middle justify-center contain-layout contain-paint p-8 bg-transparent'
         style={{
           flex: `0 0 ${widthPercent}%`,
-          height: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: 'transparent',
-          contain: 'layout paint',
-          padding: '8px 0',
         }}
       >
         <div
@@ -165,8 +169,8 @@ const PhotoCard = memo<PhotoCardProps>(
               mode === 'dark'
                 ? '1px solid rgba(255, 255, 255, 0.1)'
                 : mode === 'custom'
-                ? '1px solid rgba(232, 121, 46, 0.18)'
-                : '1px solid rgba(0, 0, 0, 0.08)',
+                  ? '1px solid rgba(232, 121, 46, 0.18)'
+                  : '1px solid rgba(0, 0, 0, 0.08)',
             boxShadow:
               mode === 'dark'
                 ? '0 16px 40px -16px rgba(0, 0, 0, 0.65)'
@@ -274,12 +278,12 @@ export const WheelCarousel = forwardRef<WheelCarouselRef, WheelCarouselProps>(
       () =>
         mode === 'custom'
           ? {
-              bg: background || '#fff6ec',
-              text: textColor || 'rgba(180, 90, 20, 0.45)',
-              sel: selectedColor || '#b4541e',
-              marker: markerColor || selectedColor || '#b4541e',
-              panel: background || '#fff6ec',
-            }
+            bg: background || '#fff6ec',
+            text: textColor || 'rgba(180, 90, 20, 0.45)',
+            sel: selectedColor || '#b4541e',
+            marker: markerColor || selectedColor || '#b4541e',
+            panel: background || '#fff6ec',
+          }
           : THEME_PRESETS[mode] || THEME_PRESETS.light,
       [background, markerColor, mode, selectedColor, textColor],
     );
@@ -500,7 +504,6 @@ export const WheelCarousel = forwardRef<WheelCarouselRef, WheelCarouselProps>(
 
     const handleWheel = useCallback(
       (e: WheelEvent) => {
-        e.preventDefault();
         targetSnapIndex.current = null;
         const delta = e.deltaY;
         const currentIndex = ((Math.round(rotPos.current) % total) + total) % total;
@@ -511,6 +514,7 @@ export const WheelCarousel = forwardRef<WheelCarouselRef, WheelCarouselProps>(
           return;
         }
 
+        e.preventDefault();
         rotPos.current += delta * configRef.current.scrollSpeed;
         velocity.current = delta * configRef.current.scrollSpeed * 0.26;
         scheduleLoop();
@@ -530,7 +534,7 @@ export const WheelCarousel = forwardRef<WheelCarouselRef, WheelCarouselProps>(
 
         try {
           e.currentTarget.setPointerCapture(e.pointerId);
-        } catch {}
+        } catch { }
         scheduleLoop();
       },
       [scheduleLoop]
@@ -571,7 +575,7 @@ export const WheelCarousel = forwardRef<WheelCarouselRef, WheelCarouselProps>(
           isDragging.current = false;
           try {
             e.currentTarget.releasePointerCapture(e.pointerId);
-          } catch {}
+          } catch { }
           scheduleLoop();
         }
       },
@@ -619,7 +623,7 @@ export const WheelCarousel = forwardRef<WheelCarouselRef, WheelCarouselProps>(
     return (
       <motion.div
         className={cn(
-          'wheel-carousel-container relative mx-auto flex h-full w-full max-w-full items-center justify-center overflow-hidden',
+          'relative mx-auto flex h-full w-screen items-center justify-center overflow-hidden',
           className
         )}
         initial={{ opacity: 0, y: 16 }}
@@ -668,61 +672,39 @@ export const WheelCarousel = forwardRef<WheelCarouselRef, WheelCarouselProps>(
             className="relative h-full overflow-hidden"
             style={{
               flex: '0 1 300px',
-              width: '300px',
-              maxWidth: '44%',
-              WebkitMaskImage: maskValue,
-              maskImage: maskValue,
-              WebkitMaskComposite: edgeFade ? 'source-in' : undefined,
-              maskComposite: edgeFade ? 'intersect' : undefined,
+              width: '360px',
+              maxWidth: '38%',
               contain: 'layout paint',
             }}
           >
-            {showMarker && (
-              <div
-                className="absolute top-1/2 pointer-events-none"
-                style={{
-                  left: `calc(${apexInset}% - ${markerGap}px)`,
-                  width: markerSize,
-                  height: markerSize,
-                  marginLeft: -markerSize,
-                  transform: 'translate3d(0, -50%, 0)',
-                  color: theme.marker,
-                  transition: 'color 0.35s ease',
-                }}
-              >
-                <ChevronRight
-                  width={markerSize}
-                  height={markerSize}
-                  strokeWidth={2.5}
-                  aria-hidden
-                />
-              </div>
-            )}
-
-            {list.map((item, index) => {
-              return (
-                <div
-                  key={item.id ?? index}
-                  ref={(el) => {
-                    itemRefs.current[index] = el;
-                  }}
-                  onClick={() => {
-                    scrollToIndex(index);
-                    if (onItemClick) onItemClick(item, index);
-                  }}
-                  className="absolute top-1/2 -translate-y-1/2 cursor-pointer select-none whitespace-nowrap will-change-transform"
-                  style={{
-                    left: `${apexInset}%`,
-                    transformOrigin: 'left center',
-                    backfaceVisibility: 'hidden',
-                    transformStyle: 'preserve-3d',
-                    ...itemFont,
-                  }}
-                >
-                  {item.label}
+            <motion.div
+              key={activeItem?.id ?? selectedIndex}
+              className="flex h-full flex-col justify-center"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {activeItem?.category && (
+                <p className="mb-4 text-xs font-medium uppercase tracking-[0.12em] text-[#555552]">
+                  {activeItem.category}
+                </p>
+              )}
+              <h2 className="m-0 text-4xl font-normal leading-[1.05] tracking-[-0.05em] text-black md:text-5xl">
+                {activeItem?.label}
+              </h2>
+              {activeItem?.description && (
+                <p className="mt-5 max-w-[32rem] text-base leading-6 text-[#4a4a47]">
+                  {activeItem.description}
+                </p>
+              )}
+              {activeItem?.href && (
+                <div className="mt-6">
+                  <InkButton href={activeItem.href} variant="dark">
+                    {activeItem.cta || `Explore ${activeItem.label}`}
+                  </InkButton>
                 </div>
-              );
-            })}
+              )}
+            </motion.div>
           </div>
         </div>
       </motion.div>
@@ -775,7 +757,7 @@ export const WheelCarouselDemo: React.FC = () => {
         }}
       />
 
-      <div className="z-10 flex h-full min-h-0 w-full flex-1 items-center justify-center px-6 pb-8">
+      <div className="z-10 flex h-full min-h-0 w-screen flex-1 items-center justify-center px-6 pb-8">
         <WheelCarousel
           items={defaultCarouselItems}
           mode="custom"
