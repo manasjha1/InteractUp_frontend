@@ -1,0 +1,137 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Assumed data model:
+    // users/{uid}: uid, name (1-120 chars), email (valid, <=254 chars),
+    // photoURL (null or HTTPS URL), role, createdAt and updatedAt timestamps.
+    // circleMatches/{uid}: uid, answers (the three fixed onboarding answers),
+    // updatedAt timestamp.
+    // users/{uid}/practiceSessions/{sessionId}: owner uid, promptId, prompt,
+    // durationSeconds, transcript, fluency, relevance, wordsPerMinute,
+    // fillerCount, createdAt. Practice records are immutable.
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isAuthenticated() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function uidUnchanged(data, uid) {
+      return data.uid == uid && request.auth.uid == uid;
+    }
+
+    function uidNotModified(data, existingData) {
+      return data.uid == existingData.uid && data.uid == request.auth.uid;
+    }
+
+    function isValidUser(data, uid) {
+      return data.keys().hasOnly([
+          'uid', 'name', 'email', 'photoURL', 'role', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'uid', 'name', 'email', 'photoURL', 'role', 'createdAt', 'updatedAt'
+        ])
+        && uidUnchanged(data, uid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.email.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$')
+        && (data.photoURL == null || (data.photoURL is string
+          && data.photoURL.size() <= 2048 && data.photoURL.matches('^https://.*$')))
+        && data.role in ['member', 'admin', 'super_admin']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPracticeSession(data, uid) {
+      return data.keys().hasOnly([
+          'uid', 'promptId', 'prompt', 'durationSeconds', 'transcript',
+          'fluency', 'relevance', 'wordsPerMinute', 'fillerCount', 'createdAt'
+        ])
+        && data.keys().hasAll([
+          'uid', 'promptId', 'prompt', 'durationSeconds', 'transcript',
+          'fluency', 'relevance', 'wordsPerMinute', 'fillerCount', 'createdAt'
+        ])
+        && uidUnchanged(data, uid)
+        && data.promptId is string && data.promptId.size() >= 1 && data.promptId.size() <= 80
+        && data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 500
+        && data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 120
+        && data.transcript is string && data.transcript.size() <= 10000
+        && data.fluency is int && data.fluency >= 0 && data.fluency <= 100
+        && data.relevance is int && data.relevance >= 0 && data.relevance <= 100
+        && data.wordsPerMinute is int && data.wordsPerMinute >= 0 && data.wordsPerMinute <= 1000
+        && data.fillerCount is int && data.fillerCount >= 0 && data.fillerCount <= 100
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCircleMatch(data, uid) {
+      return data.keys().hasOnly(['uid', 'answers', 'updatedAt'])
+        && data.keys().hasAll(['uid', 'answers', 'updatedAt'])
+        && uidUnchanged(data, uid)
+        && data.answers is map
+        && data.answers.keys().hasOnly(['profile', 'priority', 'commitment'])
+        && data.answers.keys().hasAll(['profile', 'priority', 'commitment'])
+        && data.answers.profile in [
+          'College / University Student',
+          'MBA Student, CA, or Finance Professional',
+          'Early Stage Founder or Entrepreneur',
+          'General Corporate Working Professional',
+          'Creative Writer, Actor, or Artist'
+        ]
+        && data.answers.priority in [
+          'Impromptu Speaking, Stage Fear & Fluency',
+          'Personal Branding & LinkedIn Networks',
+          'Mental Wellness, Support & True Friends',
+          'Corporate Casing, Excel & Valuation Modelling',
+          'Pitching Startups & Raising Venture Funding'
+        ]
+        && data.answers.commitment in [
+          'Highly consistent: Active weekly meetings',
+          'Flexible: Bi-weekly workshops & panels',
+          'Casual: Weekend debates & open DMs'
+        ]
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && isValidUser(request.resource.data, uid)
+        && request.resource.data.role == 'member'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isOwner(uid)
+        && isValidUser(request.resource.data, uid)
+        && uidNotModified(request.resource.data, resource.data)
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+
+      match /practiceSessions/{sessionId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && isValidPracticeSession(request.resource.data, uid)
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    match /circleMatches/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && isValidCircleMatch(request.resource.data, uid)
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isOwner(uid)
+        && isValidCircleMatch(request.resource.data, uid)
+        && uidNotModified(request.resource.data, resource.data)
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}
