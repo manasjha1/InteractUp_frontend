@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, LayoutDashboard, LogOut, Menu, UserRound, UsersRound, Flame, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router";
 import {
   Observer,
   prefersReducedMotion,
@@ -8,6 +9,8 @@ import {
   smoothScrollTo,
 } from "~/lib/gsap";
 import { InkButton } from "../ui/InkButton";
+import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
+import { getFirebaseErrorMessage, logout } from "~/lib/firebase";
 
 export const navigationItems = [
   { label: "How it Works", href: "/#how-it-works" },
@@ -22,11 +25,13 @@ export function NavLink({
   href,
   children,
   onClick,
+  instant = false,
   className = "",
 }: {
   href: string;
   children: React.ReactNode;
   onClick?: () => void;
+  instant?: boolean;
   className?: string;
 }) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -35,7 +40,8 @@ export function NavLink({
       const el = document.querySelector<HTMLElement>(targetId);
       if (el) {
         e.preventDefault();
-        smoothScrollTo(el, 24);
+        if (instant) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "auto" });
+        else smoothScrollTo(el, 24);
       }
     }
     onClick?.();
@@ -70,7 +76,113 @@ function Brand({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function DesktopNavigation() {
+function ProfileButton({
+  user,
+  mobile = false,
+  onNavigate,
+}: {
+  user: NonNullable<ReturnType<typeof useFirebaseAuth>["user"]>;
+  mobile?: boolean;
+  onNavigate?: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+  const label = user.displayName || "InteractUp member";
+  const initial = (user.displayName || user.email || "I").trim().slice(0, 1).toUpperCase();
+
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (event.target instanceof Node && !anchorRef.current?.contains(event.target)) setOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  async function handleLogout() {
+    setSigningOut(true);
+    setError(null);
+    try {
+      await logout();
+      setOpen(false);
+      onNavigate?.();
+      navigate("/login", { replace: true });
+    } catch (caughtError) {
+      setError(getFirebaseErrorMessage(caughtError));
+    } finally {
+      setSigningOut(false);
+    }
+  }
+
+  return (
+    <div className={`profile-menu-anchor ${mobile ? "profile-menu-anchor-mobile" : ""}`} ref={anchorRef}>
+      <button
+        type="button"
+        aria-label={`Open profile menu for ${label}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => { setOpen((current) => !current); setError(null); }}
+        className={mobile ? "mobile-profile-link" : "header-profile-button"}
+      >
+        {user.photoURL ? (
+          <img className="header-profile-avatar" src={user.photoURL} alt="" />
+        ) : (
+          <span className="header-profile-avatar header-profile-avatar-fallback" aria-hidden="true">
+            {initial || <UserRound size={16} />}
+          </span>
+        )}
+      </button>
+
+      {open && (
+        <div className="profile-menu-popover" role="menu" aria-label="Account menu">
+          <div className="profile-menu-identity">
+            {user.photoURL ? (
+              <img className="profile-menu-photo" src={user.photoURL} alt="" />
+            ) : (
+              <span className="profile-menu-photo profile-menu-initial" aria-hidden="true">{initial}</span>
+            )}
+            <div className="profile-menu-user-copy">
+              <strong>{label}</strong>
+              <span>{user.email || "No email address"}</span>
+            </div>
+          </div>
+
+          <div className="profile-menu-links">
+            <a href="/dashboard" role="menuitem" onClick={onNavigate}>
+              <LayoutDashboard size={17} aria-hidden="true" />Dashboard
+            </a>
+            <a href="/booth" role="menuitem" onClick={onNavigate}>
+              <BookOpen size={17} aria-hidden="true" />Speaker Booth
+            </a>
+            <a href="/circle-match" role="menuitem" onClick={onNavigate}>
+              <UsersRound size={17} aria-hidden="true" />Circle Match
+            </a>
+            <a href="/streak-arena" role="menuitem" onClick={onNavigate}>
+              <Flame size={17} aria-hidden="true" />Streak Arena
+            </a>
+          </div>
+
+          {error && <p className="profile-menu-error" role="alert">{error}</p>}
+          <button className="profile-menu-logout" type="button" role="menuitem" onClick={handleLogout} disabled={signingOut}>
+            <LogOut size={17} aria-hidden="true" />{signingOut ? "Signing out…" : "Log out"}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function DesktopNavigation({ instant = false }: { instant?: boolean }) {
   return (
     <nav
       aria-label="Main navigation"
@@ -80,6 +192,7 @@ export function DesktopNavigation() {
         <NavLink
           key={item.href}
           href={item.href}
+          instant={instant}
           className="group relative rounded-full px-3.5 py-2.5 text-[13px] font-medium text-white/70 hover:bg-white hover:text-black"
         >
           <span className="relative block overflow-hidden">
@@ -102,50 +215,69 @@ export function DesktopNavigation() {
 export function MobileNavigation({
   open,
   onClose,
+  user,
+  simple = false,
 }: {
   open: boolean;
   onClose: () => void;
+  user: NonNullable<ReturnType<typeof useFirebaseAuth>["user"]> | null;
+  simple?: boolean;
 }) {
   return (
     <AnimatePresence>
       {open && (
         <motion.div
           id="mobile-navigation"
-          initial={{ opacity: 0, y: -18 }}
+          initial={simple ? false : { opacity: 0, y: -18 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -18 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-auto absolute inset-x-0 top-0 z-[-1] min-h-[70vh] rounded-b-[36px] bg-black px-5 pb-8 pt-24 text-white shadow-2xl lg:hidden"
+          exit={simple ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
+          transition={{ duration: simple ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-auto absolute inset-x-0 top-0 z-[-1] max-h-dvh min-h-[70vh] overflow-y-auto rounded-b-[36px] bg-black px-5 pb-8 pt-24 text-white shadow-2xl lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {navigationItems.map((item, index) => (
               <motion.a
                 key={item.href}
                 href={item.href}
-                onClick={onClose}
+                onClick={(event) => {
+                  onClose();
+                  if (simple && item.href.startsWith("/#")) {
+                    const target = document.querySelector<HTMLElement>(item.href.slice(1));
+                    if (target) {
+                      event.preventDefault();
+                      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: "auto" });
+                    }
+                  }
+                }}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.08 + index * 0.035 }}
+                transition={{ delay: simple ? 0 : 0.08 + index * 0.035, duration: simple ? 0 : 0.3 }}
                 className="border-b border-white/10 py-3.5 text-[24px] font-semibold uppercase tracking-[-0.04em]"
               >
                 {item.label}
               </motion.a>
             ))}
             <div className="mt-7 grid grid-cols-2 gap-3">
-              <NavLink
-                href="/login"
-                onClick={onClose}
-                className="flex min-h-12 items-center justify-center rounded-full border border-white/15 text-sm font-medium text-white"
-              >
-                Log in
-              </NavLink>
-              <NavLink
-                href="/register"
-                onClick={onClose}
-                className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-white text-sm font-semibold text-black"
-              >
-                Join free <ArrowUpRight size={16} aria-hidden="true" />
-              </NavLink>
+              {user ? (
+                <ProfileButton user={user} mobile onNavigate={onClose} />
+              ) : (
+                <>
+                  <NavLink
+                    href="/login"
+                    onClick={onClose}
+                    className="flex min-h-12 items-center justify-center rounded-full border border-white/15 text-sm font-medium text-white"
+                  >
+                    Log in
+                  </NavLink>
+                  <NavLink
+                    href="/register"
+                    onClick={onClose}
+                    className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-white text-sm font-semibold text-black"
+                  >
+                    Join free <ArrowUpRight size={16} aria-hidden="true" />
+                  </NavLink>
+                </>
+              )}
             </div>
           </nav>
         </motion.div>
@@ -154,7 +286,8 @@ export function MobileNavigation({
   );
 }
 
-export function Navbar() {
+export function Navbar({ simple = false }: { simple?: boolean } = {}) {
+  const { user } = useFirebaseAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
   const menuOpenRef = useRef(menuOpen);
@@ -177,7 +310,7 @@ export function Navbar() {
 
   // GSAP Observer for NiceCrate scroll-direction auto-hide/reveal
   useEffect(() => {
-    if (typeof window === "undefined" || prefersReducedMotion()) return;
+    if (simple || typeof window === "undefined" || prefersReducedMotion()) return;
     registerGsapPlugins();
 
     const obs = Observer.create({
@@ -201,7 +334,7 @@ export function Navbar() {
       obs.kill();
       window.removeEventListener("scroll", handleTopCheck);
     };
-  }, []);
+  }, [simple]);
 
   return (
     <header
@@ -231,7 +364,7 @@ export function Navbar() {
       >
         <div className="absolute -inset-x-10 -top-6 h-12 rounded-b-3xl bg-[#0a0a0a]" />
         <div className="absolute left-6 top-0 h-18 w-34 rounded-b-3xl bg-[#0a0a0a]" />
-        <div className="absolute right-6 top-0 h-18 w-fit lg:w-196 rounded-b-3xl bg-[#0a0a0a]" />
+        <div className="absolute right-6 top-0 h-18 w-fit lg:w-190 rounded-b-3xl bg-[#0a0a0a]" />
       </div>
 
       <div className="relative hidden h-19 items-center justify-between px-6 md:flex">
@@ -249,21 +382,27 @@ export function Navbar() {
           aria-label="Main navigation"
           className="pointer-events-auto flex h-13 items-center gap-1 rounded-b-3xl px-2"
         >
-          <DesktopNavigation />
+          <DesktopNavigation instant={simple} />
           <div className="ml-1 flex shrink-0 items-center gap-1 border-l border-white/10 pl-2">
-            <NavLink
-              href="/login"
-              className="rounded-full px-3 py-2.5 text-[13px] font-medium text-white/70 hover:text-white"
-            >
-              Log in
-            </NavLink>
-            <InkButton
-              href="/register"
-              variant="purple"
-              className="min-h-10! py-1! pl-4! pr-1.5! text-xs!"
-            >
-              Join free
-            </InkButton>
+            {user ? (
+              <ProfileButton user={user} />
+            ) : (
+              <>
+                <NavLink
+                  href="/login"
+                  className="rounded-full px-3 py-2.5 text-[13px] font-medium text-white/70 hover:text-white"
+                >
+                  Log in
+                </NavLink>
+                <InkButton
+                  href="/register"
+                  variant="purple"
+                  className="min-h-10! py-1! pl-4! pr-1.5! text-xs!"
+                >
+                  Join free
+                </InkButton>
+              </>
+            )}
           </div>
         </nav>
       </div>
@@ -291,7 +430,7 @@ export function Navbar() {
         </button>
       </div>
 
-      <MobileNavigation open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MobileNavigation open={menuOpen} onClose={() => setMenuOpen(false)} user={user} simple={simple} />
     </header>
   );
 }
