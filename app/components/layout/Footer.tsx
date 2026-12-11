@@ -6,9 +6,11 @@ import { navigationItems } from "./Navbar";
 export function Footer({
   focusMode,
   onToggleFocus,
+  instantBackToTop = false,
 }: {
   focusMode: boolean;
   onToggleFocus: () => void;
+  instantBackToTop?: boolean;
 }) {
   return (
     <div className="nc-footer-wrap">
@@ -17,7 +19,7 @@ export function Footer({
         <div className="nc-footer-top-notch">
           <InkButton
             variant="light"
-            onClick={() => smoothScrollTo(0, 0, 1.2)}
+            onClick={() => instantBackToTop ? window.scrollTo({ top: 0, behavior: "auto" }) : smoothScrollTo(0, 0, 1.2)}
             icon={<ArrowUp size={15} />}
             aria-label="Back to top"
           >
