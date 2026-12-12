@@ -63,9 +63,8 @@ function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex h-full w-full items-center justify-center overflow-hidden bg-transparent">
       <h2
-        className={`flex max-w-full items-baseline justify-center gap-1 whitespace-nowrap font-heading font-semibold text-white ${
-          compact ? "text-sm" : "text-lg"
-        }`}
+        className={`nav-foreground flex max-w-full items-baseline justify-center gap-1 whitespace-nowrap font-heading font-semibold text-white ${compact ? "text-sm" : "text-lg"
+          }`}
       >
         Interact
         <span className="rounded-full bg-[#A574F4] px-2 py-0.5 text-center text-sm font-medium text-white">
@@ -193,7 +192,7 @@ export function DesktopNavigation({ instant = false }: { instant?: boolean }) {
           key={item.href}
           href={item.href}
           instant={instant}
-          className="group relative rounded-full px-3.5 py-2.5 text-[13px] font-medium text-white/70 hover:bg-white hover:text-black"
+          className="nav-link group relative rounded-full px-3.5 py-2.5 text-[13px] font-medium text-white/70 hover:bg-white hover:text-black"
         >
           <span className="relative block overflow-hidden">
             <span className="block transition-transform duration-300 ease-[cubic-bezier(0.6,0,0.2,1)] group-hover:-translate-y-full">
@@ -290,8 +289,34 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
   const { user } = useFirebaseAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
+  const [navTheme, setNavTheme] = useState<"dark" | "light">("dark");
   const menuOpenRef = useRef(menuOpen);
   menuOpenRef.current = menuOpen;
+
+  useEffect(() => {
+    if (!simple || typeof window === "undefined") return;
+
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>(".home-page main > section"),
+    );
+    const updateTheme = () => {
+      const sectionAtHeader = sections.find((section) => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= 40 && bounds.bottom > 40;
+      });
+      setNavTheme(
+        sectionAtHeader?.classList.contains("home-band-dark") ? "light" : "dark",
+      );
+    };
+
+    updateTheme();
+    window.addEventListener("scroll", updateTheme, { passive: true });
+    window.addEventListener("resize", updateTheme);
+    return () => {
+      window.removeEventListener("scroll", updateTheme);
+      window.removeEventListener("resize", updateTheme);
+    };
+  }, [simple]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -339,9 +364,9 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
   return (
     <header
       data-hero-nav="true"
-      className={`pointer-events-none fixed inset-x-0 top-0 z-50 ${
-        navHidden && !menuOpen ? "is-nav-hidden" : ""
-      }`}
+      data-nav-theme={navTheme}
+      className={`pointer-events-none fixed inset-x-0 top-0 z-50 ${navHidden && !menuOpen ? "is-nav-hidden" : ""
+        }`}
     >
       <svg className="absolute size-0" aria-hidden="true">
         <filter
@@ -362,9 +387,9 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
         className="absolute inset-x-0 top-0 h-19 will-change-transform block"
         style={{ filter: "url(#nav-shape)" }}
       >
-        <div className="absolute -inset-x-10 -top-6 h-12 rounded-b-3xl bg-[#0a0a0a]" />
-        <div className="absolute left-6 top-0 h-18 w-34 rounded-b-3xl bg-[#0a0a0a]" />
-        <div className="absolute right-6 top-0 h-18 w-fit lg:w-190 rounded-b-3xl bg-[#0a0a0a]" />
+        <div className="nav-surface transition-all absolute -inset-x-10 -top-6 h-12 rounded-b-3xl bg-[#0a0a0a]" />
+        <div className="nav-surface transition-all absolute left-6 top-0 h-18 w-34 rounded-b-3xl bg-[#0a0a0a]" />
+        <div className="nav-surface transition-all absolute right-6 top-0 h-18 w-fit rounded-b-3xl bg-[#0a0a0a] lg:w-190" />
       </div>
 
       <div className="relative hidden h-19 items-center justify-between px-6 md:flex">
@@ -383,14 +408,14 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
           className="pointer-events-auto flex h-13 items-center gap-1 rounded-b-3xl px-2"
         >
           <DesktopNavigation instant={simple} />
-          <div className="ml-1 flex shrink-0 items-center gap-1 border-l border-white/10 pl-2">
+          <div className="nav-divider ml-1 flex shrink-0 items-center gap-1 border-l border-white/10 pl-2">
             {user ? (
               <ProfileButton user={user} />
             ) : (
               <>
                 <NavLink
                   href="/login"
-                  className="rounded-full px-3 py-2.5 text-[13px] font-medium text-white/70 hover:text-white"
+                  className="nav-muted rounded-full px-3 py-2.5 text-[13px] font-medium text-white/70 hover:text-white"
                 >
                   Log in
                 </NavLink>
@@ -424,7 +449,7 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((isOpen) => !isOpen)}
-          className="pointer-events-auto grid h-12 w-12 place-items-center rounded-b-[20px] bg-[#0a0a0a] text-white"
+          className="nav-menu-trigger pointer-events-auto grid h-12 w-12 place-items-center rounded-b-[20px] bg-[#0a0a0a] text-white"
         >
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
