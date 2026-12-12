@@ -1,11 +1,5 @@
 import { useEffect, useRef } from "react";
-import {
-  Check,
-  Mic2,
-  TrendingUp,
-  UserRound,
-  UsersRound,
-} from "lucide-react";
+import { Check, Mic2, TrendingUp, UserRound, UsersRound } from "lucide-react";
 import {
   createEditorialTrigger,
   createLineSplit,
@@ -47,7 +41,9 @@ const growthPillars = [
   },
 ] as const;
 
-const waveformHeights = [12, 19, 28, 17, 36, 24, 44, 30, 20, 38, 25, 16, 31, 22, 12];
+const waveformHeights = [
+  12, 19, 28, 17, 36, 24, 44, 30, 20, 38, 25, 16, 31, 22, 12,
+];
 
 function VoiceVisual() {
   return (
@@ -159,7 +155,9 @@ export function ImpactGrowthSection() {
     const media = gsap.matchMedia();
     const context = gsap.context(() => {
       media.add("(prefers-reduced-motion: no-preference)", () => {
-        const titleEl = section.querySelector<HTMLElement>("[data-impact-heading]");
+        const titleEl = section.querySelector<HTMLElement>(
+          "[data-impact-heading]",
+        );
         const split = createLineSplit(titleEl);
 
         const timeline = gsap.timeline({
@@ -254,43 +252,45 @@ export function ImpactGrowthSection() {
       aria-labelledby="impact-growth-title"
     >
       <div id="how-it-works" className="impact-container">
-        <div className="impact-intro">
-          <div className="impact-intro-heading" data-speed="0.97">
-            <p className="impact-eyebrow" data-impact-eyebrow>
-              OUR GROWTH PROMISE
-            </p>
-            <h2
-              id="impact-growth-title"
-              className="impact-title"
-              data-impact-heading
-            >
-              Growth is better when we grow{" "}
-              <span className="impact-title-accent">together.</span>
-            </h2>
+        <header className="goodwill-foundations-header mb-0" data-speed="0.95">
+          <div className="flex items-center gap-3 mb-4">
+            <span className="text-xs font-geist-mono font-normal mb-0">OUR GROWTH PROMISE</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="#a574f4"
+              />
+            </svg>
           </div>
-          <p
-            className="impact-description"
-            data-impact-description
-            data-speed="1.03"
-          >
+          <h2 id="goodwill-foundations-title">
+            Growth is better when we{" "}
+            <span> grow together</span>
+          </h2>
+          <p data-goodwill-sub>
             InteractUp is built on three core pillars designed to make you more
             confident, supportive, and happy.
           </p>
-        </div>
+        </header>
 
-        <div className="growth-cards">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {growthPillars.map((pillar) => (
             <div key={pillar.id} data-speed={pillar.speed}>
-              <div className="growth-card-reveal" data-growth-card-reveal>
+              <div className="my-5" data-growth-card-reveal>
                 <article
                   aria-labelledby={`growth-pillar-${pillar.id}`}
-                  className="growth-card hover:-translate-y-1.5"
+                  className=" hover:-translate-y-2 transition-transform bg-white border border-gray-500 rounded-2xl p-3"
                 >
                   <PillarVisual visual={pillar.visual} />
                   <div className="growth-card-copy">
-                    <p className="growth-card-category">{pillar.category}</p>
-                    <h3 id={`growth-pillar-${pillar.id}`}>{pillar.title}</h3>
-                    <p className="growth-card-description">
+                    <p className="text-[10px] text-gray-800 font-geist-mono font-normal mb-2">
+                      {pillar.category}
+                    </p>
+                    <h3
+                      className="text-xl text-black text-left font-inter-tight font-medium"
+                      id={`growth-pillar-${pillar.id}`}
+                    >
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm text-gray-900 font-normal font-inter-tight">
                       {pillar.description}
                     </p>
                   </div>
