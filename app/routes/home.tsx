@@ -11,7 +11,6 @@ import { StartupLaunchpadSection } from "../components/home/StartupLaunchpadSect
 import { MindNutrientsSection } from "../components/home/MindNutrientsSection";
 import { QuickDock } from "../components/nicecrate/QuickDock";
 import StackScrollReveal from "../components/stack-scroll-reveal";
-import { defaultCarouselItems } from "../components/wheel-carousel";
 
 export function meta({ }: Route.MetaArgs) {
   return [
@@ -34,26 +33,6 @@ export default function Home() {
       <main>
         <HeroSection />
         <StackScrollReveal />
-        <section className="nc-wheel-section home-band-dark" aria-label="Explore InteractUp">
-          <div className="nc-wheel-heading">
-            <p className="nc-wheel-eyebrow">INTERACTUP EXPERIENCES</p>
-            <h2>Find your next move.</h2>
-            <p>Practise, connect, and build momentum with tools made for everyday growth.</p>
-          </div>
-          <div className="home-experience-grid">
-            {defaultCarouselItems.map((item) => (
-              <a className="home-experience-card" href={item.href} key={item.id}>
-                {item.image && <img src={item.image} alt="" />}
-                <div>
-                  <span>{item.category}</span>
-                  <h3>{item.label}</h3>
-                  <p>{item.description}</p>
-                  <strong>{item.cta}</strong>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
         <ImpactGrowthSection />
         <GoodwillFoundationsSection />
         <UniversityImmersionSection />
