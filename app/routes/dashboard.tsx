@@ -33,7 +33,7 @@ export default function Dashboard() {
         setSummary(practice);
         setPhotoURL((profile?.photoURL as string | null) ?? user.photoURL);
       })
-      .catch(() => { if (active) setDashboardError("We couldn't load your saved progress. Check your Firebase rules."); });
+      .catch(() => { if (active) setDashboardError("We couldn't load your saved progress. Check your API and MySQL connection."); });
     return () => { active = false; };
   }, [user]);
 
