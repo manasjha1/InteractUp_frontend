@@ -102,7 +102,11 @@ export function attachMotionPathDebug(
   });
 }
 
-export function handleInkPointerMove(event: React.MouseEvent<HTMLElement>) {
+export function handleInkPointerMove(
+  event:
+    | React.MouseEvent<HTMLElement>
+    | React.PointerEvent<HTMLElement>,
+) {
   const rect = event.currentTarget.getBoundingClientRect();
   const x = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
   const y = ((event.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
