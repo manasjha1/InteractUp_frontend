@@ -28,49 +28,49 @@ const foundations: {
   description: string;
   morphShape: string;
 }[] = [
-  {
-    id: "expression",
-    num: "01",
-    icon: Mic2,
-    visualLabel: "YOUR VOICE MATTERS",
-    title: "Fearless Impromptu Expression",
-    description:
-      "We throw away rehearsed scripts. Members practice spontaneous 2-minute table topics with instant, loving feedback, making fear of the stage vanish forever.",
-    morphShape:
-      "M12 2 C17.5 2 22 6.5 22 12 C22 17.5 17.5 22 12 22 C6.5 22 2 17.5 2 12 C2 6.5 6.5 2 12 2 Z",
-  },
-  {
-    id: "fellowship",
-    num: "02",
-    icon: Handshake,
-    visualLabel: "PEERS, NOT COMPETITION",
-    title: "Non-Transactional Fellowship",
-    description:
-      "No corporate pretenses or resume bragging. First-year undergrads connect as genuine peers with top-tier MBA scholars and startup builders.",
-    morphShape: "M12 2 L22 12 L12 22 L2 12 Z",
-  },
-  {
-    id: "career",
-    num: "03",
-    icon: BriefcaseBusiness,
-    visualLabel: "READY FOR WHAT'S NEXT",
-    title: "Placement & Corporate Edge",
-    description:
-      "Members master spontaneous case studies, unstructured group discussions, and high-pressure interview storytelling that wins dream placements.",
-    morphShape: "M4 4 H20 V20 H4 Z",
-  },
-  {
-    id: "wellness",
-    num: "04",
-    icon: Heart,
-    visualLabel: "A SPACE TO RESET",
-    title: "Mental Wellness & Sanctuary",
-    description:
-      "Academic burnout and social isolation are real. Our weekly curated wellness mixers offer an empathetic space to de-stress and be heard.",
-    morphShape:
-      "M12 1.5 L14.5 9 L22 12 L14.5 15 L12 22.5 L9.5 15 L2 12 L9.5 9 Z",
-  },
-];
+    {
+      id: "expression",
+      num: "01",
+      icon: Mic2,
+      visualLabel: "YOUR VOICE MATTERS",
+      title: "Fearless Impromptu Expression",
+      description:
+        "We throw away rehearsed scripts. Members practice spontaneous 2-minute table topics with instant, loving feedback, making fear of the stage vanish forever.",
+      morphShape:
+        "M12 2 C17.5 2 22 6.5 22 12 C22 17.5 17.5 22 12 22 C6.5 22 2 17.5 2 12 C2 6.5 6.5 2 12 2 Z",
+    },
+    {
+      id: "fellowship",
+      num: "02",
+      icon: Handshake,
+      visualLabel: "PEERS, NOT COMPETITION",
+      title: "Non-Transactional Fellowship",
+      description:
+        "No corporate pretenses or resume bragging. First-year undergrads connect as genuine peers with top-tier MBA scholars and startup builders.",
+      morphShape: "M12 2 L22 12 L12 22 L2 12 Z",
+    },
+    {
+      id: "career",
+      num: "03",
+      icon: BriefcaseBusiness,
+      visualLabel: "READY FOR WHAT'S NEXT",
+      title: "Placement & Corporate Edge",
+      description:
+        "Members master spontaneous case studies, unstructured group discussions, and high-pressure interview storytelling that wins dream placements.",
+      morphShape: "M4 4 H20 V20 H4 Z",
+    },
+    {
+      id: "wellness",
+      num: "04",
+      icon: Heart,
+      visualLabel: "A SPACE TO RESET",
+      title: "Mental Wellness & Sanctuary",
+      description:
+        "Academic burnout and social isolation are real. Our weekly curated wellness mixers offer an empathetic space to de-stress and be heard.",
+      morphShape:
+        "M12 1.5 L14.5 9 L22 12 L14.5 15 L12 22.5 L9.5 15 L2 12 L9.5 9 Z",
+    },
+  ];
 
 export function GoodwillFoundationsSection() {
   const [openId, setOpenId] = useState<string>("expression");
@@ -216,11 +216,10 @@ export function GoodwillFoundationsSection() {
                         </h3>
                       </div>
                       <span
-                        className={`grid h-8 w-8 place-items-center rounded-full ${
-                          isOpen
-                            ? "bg-black text-white"
-                            : "bg-black/5 text-black"
-                        }`}
+                        className={`grid h-8 w-8 place-items-center rounded-full ${isOpen
+                          ? "bg-black text-white"
+                          : "bg-black/5 text-black"
+                          }`}
                         aria-hidden="true"
                       >
                         {isOpen ? <Minus size={15} /> : <Plus size={15} />}
@@ -232,11 +231,12 @@ export function GoodwillFoundationsSection() {
                         <div className="nc-faq-icon-box" aria-hidden="true">
                           <Icon size={26} strokeWidth={1.7} />
                         </div>
-                        <div>
-                          <span className="nc-faq-visual-label">
+                        <div className="">
+                          <span className=" text-left text-black text-sm font-medium font-inter-tight">
                             {visualLabel}
                           </span>
-                          <p className="m-0 text-sm leading-relaxed text-[#3a3a37]">
+                          <p className="
+                          text-left text-sm text-black font-normal font-inter-tight">
                             {description}
                           </p>
                         </div>
