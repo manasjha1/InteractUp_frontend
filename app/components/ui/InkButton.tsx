@@ -35,6 +35,8 @@ export function InkButton({
   cursorLabel = "Open",
   onMouseEnter,
   onMouseMove,
+  onPointerEnter,
+  onPointerMove,
   ...rest
 }: InkButtonProps) {
   const classes = cn(
@@ -74,12 +76,18 @@ export function InkButton({
         data-cursor={cursorLabel}
         className={classes}
         onMouseEnter={(e) => {
-          handleInkPointerMove(e);
           onMouseEnter?.(e as never);
         }}
         onMouseMove={(e) => {
-          handleInkPointerMove(e);
           onMouseMove?.(e as never);
+        }}
+        onPointerEnter={(e) => {
+          handleInkPointerMove(e);
+          onPointerEnter?.(e as never);
+        }}
+        onPointerMove={(e) => {
+          handleInkPointerMove(e);
+          onPointerMove?.(e as never);
         }}
       >
         {inner}
@@ -95,12 +103,18 @@ export function InkButton({
       data-cursor={cursorLabel}
       className={classes}
       onMouseEnter={(e) => {
-        handleInkPointerMove(e);
         onMouseEnter?.(e as never);
       }}
       onMouseMove={(e) => {
-        handleInkPointerMove(e);
         onMouseMove?.(e as never);
+      }}
+      onPointerEnter={(e) => {
+        handleInkPointerMove(e);
+        onPointerEnter?.(e as never);
+      }}
+      onPointerMove={(e) => {
+        handleInkPointerMove(e);
+        onPointerMove?.(e as never);
       }}
     >
       {inner}
