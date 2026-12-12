@@ -26,10 +26,10 @@ export function UniversityImmersionSection() {
         );
         const split = heading
           ? SplitText.create(heading, {
-              type: "lines",
-              mask: "lines",
-              linesClass: "nc-split-line-mask",
-            })
+            type: "lines",
+            mask: "lines",
+            linesClass: "nc-split-line-mask",
+          })
           : null;
 
         gsap.from("[data-dark-badge]", {
@@ -141,37 +141,43 @@ export function UniversityImmersionSection() {
       />
 
       <div className="immersion-container relative z-10">
-        <header className="immersion-intro">
-          <div className="immersion-copy">
-            <h2 id="university-immersion-title">
+        <header className="">
+          <div className="">
+            <h2 className="text-left text-2xl md:text-5xl lg:text-7xl font-medium font-inter-tight">
               Learn beyond the classroom.
-              <span>Experience New Delhi.</span>
             </h2>
+            <span className="text-left text-2xl md:text-5xl lg:text-7xl font-medium font-inter-tight mb-2">Experience <span className="text-orange-500">New Delhi</span>.</span>
+
           </div>
           <div className="immersion-summary">
-            <p data-immersion-fade className="immersion-description">
+            <p data-immersion-fade className="text-left text-gray-800 text-[14px] font-medium font-inter-tights my-2">
               Bring learning to life through hands-on experiences, fresh
               perspectives on pedagogy, fast-paced market sprints and cultural
               immersion in New Delhi.
             </p>
-            <div data-immersion-fade>
-              <InkButton
-                href="https://www.interactup.in/immersion.html"
-                variant="light"
-              >
-                Explore the program
-              </InkButton>
-            </div>
           </div>
         </header>
-        <div data-immersion-photo className="immersion-image-wrap">
+        <div
+          data-immersion-photo
+          className="immersion-image-wrap group relative"
+        >
           <img
+            className="rounded-xl"
             src="/university-immersion-workshop.png"
             alt="Students collaborating around a table during a university immersion workshop"
             width="880"
             height="491"
             loading="lazy"
           />
+          <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center bg-black/35 opacity-0 transition-transform duration-300 group-hover:opacity-100 group-focus-within:opacity-100 max-md:bg-black/35 max-md:opacity-100">
+            <InkButton
+              href="https://interactup.in/immersion.html"
+              variant="light"
+              className="pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto max-md:pointer-events-auto"
+            >
+              Explore immersion
+            </InkButton>
+          </div>
         </div>
       </div>
     </section>
