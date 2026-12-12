@@ -10,21 +10,6 @@ import {
   updateProfile,
   type User,
 } from "firebase/auth";
-import {
-  collection,
-  doc,
-  getDoc,
-  getCountFromServer,
-  getFirestore,
-  limit,
-  orderBy,
-  query,
-  serverTimestamp,
-  setDoc,
-  getDocs,
-  Timestamp,
-  where,
-} from "firebase/firestore";
 import { getDownloadURL, getStorage, ref, uploadBytes } from "firebase/storage";
 
 const firebaseConfig = {
@@ -48,16 +33,33 @@ export function getFirebaseAuth() {
   return getAuth(getFirebaseApp());
 }
 
-export function getFirebaseDb() {
-  return getFirestore(getFirebaseApp());
-}
-
 export function getFirebaseStorage() {
   return getStorage(getFirebaseApp());
 }
 
-function userProfileRef(uid: string) {
-  return doc(getFirebaseDb(), "users", uid);
+const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000/api/v1").replace(/\/$/, "");
+
+async function backendRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const user = getFirebaseAuth().currentUser;
+  if (!user) throw new Error("auth/invalid-credential");
+  const token = await user.getIdToken();
+  const response = await fetch(`${API_BASE}${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      ...init.headers,
+    },
+  });
+  const result = await response.json().catch(() => null) as {
+    success?: boolean;
+    data?: T;
+    message?: string;
+  } | null;
+  if (!response.ok || !result?.success) {
+    throw new Error(result?.message || "The database request could not be completed");
+  }
+  return result.data as T;
 }
 
 function verificationActionSettings(email: string) {
@@ -67,18 +69,11 @@ function verificationActionSettings(email: string) {
 }
 
 export async function ensureUserProfile(user: User, name?: string) {
-  const profile = userProfileRef(user.uid);
-  const existing = await getDoc(profile);
   const displayName = name?.trim() || user.displayName || user.email?.split("@")[0] || "Member";
-  await setDoc(profile, {
-    uid: user.uid,
-    name: displayName,
-    email: user.email?.toLowerCase() ?? "",
-    photoURL: user.photoURL ?? (existing.exists() ? existing.data().photoURL : null) ?? null,
-    role: existing.exists() ? existing.data().role : "member",
-    ...(existing.exists() ? {} : { createdAt: serverTimestamp() }),
-    updatedAt: serverTimestamp(),
-  }, { merge: true });
+  await backendRequest("/me", {
+    method: "PUT",
+    body: JSON.stringify({ name: displayName, ...(user.photoURL ? { photoURL: user.photoURL } : {}) }),
+  });
 }
 
 export async function registerWithEmail(name: string, email: string, password: string) {
@@ -101,7 +96,7 @@ export async function loginWithEmail(email: string, password: string) {
     }
     throw new Error("auth/email-not-verified");
   }
-  await ensureUserProfile(credential.user);
+  await ensureUserProfile(credential.user).catch(() => undefined);
 }
 
 export async function loginWithGoogle() {
@@ -110,7 +105,7 @@ export async function loginWithGoogle() {
     await signOut(getFirebaseAuth());
     throw new Error("auth/email-not-verified");
   }
-  await ensureUserProfile(credential.user);
+  await ensureUserProfile(credential.user).catch(() => undefined);
 }
 
 export async function logout() {
@@ -118,16 +113,13 @@ export async function logout() {
 }
 
 export async function saveCircleMatch(uid: string, answers: Record<string, string>) {
-  await setDoc(doc(getFirebaseDb(), "circleMatches", uid), {
-    uid,
-    answers,
-    updatedAt: serverTimestamp(),
-  }, { merge: true });
+  void uid;
+  await backendRequest("/circle-match", { method: "PUT", body: JSON.stringify(answers) });
 }
 
 export async function getCircleMatch(uid: string) {
-  const snapshot = await getDoc(doc(getFirebaseDb(), "circleMatches", uid));
-  return snapshot.exists() ? snapshot.data().answers as Record<string, string> : null;
+  void uid;
+  return backendRequest<Record<string, string> | null>("/circle-match");
 }
 
 export async function savePracticeSession(input: {
@@ -141,33 +133,19 @@ export async function savePracticeSession(input: {
   wordsPerMinute: number;
   fillerCount: number;
 }) {
-  const sessions = collection(getFirebaseDb(), "users", input.uid, "practiceSessions");
-  await setDoc(doc(sessions), { ...input, createdAt: serverTimestamp() });
+  const { uid, ...session } = input;
+  void uid;
+  await backendRequest("/practice-sessions", { method: "POST", body: JSON.stringify(session) });
 }
 
 export async function getPracticeSummary(uid: string) {
-  const sessions = collection(getFirebaseDb(), "users", uid, "practiceSessions");
-  const recentCutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
-  const [snapshot, totalCount, weeklyCount] = await Promise.all([
-    getDocs(query(sessions, orderBy("createdAt", "desc"), limit(90))),
-    getCountFromServer(sessions),
-    getCountFromServer(query(sessions, where("createdAt", ">=", Timestamp.fromMillis(recentCutoff)))),
-  ]);
-  const sessionsData = snapshot.docs.map((item) => item.data());
-  const practiceDays = new Set(sessionsData.map((item) => {
-    const date = item.createdAt?.toDate?.() as Date | undefined;
-    return date ? `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}` : "";
-  }).filter(Boolean));
-  return {
-    totalSessions: totalCount.data().count,
-    sessionsThisWeek: weeklyCount.data().count,
-    activeDays: practiceDays.size,
-  };
+  void uid;
+  return backendRequest<{ totalSessions: number; sessionsThisWeek: number; activeDays: number }>("/practice-sessions/summary");
 }
 
 export async function getMemberProfile(uid: string) {
-  const snapshot = await getDoc(userProfileRef(uid));
-  return snapshot.exists() ? snapshot.data() : null;
+  void uid;
+  return backendRequest<Record<string, unknown>>("/me");
 }
 
 export async function uploadProfilePhoto(uid: string, file: File) {
@@ -176,7 +154,7 @@ export async function uploadProfilePhoto(uid: string, file: File) {
   const photoRef = ref(getFirebaseStorage(), `users/${uid}/avatar`);
   await uploadBytes(photoRef, file, { contentType: file.type });
   const photoURL = await getDownloadURL(photoRef);
-  await setDoc(userProfileRef(uid), { photoURL, updatedAt: serverTimestamp() }, { merge: true });
+  await backendRequest("/me", { method: "PUT", body: JSON.stringify({ photoURL }) });
   return photoURL;
 }
 
@@ -192,6 +170,7 @@ export function getFirebaseErrorMessage(error: unknown) {
   if (code.includes("auth/operation-not-allowed")) return "Enable this sign-in method in Firebase Authentication settings.";
   if (code.includes("auth/network-request-failed")) return "Network error. Check your connection and try again.";
   if (code.includes("Firebase is not configured")) return code;
+  if (code && !code.startsWith("auth/")) return code;
   return "We couldn't complete that request. Please try again.";
 }
 
