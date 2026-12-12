@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
 import type { Route } from "./+types/booth";
 import {
   ArrowLeft,
@@ -144,6 +145,7 @@ export function meta({ }: Route.MetaArgs) {
 
 export default function Booth() {
   const { user } = useFirebaseAuth();
+  const pageRef = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<"ready" | "running" | "complete">("ready");
   const [prompt, setPrompt] = useState<Prompt | null>(null);
   const [remainingSeconds, setRemainingSeconds] = useState(30);
@@ -162,6 +164,19 @@ export default function Booth() {
   const savedSessionIdRef = useRef(0);
   const [sessionNumber, setSessionNumber] = useState(0);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        page,
+        { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, duration: 0.42, ease: "power2.out", clearProps: "opacity,visibility,transform" },
+      );
+    }, page);
+    return () => context.revert();
+  }, []);
 
   const endSpeechCapture = useCallback((abort = false) => {
     const recognition = recognitionRef.current;
@@ -333,8 +348,8 @@ export default function Booth() {
 
   return (
     <>
-      <Navbar />
-      <main className="booth-page">
+      <Navbar simple />
+      <main className="booth-page" ref={pageRef}>
         <div className="booth-container">
           <a className="booth-back-link" href="/">
             <ArrowLeft size={16} aria-hidden="true" />
@@ -433,7 +448,6 @@ export default function Booth() {
                       key={index}
                       style={{
                         height: `${height}px`,
-                        animationDelay: `${(index % 8) * -0.13}s`,
                       }}
                     />
                   ))}
