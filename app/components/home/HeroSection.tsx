@@ -9,9 +9,10 @@ import {
   SplitText,
 } from "~/lib/gsap";
 import { InkButton } from "~/components/ui/InkButton";
-import { Link } from "react-router";
+import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 
 export function HeroSection() {
+  const { user, loading } = useFirebaseAuth();
   const stageRef = useRef<HTMLElement>(null);
   const capsuleRef = useRef<HTMLSpanElement>(null);
 
@@ -176,16 +177,17 @@ export function HeroSection() {
             </p>
 
             <div data-hero-actions className="flex justify-center gap-4 my-5">
-              <Link to="/booth">
-                <InkButton variant="dark">
-                  Try the booth
+              <InkButton href="/booth" variant="dark">
+                Try the booth
+              </InkButton>
+              {!loading && (
+                <InkButton
+                  href={user ? "/dashboard" : "/register"}
+                  variant="light"
+                >
+                  {user ? "Dashboard" : "Join free"}
                 </InkButton>
-              </Link>
-              <Link to="/register">
-                <InkButton variant="light">
-                  Join free
-                </InkButton>
-              </Link>
+              )}
             </div>
           </div>
         </div>
