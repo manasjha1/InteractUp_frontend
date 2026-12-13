@@ -13,7 +13,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { Navbar } from "../components/layout/Navbar";
-import { getFirebaseErrorMessage, savePracticeSession } from "../lib/firebase";
+import { getFirebaseErrorMessage, logUserActivity, savePracticeSession } from "../lib/firebase";
 import { useFirebaseAuth } from "../lib/useFirebaseAuth";
 
 type Prompt = {
@@ -336,7 +336,13 @@ export default function Booth() {
       relevance: diagnostics.relevance,
       wordsPerMinute: diagnostics.wordsPerMinute,
       fillerCount: diagnostics.fillerCount,
-    }).then(() => setSaveMessage("Session saved to your practice history."))
+    }).then(() => {
+      void logUserActivity(user.uid, {
+        type: "practice_session",
+        description: `Completed a Speaker Booth practice: ${prompt.text}`.slice(0, 200),
+      }).catch(() => undefined);
+      setSaveMessage("Session saved to your practice history.");
+    })
       .catch((error: unknown) => setSaveMessage(getFirebaseErrorMessage(error)));
   }, [diagnostics, elapsedSeconds, phase, prompt, sessionNumber, transcript, user]);
   const minutes = Math.floor(remainingSeconds / 60)
