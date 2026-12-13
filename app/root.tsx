@@ -11,6 +11,7 @@ import { useEffect } from "react";
 import type { Route } from "./+types/root";
 import "./app.css";
 import { logUserActivity } from "./lib/firebase";
+import { PageTransition } from "./components/ui/PageTransition";
 import { useFirebaseAuth } from "./lib/useFirebaseAuth";
 
 function ActivityTracker() {
@@ -82,7 +83,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <><ActivityTracker /><Outlet /></>;
+  return (
+    <>
+      <ActivityTracker />
+      <PageTransition />
+      <Outlet />
+    </>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
