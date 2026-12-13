@@ -239,7 +239,7 @@ export function CommunityTestimonialsSection() {
   return (
     <section
       ref={sectionRef}
-      className="community-testimonials-section home-band-dark"
+      className="community-testimonials-section home-band-light"
       aria-labelledby="community-testimonials-title"
     >
       <div ref={containerRef} className="community-testimonials-container">
