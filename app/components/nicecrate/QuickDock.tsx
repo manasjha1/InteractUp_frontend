@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Compass, Flame, Mic2, UsersRound, X } from "lucide-react";
 import { InkButton } from "~/components/ui/InkButton";
+import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 
 const quickSpaces = [
   {
@@ -25,6 +26,7 @@ const quickSpaces = [
 
 export function QuickDock() {
   const [open, setOpen] = useState(false);
+  const { user, loading } = useFirebaseAuth();
 
   return (
     <>
@@ -112,9 +114,14 @@ export function QuickDock() {
                 >
                   Jump to Growth Promise ↓
                 </button>
-                <InkButton href="/register" variant="dark">
-                  Join free
-                </InkButton>
+                {!loading && (
+                  <InkButton
+                    href={user ? "/dashboard" : "/register"}
+                    variant="dark"
+                  >
+                    {user ? "Dashboard" : "Join free"}
+                  </InkButton>
+                )}
               </div>
             </div>
           </div>
