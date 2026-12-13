@@ -9437,3 +9437,16 @@ button:focus-visible {
     gap: 8px;
   }
 }
+
+/* Global image hover effect: grayscale/dimmed to full color + zoom */
+img {
+  filter: grayscale(100%) brightness(0.85);
+  transition:
+    filter 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+img:hover {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.04);
+}
