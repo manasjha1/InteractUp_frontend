@@ -89,7 +89,7 @@ export function StartupLaunchpadSection() {
   return (
     <section
       ref={sectionRef}
-      className="launchpad-story-section launchpad-story-section-startup home-band-dark"
+      className="launchpad-story-section launchpad-story-section-startup home-band-light"
       aria-labelledby="startup-launchpad-title"
     >
       <div className="goodwill-foundations-container">
