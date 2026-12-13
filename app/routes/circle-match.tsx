@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import type { Route } from "./+types/circle-match";
-import { ArrowLeft, ArrowRight, CircleUserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, CircleUserRound, UsersRound } from "lucide-react";
+import { FindCircle } from "../components/circle-match/FindCircle";
 import { Navbar } from "../components/layout/Navbar";
-import { getCircleMatch, getFirebaseErrorMessage, saveCircleMatch } from "../lib/firebase";
+import { getCircleMatch, getFirebaseErrorMessage, logUserActivity, saveCircleMatch } from "../lib/firebase";
 import { useFirebaseAuth } from "../lib/useFirebaseAuth";
 
 type AnswerKey = "profile" | "priority" | "commitment";
@@ -33,8 +34,8 @@ const questions: Question[] = [
       "Impromptu Speaking, Stage Fear & Fluency",
       "Personal Branding & LinkedIn Networks",
       "Mental Wellness, Support & True Friends",
-      "Corporate Casing, Excel & Valuation Modelling",
-      "Pitching Startups & Raising Venture Funding",
+      "Structured Problem-Solving, Casework & Analytical Skills",
+      "Creative Writer, Actor, or Artist",
     ],
   },
   {
@@ -70,6 +71,7 @@ export default function CircleMatch() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const isComplete = Object.values(answers).every(Boolean);
+  const answeredCount = Object.values(answers).filter(Boolean).length;
 
   useEffect(() => {
     if (!user) return;
@@ -91,6 +93,10 @@ export default function CircleMatch() {
     setError(null);
     try {
       await saveCircleMatch(user.uid, answers);
+      void logUserActivity(user.uid, {
+        type: "circle_match",
+        description: "Completed the Circle Match questionnaire",
+      }).catch(() => undefined);
       setSubmitted(true);
     } catch (caughtError) {
       setError(getFirebaseErrorMessage(caughtError));
@@ -106,89 +112,127 @@ export default function CircleMatch() {
         <div className="circle-match-container">
           <a className="circle-match-back-link" href="/">
             <ArrowLeft size={16} aria-hidden="true" />
-            Back to InteractUp
+            <span>Back to InteractUp</span>
           </a>
 
           <header className="circle-match-heading">
-            <p className="circle-match-eyebrow">
-              <CircleUserRound size={16} aria-hidden="true" />
-              CIRCLE MATCH
-            </p>
-            <h1>
-              Find your people.
-              <span>Start with you.</span>
-            </h1>
-            <p>
-              Tell us what you do, what you want to grow, and how you like to
-              show up. We’ll use this to shape your circle-match experience.
-            </p>
+            <div className="circle-match-heading-copy">
+              <p className="circle-match-eyebrow">
+                <CircleUserRound size={15} aria-hidden="true" />
+                YOUR PEOPLE, YOUR PACE
+              </p>
+              <h1>
+                Find your people.
+                <span>Start with you.</span>
+              </h1>
+              <p>
+                Tell us what you do, what you want to grow, and how you like to
+                show up. We’ll help you find a good place to begin.
+              </p>
+              <div className="circle-match-heading-note">
+                <span aria-hidden="true" />
+                Speak <b>·</b> Connect <b>·</b> Grow
+              </div>
+            </div>
+            <div className="circle-match-visual" aria-hidden="true">
+              <span className="circle-match-orbit circle-match-orbit-outer" />
+              <span className="circle-match-orbit circle-match-orbit-inner" />
+              <span className="circle-match-orbit-dot circle-match-orbit-dot-one" />
+              <span className="circle-match-orbit-dot circle-match-orbit-dot-two" />
+              <span className="circle-match-orbit-center">
+                <UsersRound size={34} strokeWidth={1.5} />
+              </span>
+              <span className="circle-match-visual-caption">
+                better, together
+              </span>
+            </div>
           </header>
 
-          <form className="circle-match-form" onSubmit={handleSubmit}>
-            {questions.map((question, index) => (
-              <fieldset className="circle-match-question" key={question.id}>
-                <legend>
-                  <span className="circle-match-question-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span>{question.title}</span>
-                </legend>
-                <div
-                  className={`circle-match-options ${
+          {error && <p className="auth-error" role="alert">{error}</p>}
+
+          {submitted ? (
+            <FindCircle priority={answers.priority} />
+          ) : (
+            <form className="circle-match-form" onSubmit={handleSubmit}>
+              <div className="circle-match-form-intro">
+                <div>
+                  <p className="circle-match-eyebrow">YOUR STARTING POINT</p>
+                  <h2>A few things about you</h2>
+                </div>
+                <p className="circle-match-progress" aria-live="polite">
+                  <strong>{String(answeredCount).padStart(2, "0")}</strong>
+                  <span>/ 03 answered</span>
+                </p>
+              </div>
+
+              {questions.map((question, index) => (
+                <fieldset
+                  className={`circle-match-question ${
                     question.id === "commitment"
-                      ? "circle-match-options-commitment"
+                      ? "circle-match-question-commitment"
                       : ""
                   }`}
+                  key={question.id}
                 >
-                  {question.options.map((option) => (
-                    <label
-                      className={`circle-match-option ${
-                        answers[question.id] === option ? "is-selected" : ""
-                      }`}
-                      key={option}
-                    >
-                      <input
-                        type="radio"
-                        name={question.id}
-                        value={option}
-                        checked={answers[question.id] === option}
-                        onChange={() => {
-                          setAnswers((current) => ({
-                            ...current,
-                            [question.id]: option,
-                          }));
-                          setSubmitted(false);
-                        }}
-                        required
-                      />
-                      <span className="circle-match-radio" aria-hidden="true" />
-                      <span>{option}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            ))}
+                  <legend>
+                    <span className="circle-match-question-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{question.title}</span>
+                  </legend>
+                  <div
+                    className={`circle-match-options ${
+                      question.id === "commitment"
+                        ? "circle-match-options-commitment"
+                        : ""
+                    }`}
+                  >
+                    {question.options.map((option) => (
+                      <label
+                        className={`circle-match-option ${
+                          answers[question.id] === option ? "is-selected" : ""
+                        }`}
+                        key={option}
+                      >
+                        <input
+                          type="radio"
+                          name={question.id}
+                          value={option}
+                          checked={answers[question.id] === option}
+                          onChange={() => {
+                            setAnswers((current) => ({
+                              ...current,
+                              [question.id]: option,
+                            }));
+                            setSubmitted(false);
+                          }}
+                          required
+                        />
+                        <span className="circle-match-radio" aria-hidden="true" />
+                        <span>{option}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
 
-            <div className="circle-match-submit-row">
-              <button
-                className="circle-match-submit"
-                type="submit"
-                disabled={!isComplete || saving}
-              >
-                {saving ? "Saving…" : "Save preferences"}
-                <ArrowRight size={17} aria-hidden="true" />
-              </button>
-              <p>Choose one answer for each question to continue.</p>
-            </div>
-
-            {error && <p className="auth-error" role="alert">{error}</p>}
-
-            {submitted && (
-              <p className="circle-match-confirmation" role="status">
-                Your preferences are saved. We’ll use them to shape your circle-match experience.
-              </p>
-            )}
-          </form>
+              <div className="circle-match-submit-row">
+                <button
+                  className="circle-match-submit"
+                  type="submit"
+                  disabled={!isComplete || saving}
+                >
+                  {saving ? "Saving…" : "Find my circle"}
+                  <ArrowRight size={17} aria-hidden="true" />
+                </button>
+                <p>
+                  {isComplete
+                    ? "Your answers are ready. Let’s find your next step."
+                    : "Choose one answer in each section to continue."}
+                </p>
+              </div>
+            </form>
+          )}
         </div>
       </main>
     </>
