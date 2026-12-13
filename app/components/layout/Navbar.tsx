@@ -13,12 +13,11 @@ import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 import { getFirebaseErrorMessage, logout } from "~/lib/firebase";
 
 export const navigationItems = [
-  { label: "How it Works", href: "/#how-it-works" },
-  { label: "Programs", href: "/programs" },
-  { label: "Stage Ladder", href: "/ladder" },
-  { label: "Chapters", href: "/chapters" },
-  { label: "Stories", href: "/stories" },
-  { label: "About", href: "/about" },
+  { label: "How it Works", href: "/how-it-works" },
+  { label: "Speaker Booth", href: "/booth" },
+  { label: "Circle Match", href: "/circle-match" },
+  { label: "Streak Arena", href: "/streak-arena" },
+  { label: "Dashboard", href: "/dashboard" },
 ] as const;
 
 export function NavLink({
@@ -61,16 +60,12 @@ export function NavLink({
 
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex h-full w-full items-center justify-center overflow-hidden bg-transparent">
-      <h2
-        className={`nav-foreground flex max-w-full items-baseline justify-center gap-1 whitespace-nowrap font-heading font-semibold text-white ${compact ? "text-sm" : "text-lg"
-          }`}
-      >
-        Interact
-        <span className="rounded-full bg-[#A574F4] px-2 py-0.5 text-center text-sm font-medium text-white">
-          Up
-        </span>
-      </h2>
+    <div className={`header-brand ${compact ? "header-brand-compact" : ""}`}>
+      <img
+        src="https://i.pinimg.com/736x/b1/dd/4a/b1dd4a250120bb261998562b0b956aea.jpg"
+        alt="InteractUp"
+        className="header-brand-image"
+      />
     </div>
   );
 }
@@ -181,13 +176,23 @@ function ProfileButton({
   );
 }
 
-export function DesktopNavigation({ instant = false }: { instant?: boolean }) {
+export function DesktopNavigation({
+  instant = false,
+  user,
+}: {
+  instant?: boolean;
+  user: ReturnType<typeof useFirebaseAuth>["user"];
+}) {
+  const visibleNavigationItems = navigationItems.filter(
+    (item) => item.href !== "/dashboard" || user,
+  );
+
   return (
     <nav
       aria-label="Main navigation"
       className="hidden items-center gap-1 lg:flex"
     >
-      {navigationItems.map((item) => (
+      {visibleNavigationItems.map((item) => (
         <NavLink
           key={item.href}
           href={item.href}
@@ -215,13 +220,19 @@ export function MobileNavigation({
   open,
   onClose,
   user,
+  loading,
   simple = false,
 }: {
   open: boolean;
   onClose: () => void;
   user: NonNullable<ReturnType<typeof useFirebaseAuth>["user"]> | null;
+  loading: boolean;
   simple?: boolean;
 }) {
+  const visibleNavigationItems = navigationItems.filter(
+    (item) => item.href !== "/dashboard" || user,
+  );
+
   return (
     <AnimatePresence>
       {open && (
@@ -234,7 +245,7 @@ export function MobileNavigation({
           className="pointer-events-auto absolute inset-x-0 top-0 z-[-1] max-h-dvh min-h-[70vh] overflow-y-auto rounded-b-[36px] bg-black px-5 pb-8 pt-24 text-white shadow-2xl lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
-            {navigationItems.map((item, index) => (
+            {visibleNavigationItems.map((item, index) => (
               <motion.a
                 key={item.href}
                 href={item.href}
@@ -257,7 +268,7 @@ export function MobileNavigation({
               </motion.a>
             ))}
             <div className="mt-7 grid grid-cols-2 gap-3">
-              {user ? (
+              {loading ? null : user ? (
                 <ProfileButton user={user} mobile onNavigate={onClose} />
               ) : (
                 <>
@@ -286,7 +297,7 @@ export function MobileNavigation({
 }
 
 export function Navbar({ simple = false }: { simple?: boolean } = {}) {
-  const { user } = useFirebaseAuth();
+  const { user, loading } = useFirebaseAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
   const [navTheme, setNavTheme] = useState<"dark" | "light">("dark");
@@ -392,7 +403,7 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
         <div className="nav-surface transition-all absolute right-6 top-0 h-18 w-fit rounded-b-3xl bg-[#0a0a0a] lg:w-190" />
       </div>
 
-      <div className="relative hidden h-19 items-center justify-between px-6 md:flex">
+      <div className="relative hidden h-19 items-center justify-between px-6 lg:flex">
         <a
           href="/"
           aria-label="InteractUp home"
@@ -407,9 +418,9 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
           aria-label="Main navigation"
           className="pointer-events-auto flex h-13 items-center gap-1 rounded-b-3xl px-2"
         >
-          <DesktopNavigation instant={simple} />
+          <DesktopNavigation instant={simple} user={user} />
           <div className="nav-divider ml-1 flex shrink-0 items-center gap-1 border-l border-white/10 pl-2">
-            {user ? (
+            {loading ? null : user ? (
               <ProfileButton user={user} />
             ) : (
               <>
@@ -432,7 +443,7 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
         </nav>
       </div>
 
-      <div className="relative flex h-17 items-start justify-between px-4 pt-2.5 md:hidden">
+      <div className="relative flex h-17 items-start justify-between px-4 pt-2.5 lg:hidden">
         <a
           href="/"
           aria-label="InteractUp home"
@@ -455,7 +466,13 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
         </button>
       </div>
 
-      <MobileNavigation open={menuOpen} onClose={() => setMenuOpen(false)} user={user} simple={simple} />
+      <MobileNavigation
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        user={user}
+        loading={loading}
+        simple={simple}
+      />
     </header>
   );
 }
