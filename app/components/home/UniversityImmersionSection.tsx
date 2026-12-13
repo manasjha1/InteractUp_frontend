@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Sparkles } from "lucide-react";
+import { Dot, Sparkles } from "lucide-react";
 import {
   gsap,
   registerGsapPlugins,
@@ -107,7 +107,7 @@ export function UniversityImmersionSection() {
     <section
       ref={sectionRef}
       id="university-immersion"
-      className="university-immersion-section home-band-light"
+      className="bg-black px-4 py-8 home-band-dark"
       aria-labelledby="university-immersion-title"
     >
       {/* NiceCrate top curved notch bridge */}
@@ -141,22 +141,42 @@ export function UniversityImmersionSection() {
       />
 
       <div className="immersion-container relative z-10">
-        <header className="">
-          <div className="">
-            <h2 className="text-left text-2xl md:text-5xl lg:text-7xl font-medium font-inter-tight">
-              Learn beyond the classroom.
-            </h2>
-            <span className="text-left text-2xl md:text-5xl lg:text-7xl font-medium font-inter-tight mb-2">Experience <span className="text-orange-500">New Delhi</span>.</span>
+        {/* <header className=" mb-0" data-speed="0.95">
 
+          <h2
+            id="goodwill-foundations-title"
+            className="text-white text-2xl md:text-5xl lg:text-6xl tracking-tighter font-plus-jakarta-sans font-medium mb-4"
+          >
+            Learn beyond the classroom. <br /> Experience{" "}
+            <span className="text-orange-500"> New Delhi</span>.
+          </h2>
+          <p data-goodwill-sub className="text-gray-100 font-normal mb-4">
+            Bring learning to life through hands-on experiences, fresh
+            perspectives on pedagogy, fast-paced market sprints and cultural
+            immersion in New Delhi.
+          </p>
+        </header> */}
+
+        <header className="max-w-225 ">
+          <div className="flex items-center gap-3 mb-4">
+            <span className="text-xs text-gray-200 font-geist-mono font-normal flex items-center gap-1 mb-0">
+              <Dot className="size-10 text-orange-500" /> UNIVERSITY IMMERSION
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#a574f4" />
+            </svg>
           </div>
-          <div className="immersion-summary">
-            <p data-immersion-fade className="text-left text-gray-800 text-[14px] font-medium font-inter-tights my-2">
-              Bring learning to life through hands-on experiences, fresh
-              perspectives on pedagogy, fast-paced market sprints and cultural
-              immersion in New Delhi.
-            </p>
-          </div>
+          <h2 className="m-0 text-white text-2xl md:text-4xl lg:text-6xl font-georgia font-medium tracking-tighter mb-8">
+            Learn beyond the classroom. Experience{" "}
+            <span className=" w-fit text-orange-500">New Delhi</span>.
+          </h2>
+          <p data-launchpad-sub className="mb-4 max-w-180 text-[#9b999e] text-[15px] font-medium font-plus-jakarta-sans tracking-tight">
+            Bring learning to life through hands-on experiences, fresh
+            perspectives on pedagogy, fast-paced market sprints and cultural
+            immersion in New Delhi.
+          </p>
         </header>
+
         <div
           data-immersion-photo
           className="immersion-image-wrap group relative"
