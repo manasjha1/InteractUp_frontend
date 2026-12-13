@@ -2,6 +2,7 @@ import { ArrowUp, Moon } from "lucide-react";
 import { smoothScrollTo } from "~/lib/gsap";
 import { InkButton } from "~/components/ui/InkButton";
 import { navigationItems } from "./Navbar";
+import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 
 export function Footer({
   focusMode,
@@ -12,6 +13,8 @@ export function Footer({
   onToggleFocus: () => void;
   instantBackToTop?: boolean;
 }) {
+  const { user, loading } = useFirebaseAuth();
+
   return (
     <div className="nc-footer-wrap">
       <footer className="nc-footer" aria-label="Footer">
@@ -43,9 +46,14 @@ export function Footer({
                 <InkButton href="/booth" variant="light">
                   Try the booth
                 </InkButton>
-                <InkButton href="/register" variant="purple">
-                  Join free
-                </InkButton>
+                {!loading && (
+                  <InkButton
+                    href={user ? "/dashboard" : "/register"}
+                    variant="purple"
+                  >
+                    {user ? "Dashboard" : "Join free"}
+                  </InkButton>
+                )}
               </div>
             </div>
 
@@ -54,17 +62,19 @@ export function Footer({
                 Explore
               </p>
               <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-sm">
-                {navigationItems.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      data-cursor="Open"
-                      className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
+                {navigationItems
+                  .filter((item) => item.href !== "/dashboard" || user)
+                  .map((item) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        data-cursor="Open"
+                        className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
               </ul>
             </div>
 
@@ -100,15 +110,17 @@ export function Footer({
                     Streak Arena
                   </a>
                 </li>
-                <li>
-                  <a
-                    href="/login"
-                    data-cursor="Open"
-                    className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
-                  >
-                    Log in
-                  </a>
-                </li>
+                {!loading && !user && (
+                  <li>
+                    <a
+                      href="/login"
+                      data-cursor="Open"
+                      className="text-white/80 no-underline transition-colors hover:text-[#ff5230]"
+                    >
+                      Log in
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
 
