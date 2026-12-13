@@ -164,7 +164,7 @@ export function GoodwillFoundationsSection() {
   return (
     <section
       ref={sectionRef}
-      className="goodwill-foundations-section home-band-dark"
+      className="goodwill-foundations-section home-band-light"
       aria-labelledby="goodwill-foundations-title"
     >
       <div className="goodwill-foundations-container">
