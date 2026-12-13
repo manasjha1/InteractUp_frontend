@@ -9,6 +9,7 @@ import {
   smoothScrollTo,
 } from "~/lib/gsap";
 import { InkButton } from "../ui/InkButton";
+import { BrandLogo } from "~/components/ui/BrandLogo";
 import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 import { getFirebaseErrorMessage, logout } from "~/lib/firebase";
 
@@ -61,11 +62,7 @@ export function NavLink({
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`header-brand ${compact ? "header-brand-compact" : ""}`}>
-      <img
-        src="https://i.pinimg.com/736x/b1/dd/4a/b1dd4a250120bb261998562b0b956aea.jpg"
-        alt="InteractUp"
-        className="header-brand-image"
-      />
+      <BrandLogo size={compact ? 40 : 48} />
     </div>
   );
 }
