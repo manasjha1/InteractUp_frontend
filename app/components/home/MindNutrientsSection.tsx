@@ -73,7 +73,7 @@ export function MindNutrientsSection() {
   return (
     <section
       ref={sectionRef}
-      className="launchpad-story-section launchpad-story-section-mind mind-nutrients-section home-band-light"
+      className="launchpad-story-section launchpad-story-section-mind mind-nutrients-section home-band-dark"
       aria-labelledby="mind-nutrients-title"
     >
       <div className="goodwill-foundations-container">
