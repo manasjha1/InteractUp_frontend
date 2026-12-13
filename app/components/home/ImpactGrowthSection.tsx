@@ -1,5 +1,12 @@
 import { useEffect, useRef } from "react";
-import { Check, Mic2, TrendingUp, UserRound, UsersRound } from "lucide-react";
+import {
+  Check,
+  Dot,
+  Mic2,
+  TrendingUp,
+  UserRound,
+  UsersRound,
+} from "lucide-react";
 import {
   createEditorialTrigger,
   createLineSplit,
@@ -248,24 +255,27 @@ export function ImpactGrowthSection() {
     <section
       ref={sectionRef}
       id="impact-growth"
-      className="impact-section home-band-light"
+      className="impact-section home-band-dark"
       aria-labelledby="impact-growth-title"
     >
       <div id="how-it-works" className="impact-container">
-        <header className="goodwill-foundations-header mb-0" data-speed="0.95">
+        <header className=" mb-0" data-speed="0.95">
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-xs font-geist-mono font-normal mb-0">OUR GROWTH PROMISE</span>
+            <span className="text-xs text-gray-200 font-geist-mono font-normal flex items-center gap-1 mb-0">
+              <Dot className="size-10 text-orange-500" /> OUR GROWTH PROMISE
+            </span>
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="#a574f4"
-              />
+              <path fill="#a574f4" />
             </svg>
           </div>
-          <h2 id="goodwill-foundations-title">
-            Growth is better when we{" "}
-            <span> grow together</span>
+          <h2
+            id="goodwill-foundations-title"
+            className="text-white text-2xl md:text-5xl lg:text-7xl font-medium font-inter-tight mb-4"
+          >
+            Growth is better when we <br />
+            <span className="text-orange-500"> grow together</span>
           </h2>
-          <p data-goodwill-sub>
+          <p data-goodwill-sub className="text-gray-300">
             InteractUp is built on three core pillars designed to make you more
             confident, supportive, and happy.
           </p>
@@ -281,7 +291,7 @@ export function ImpactGrowthSection() {
                 >
                   <PillarVisual visual={pillar.visual} />
                   <div className="growth-card-copy">
-                    <p className="text-[10px] text-gray-800 font-geist-mono font-normal mb-2">
+                    <p className="growth-card-category text-[10px] text-gray-800 font-geist-mono font-normal mb-2">
                       {pillar.category}
                     </p>
                     <h3
@@ -290,7 +300,7 @@ export function ImpactGrowthSection() {
                     >
                       {pillar.title}
                     </h3>
-                    <p className="text-sm text-gray-900 font-normal font-inter-tight">
+                    <p className="growth-card-description text-sm text-gray-900 font-normal font-inter-tight">
                       {pillar.description}
                     </p>
                   </div>
