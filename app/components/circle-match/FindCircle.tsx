@@ -113,30 +113,30 @@ export function FindCircle({ priority }: FindCircleProps) {
 
   return (
     <section
-      className="w-full h-screen m-auto bg-black"
+      className="circle-match-results"
       aria-live="polite"
       aria-labelledby="circle-match-results-title"
     >
-      <header className="w-full mx-auto bg-amber-200">
-        <div className="">
-          <p className="">
+      <header className="circle-match-results-heading">
+        <div className="circle-match-results-copy">
+          <p className="circle-match-eyebrow">
             <Sparkles size={14} aria-hidden="true" />
             YOUR NEXT CHAPTER
           </p>
-          <h2 id="">
+          <h2 id="circle-match-results-title">
             Your people are <span>out there.</span>
           </h2>
           <p>
             Here are a few places to start, based on what you want to grow.
           </p>
         </div>
-        <div className="">
+        <div className="circle-match-results-focus">
           <span>YOUR FOCUS</span>
           <strong>{priority}</strong>
         </div>
       </header>
       {matches ? (
-        <div className="">
+        <div className="circle-match-results-grid">
           {matches.map((recommendation, index) => (
             <article
               className="circle-match-result-card"
