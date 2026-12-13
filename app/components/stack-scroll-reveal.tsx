@@ -1,3 +1,4 @@
+import { Dot } from "lucide-react";
 import { Link } from "react-router";
 
 type Card = {
@@ -45,16 +46,25 @@ const CARDS: Card[] = [
 export default function StackScrollReveal() {
   return (
     <section
-      className="home-stack-section home-band-dark"
+      className="home-stack-section home-band-light px-0 py-0 md:px-5 md:py-20 bg-black"
       aria-label="Discover the InteractUp experience"
     >
       <div className="home-stack-container">
-        <header className="nc-wheel-heading">
-          <p className="nc-wheel-eyebrow mb-2 font-geist-mono text-xs font-semibold tracking-[0.18em] text-white/60">
-            INTERACTUP EXPERIENCES
-          </p>
-          <h2 className="text-left text-2xl md:text-5xl lg:text-7xl font-medium font-inter-tight">Find your <span className="text-orange-500">next</span> move.</h2>
-          <p className="text-left text-sm font-medium font-inter-tight">
+
+        <header className="max-w-225 mb-16">
+          <div className="flex items-center gap-3 mb-4">
+            <span className="text-xs text-gray-200 font-geist-mono font-normal flex items-center gap-1 mb-0">
+              <Dot className="size-10 text-orange-500" /> OUR GROWTH PROMISE
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#a574f4" />
+            </svg>
+          </div>
+          <h2 className="m-0 text-white text-2xl md:text-4xl lg:text-6xl font-georgia font-medium tracking-tighter mb-2">
+            Find Your next<span className=" w-fit text-orange-500"> Move</span>.
+
+          </h2>
+          <p data-launchpad-sub className="mb-4 max-w-180 text-[#9b999e] text-[15px] font-medium font-plus-jakarta-sans tracking-tight">
             Practise, connect, and build momentum with tools made for everyday
             growth.
           </p>
@@ -77,7 +87,7 @@ export default function StackScrollReveal() {
                   <span>{card.index}</span>
                 </div>
                 <div className="home-stack-copy">
-                  <h2>{card.title}</h2>
+                  <h2 className="text-white">{card.title}</h2>
                   <p>{card.description}</p>
                 </div>
               </Link>
