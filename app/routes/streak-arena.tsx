@@ -5,7 +5,7 @@ import { Navbar } from "../components/layout/Navbar";
 import { getPracticeSummary, getStreakSummary, type StreakSummary } from "../lib/firebase";
 import { useFirebaseAuth } from "../lib/useFirebaseAuth";
 
-export function meta({}: Route.MetaArgs) {
+export function meta({ }: Route.MetaArgs) {
   return [
     { title: "Streak Arena — InteractUp" },
     {
@@ -130,9 +130,7 @@ export default function StreakArena() {
               <h1 id="streak-arena-title">Make progress<span>one day at a time.</span></h1>
               <p>Build consistency through small daily wins. Every visit, practice, and link you explore adds to your journey.</p>
             </div>
-            <div className="booth-promo-visual streak-arena-page-visual">
-              <img src="/streak-arena-preview.svg" alt="Streak Arena preview showing a seven-day streak and weekly activity" width="760" height="600" />
-            </div>
+
           </section>
 
           <section className="streak-progress-card" aria-label="Your practice progress">
