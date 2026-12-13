@@ -143,6 +143,36 @@ export async function getPracticeSummary(uid: string) {
   return backendRequest<{ totalSessions: number; sessionsThisWeek: number; activeDays: number }>("/practice-sessions/summary");
 }
 
+export type UserActivityType = "visit" | "link_click" | "practice_session" | "circle_match" | "event_participation";
+export type StreakSummary = {
+  today: string;
+  timeZone: string;
+  currentStreak: number;
+  activeDays: number;
+  week: { date: string; active: boolean; today: boolean }[];
+  todayActivities: { id: string; type: UserActivityType; description: string; targetUrl: string | null; createdAt: string }[];
+};
+
+function getLocalTimeZone() {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+}
+
+export async function logUserActivity(
+  uid: string,
+  activity: { type: UserActivityType; description: string; targetUrl?: string },
+) {
+  void uid;
+  await backendRequest("/activities", {
+    method: "POST",
+    body: JSON.stringify({ ...activity, timeZone: getLocalTimeZone() }),
+  });
+}
+
+export async function getStreakSummary(uid: string) {
+  void uid;
+  return backendRequest<StreakSummary>(`/activities/streak?timeZone=${encodeURIComponent(getLocalTimeZone())}`);
+}
+
 export async function getMemberProfile(uid: string) {
   void uid;
   return backendRequest<Record<string, unknown>>("/me");
