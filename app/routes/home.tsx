@@ -27,16 +27,16 @@ export default function Home() {
   const [focusMode, setFocusMode] = useState(false);
 
   return (
-    <div className={`home-page ${focusMode ? "is-focused" : ""}`}>
-      <Navbar simple />
-      <QuickDock />
-      <main>
+    <>
+      <Navbar />
+      {/* <QuickDock /> */}
+      <main className="home-main">
         <HeroSection />
-        <StackScrollReveal />
         <ImpactGrowthSection />
         <GoodwillFoundationsSection />
         <UniversityImmersionSection />
         <StartupLaunchpadSection />
+        <StackScrollReveal />
         <MindNutrientsSection />
         <CommunityTestimonialsSection />
       </main>
@@ -45,6 +45,6 @@ export default function Home() {
         onToggleFocus={() => setFocusMode((prev) => !prev)}
         instantBackToTop
       />
-    </div>
+    </>
   );
 }
