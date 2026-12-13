@@ -6,9 +6,49 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
+import { useEffect } from "react";
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { logUserActivity } from "./lib/firebase";
+import { useFirebaseAuth } from "./lib/useFirebaseAuth";
+
+function ActivityTracker() {
+  const { user } = useFirebaseAuth();
+
+  useEffect(() => {
+    if (!user) return;
+    void logUserActivity(user.uid, { type: "visit", description: "Visited InteractUp" }).catch(() => undefined);
+
+    const trackLinkClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>("a[href]");
+      if (!link) return;
+      const href = link.getAttribute("href")?.trim();
+      if (!href || href.startsWith("#") || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+      let targetUrl: string;
+      try {
+        const target = new URL(href, window.location.href);
+        if (!["http:", "https:"].includes(target.protocol)) return;
+        targetUrl = `${target.origin}${target.pathname}`;
+      } catch {
+        return;
+      }
+      const label = (link.getAttribute("aria-label") || link.innerText || link.title || "a link")
+        .replace(/\s+/g, " ").trim().slice(0, 120);
+      void logUserActivity(user.uid, {
+        type: "link_click",
+        description: `Opened ${label || "a link"}`,
+        targetUrl,
+      }).catch(() => undefined);
+    };
+
+    document.addEventListener("click", trackLinkClick, true);
+    return () => document.removeEventListener("click", trackLinkClick, true);
+  }, [user]);
+
+  return null;
+}
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -42,7 +82,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return <><ActivityTracker /><Outlet /></>;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
