@@ -2,6 +2,7 @@ import { ArrowUp, Moon } from "lucide-react";
 import { smoothScrollTo } from "~/lib/gsap";
 import { InkButton } from "~/components/ui/InkButton";
 import { navigationItems } from "./Navbar";
+import { BrandLogo } from "~/components/ui/BrandLogo";
 import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 
 export function Footer({
@@ -33,6 +34,7 @@ export function Footer({
         <div className="mx-auto max-w-310">
           <div className="nc-footer-grid">
             <div>
+              <BrandLogo size={56} className="mb-5" />
               <h2 className="m-0 text-4xl md:text-5xl font-normal tracking-tight leading-[1.02] text-white font-display-nc">
                 Start nervous.{" "}
                 <span className="text-[#ff5230]">Leave national.</span>
