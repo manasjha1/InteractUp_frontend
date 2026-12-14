@@ -160,7 +160,7 @@ export function PageTransition() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center"
+      className="pointer-events-none fixed inset-0 z-9999 flex items-center justify-center"
     >
       <canvas ref={canvasRef} className="absolute inset-0 size-full" />
       <div className="relative z-10 animate-pulse">
