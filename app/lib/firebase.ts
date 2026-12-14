@@ -179,7 +179,15 @@ export async function getMemberProfile(uid: string) {
   return backendRequest<Record<string, unknown>>("/me");
 }
 
-export type AnnouncementStatus = "draft" | "published" | "completed" | "cancelled";
+export type AnnouncementStatus = "active" | "live" | "ongoing" | "closed";
+export type AnnouncementPublicationStatus = "draft" | "published";
+
+export const announcementStatusLabels: Record<AnnouncementStatus, string> = {
+  active: "Active",
+  live: "Live",
+  ongoing: "Ongoing",
+  closed: "closed",
+};
 
 export type Announcement = {
   id: string;
@@ -188,6 +196,7 @@ export type Announcement = {
   details: string;
   softSkillFocus: string;
   status: AnnouncementStatus;
+  publicationStatus?: AnnouncementPublicationStatus;
   actionLabel: string | null;
   actionUrl: string | null;
   publishedAt: string | null;
@@ -200,6 +209,7 @@ export type AnnouncementInput = {
   details: string;
   softSkillFocus: string;
   status: AnnouncementStatus;
+  publicationStatus: AnnouncementPublicationStatus;
   actionLabel: string;
   actionUrl: string;
 };
