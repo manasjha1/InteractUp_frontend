@@ -35,9 +35,9 @@ export function Footer({
           <div className="nc-footer-grid">
             <div>
               <BrandLogo size={56} className="mb-5" />
-              <h2 className="m-0 text-4xl md:text-5xl font-normal tracking-tight leading-[1.02] text-white font-display-nc">
-                Start nervous.{" "}
-                <span className="text-[#ff5230]">Leave national.</span>
+              <h2 className="m-0 text-4xl font-normal tracking-tight leading-[1.02] text-white font-display-nc">
+                From Stage Fear to the{" "}
+                <span className="text-[#ff5230]">National Stage.</span>
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#a7a7a6]">
                 Practise speaking, find your circle and build the confidence to
@@ -155,8 +155,8 @@ export function Footer({
               onClick={onToggleFocus}
               data-cursor={focusMode ? "Bring planes back" : "Open"}
               className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono-nc text-[11px] transition-colors cursor-pointer ${focusMode
-                  ? "border-[#ff5230] bg-[#ff5230] text-white"
-                  : "border-white/15 bg-white/5 text-white/80 hover:border-white/35"
+                ? "border-[#ff5230] bg-[#ff5230] text-white"
+                : "border-white/15 bg-white/5 text-white/80 hover:border-white/35"
                 }`}
             >
               <Moon size={13} aria-hidden="true" />
