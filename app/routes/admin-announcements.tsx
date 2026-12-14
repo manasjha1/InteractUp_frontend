@@ -9,23 +9,34 @@ import {
   updateAnnouncement,
   type Announcement,
   type AnnouncementInput,
+  type AnnouncementPublicationStatus,
   type AnnouncementStatus,
+  announcementStatusLabels,
 } from "~/lib/firebase";
 
 const emptyForm: AnnouncementInput = {
   title: "",
   details: "",
   softSkillFocus: "",
-  status: "draft",
+  status: "active",
+  publicationStatus: "draft",
   actionLabel: "",
   actionUrl: "",
 };
 
 const statuses: { value: AnnouncementStatus; label: string }[] = [
+  { value: "active", label: "Active" },
+  { value: "live", label: "Live" },
+  { value: "ongoing", label: "Ongoing" },
+  { value: "closed", label: "closed" },
+];
+
+const publicationStatuses: {
+  value: AnnouncementPublicationStatus;
+  label: string;
+}[] = [
   { value: "draft", label: "Draft" },
   { value: "published", label: "Published" },
-  { value: "completed", label: "Completed" },
-  { value: "cancelled", label: "Cancelled" },
 ];
 
 export function meta() {
@@ -87,6 +98,7 @@ export default function AdminAnnouncementsPage() {
       details: announcement.details,
       softSkillFocus: announcement.softSkillFocus,
       status: announcement.status,
+      publicationStatus: announcement.publicationStatus ?? "published",
       actionLabel: announcement.actionLabel ?? "",
       actionUrl: announcement.actionUrl ?? "",
     });
@@ -109,7 +121,7 @@ export default function AdminAnnouncementsPage() {
         ...current.filter((item) => item.id !== saved.id),
       ]);
       setNotice(
-        form.status === "draft"
+        form.publicationStatus === "draft"
           ? "Draft saved."
           : "Announcement saved and visible to members.",
       );
@@ -142,8 +154,8 @@ export default function AdminAnnouncementsPage() {
               Announcements
             </h1>
             <p className="mb-0 mt-3 max-w-2xl text-sm leading-relaxed text-black/60">
-              Post competitions and events for members. Drafts remain private;
-              published, completed, and cancelled posts appear in the notification menu.
+              Set the event status and publishing status independently. Drafts remain
+              private; published announcements appear in the notification menu.
             </p>
           </header>
 
@@ -223,6 +235,28 @@ export default function AdminAnnouncementsPage() {
                     >
                       {statuses.map((status) => (
                         <option key={status.value} value={status.value}>{status.label}</option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="grid gap-2 text-sm font-medium">
+                    Publishing status
+                    <select
+                      value={form.publicationStatus}
+                      onChange={(event) => {
+                        const publicationStatus = publicationStatuses.find(
+                          (option) => option.value === event.target.value,
+                        )?.value;
+                        if (publicationStatus) {
+                          setForm({ ...form, publicationStatus });
+                        }
+                      }}
+                      className="min-h-12 rounded-xl border border-black/15 bg-white px-4 text-sm outline-none focus:border-[#a574f4] focus:ring-2 focus:ring-[#a574f4]/20"
+                    >
+                      {publicationStatuses.map((status) => (
+                        <option key={status.value} value={status.value}>
+                          {status.label}
+                        </option>
                       ))}
                     </select>
                   </label>
@@ -328,7 +362,12 @@ export default function AdminAnnouncementsPage() {
                             </td>
                             <td className="px-5 py-4">
                               <span className="rounded-full bg-[#a574f4]/10 px-2.5 py-1 text-xs capitalize text-[#7045bd]">
-                                {announcement.status}
+                                {announcementStatusLabels[announcement.status]}
+                                <span className="mt-2 block text-[10px] text-black/55">
+                                  {announcement.publicationStatus === "draft"
+                                    ? "Draft"
+                                    : "Published"}
+                                </span>
                               </span>
                             </td>
                             <td className="max-w-md px-5 py-4">
@@ -348,7 +387,7 @@ export default function AdminAnnouncementsPage() {
                                   <Pencil size={13} aria-hidden="true" />
                                   Edit
                                 </button>
-                                {announcement.status !== "draft" && (
+                                {announcement.publicationStatus === "published" && (
                                   <a
                                     href={`/announcements/${encodeURIComponent(announcement.slug)}`}
                                     aria-label={`View ${announcement.title}`}
