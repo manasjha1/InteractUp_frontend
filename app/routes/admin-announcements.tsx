@@ -283,7 +283,7 @@ export default function AdminAnnouncementsPage() {
                       value={form.softSkillFocus}
                       onChange={(event) => setForm({ ...form, softSkillFocus: event.target.value })}
                       className="rounded-xl border border-black/15 bg-white px-4 py-3 text-sm leading-relaxed outline-none focus:border-[#a574f4] focus:ring-2 focus:ring-[#a574f4]/20"
-                      placeholder="e.g. Public speaking, collaboration, and critical thinking"
+                      placeholder="e.g. Teamwork and Collaboration - Leadership Skills - Active Listening"
                     />
                   </label>
 
