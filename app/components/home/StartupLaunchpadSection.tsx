@@ -30,10 +30,10 @@ export function StartupLaunchpadSection() {
         );
         const split = heading
           ? SplitText.create(heading, {
-              type: "lines",
-              mask: "lines",
-              linesClass: "nc-split-line-mask",
-            })
+            type: "lines",
+            mask: "lines",
+            linesClass: "nc-split-line-mask",
+          })
           : null;
 
         const tl = gsap.timeline({
@@ -138,8 +138,9 @@ export function StartupLaunchpadSection() {
               Share outlines and pitch files inside safe weekend showcases.
               Turn a promising idea into a clear next step.
             </p>
-            <div className="mt-auto pt-4">
+            <div className="mt-auto pt-4 text-black">
               <InkButton
+                className="text-black"
                 href={pitchDeckFormUrl}
                 target="_blank"
                 rel="noopener noreferrer"
