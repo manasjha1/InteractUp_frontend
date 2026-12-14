@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { useNavigate } from "react-router";
 import { Navbar } from "~/components/layout/Navbar";
+import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 import {
   getAnnouncements,
   type Announcement,
@@ -17,11 +19,21 @@ export function meta() {
 }
 
 export default function AnnouncementsPage() {
+  const { user, loading: authLoading } = useFirebaseAuth();
+  const navigate = useNavigate();
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (authLoading) return;
+    if (!user) {
+      navigate(`/login?redirect=${encodeURIComponent("/announcements")}`, {
+        replace: true,
+      });
+      return;
+    }
+
     let active = true;
     void getAnnouncements()
       .then((items) => {
@@ -42,7 +54,7 @@ export default function AnnouncementsPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [authLoading, navigate, user]);
 
   return (
     <>
@@ -69,9 +81,9 @@ export default function AnnouncementsPage() {
             </p>
           </header>
 
-          {loading ? (
+          {authLoading || !user || loading ? (
             <p role="status" className="text-sm text-black/60">
-              Loading announcements…
+              {authLoading || !user ? "Checking your account…" : "Loading announcements…"}
             </p>
           ) : error ? (
             <p role="alert" className="text-sm text-red-700">{error}</p>
