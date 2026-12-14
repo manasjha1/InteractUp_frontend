@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Dot } from "lucide-react";
 import { useNavigate } from "react-router";
 import { Navbar } from "~/components/layout/Navbar";
 import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 import {
+  announcementStatusLabels,
   getAnnouncements,
   type Announcement,
 } from "~/lib/firebase";
@@ -99,24 +100,21 @@ export default function AnnouncementsPage() {
                   href={`/announcements/${encodeURIComponent(announcement.slug)}`}
                   className="group rounded-3xl border border-black/10 bg-white p-6 text-inherit no-underline shadow-[0_12px_35px_rgba(0,0,0,0.04)] transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#a574f4]"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="rounded-full bg-[#a574f4]/10 px-3 py-1 font-mono-nc text-[10px] uppercase tracking-widest text-[#7b4bd0]">
-                      {announcement.status}
-                    </span>
-                    <ArrowUpRight
-                      size={18}
-                      className="shrink-0 text-[#ff5230] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </div>
+                  <span className="flex items-baseline justify-end gap-1 rounded-full bg-red-500/10 px-3 py-1 font-mono-nc font-medium text-[10px] uppercase tracking-widest text-red-500">
+                    <Dot className="size-10 text-red-500" /> {announcementStatusLabels[announcement.status]}
+                  </span>
                   <h2 className="mb-0 mt-5 text-2xl font-semibold tracking-tight">
                     {announcement.title}
                   </h2>
                   <p className="mb-0 mt-3 line-clamp-3 text-sm leading-relaxed text-black/60">
                     {announcement.details}
                   </p>
-                  <p className="mb-0 mt-5 text-xs font-semibold text-[#ff5230]">
-                    View announcement
+                  <p className="mb-0 mt-5 text-xs font-semibold text-[#ff5230] flex items-center gap-1">
+                    View announcement <ArrowUpRight
+                      size={18}
+                      className="shrink-0 text-[#ff5230] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
                   </p>
                 </a>
               ))}
