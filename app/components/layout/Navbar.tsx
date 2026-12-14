@@ -418,9 +418,11 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
         >
           <DesktopNavigation instant={simple} user={user} />
           <div className="nav-divider ml-1 flex shrink-0 items-center gap-1 border-l border-white/10 pl-2">
-            <AnnouncementNotifications />
             {loading ? null : user ? (
-              <ProfileButton user={user} />
+              <>
+                <AnnouncementNotifications />
+                <ProfileButton user={user} />
+              </>
             ) : (
               <>
                 <NavLink
@@ -452,7 +454,7 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
           <Brand compact />
         </a>
         <div className="pointer-events-auto flex items-center gap-1">
-          <AnnouncementNotifications />
+          {!loading && user && <AnnouncementNotifications />}
           <button
             type="button"
             aria-label={
