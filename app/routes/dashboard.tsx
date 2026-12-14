@@ -17,6 +17,7 @@ export default function Dashboard() {
   const [signingOut, setSigningOut] = useState(false);
   const [summary, setSummary] = useState<PracticeSummary>({ totalSessions: 0, sessionsThisWeek: 0, activeDays: 0 });
   const [photoURL, setPhotoURL] = useState<string | null>(null);
+  const [canManageAnnouncements, setCanManageAnnouncements] = useState(false);
   const [dashboardError, setDashboardError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
 
@@ -32,6 +33,9 @@ export default function Dashboard() {
         if (!active) return;
         setSummary(practice);
         setPhotoURL((profile?.photoURL as string | null) ?? user.photoURL);
+        setCanManageAnnouncements(
+          profile?.role === "admin" || profile?.role === "super_admin",
+        );
       })
       .catch(() => { if (active) setDashboardError("We couldn't load your saved progress. Check your API and MySQL connection."); });
     return () => { active = false; };
@@ -85,6 +89,11 @@ export default function Dashboard() {
           <div className="dashboard-actions">
             <a className="auth-submit" href="/booth">Practice in the Speaker Booth <ArrowUpRight size={17} /></a>
             <a className="dashboard-secondary-link" href="/streak-arena">View Streak Arena</a>
+            {canManageAnnouncements && (
+              <a className="dashboard-secondary-link" href="/admin/announcements">
+                Manage announcements
+              </a>
+            )}
           </div>
           <p className="dashboard-subtle">Your progress and profile are saved to your InteractUp account.</p>
         </section>
