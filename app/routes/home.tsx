@@ -10,7 +10,7 @@ import { CommunityTestimonialsSection } from "../components/home/CommunityTestim
 import { StartupLaunchpadSection } from "../components/home/StartupLaunchpadSection";
 import { MindNutrientsSection } from "../components/home/MindNutrientsSection";
 import { QuickDock } from "../components/nicecrate/QuickDock";
-import StackScrollReveal from "../components/home/EverydayMove";
+import EverydayMove from "../components/home/EverydayMove";
 
 export function meta({ }: Route.MetaArgs) {
   return [
@@ -29,14 +29,14 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      {/* <QuickDock /> */}
+      <QuickDock />
       <main className="home-main">
         <HeroSection />
         <ImpactGrowthSection />
         <GoodwillFoundationsSection />
         <UniversityImmersionSection />
         <StartupLaunchpadSection />
-        <StackScrollReveal />
+        <EverydayMove />
         <MindNutrientsSection />
         <CommunityTestimonialsSection />
       </main>
