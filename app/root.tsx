@@ -12,6 +12,7 @@ import type { Route } from "./+types/root";
 import "./app.css";
 import { logUserActivity } from "./lib/firebase";
 import { PageTransition } from "./components/ui/PageTransition";
+import { Preloader } from "./components/ui/Preloader";
 import { useFirebaseAuth } from "./lib/useFirebaseAuth";
 
 function ActivityTracker() {
@@ -85,6 +86,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <>
+      <Preloader />
       <ActivityTracker />
       <PageTransition />
       <Outlet />
