@@ -39,17 +39,21 @@ export function getFirebaseStorage() {
 
 const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000/api/v1").replace(/\/$/, "");
 
-async function backendRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const user = getFirebaseAuth().currentUser;
-  if (!user) throw new Error("auth/invalid-credential");
-  const token = await user.getIdToken();
+async function backendRequest<T>(
+  path: string,
+  init: RequestInit = {},
+  authenticated = true,
+): Promise<T> {
+  const headers = new Headers(init.headers);
+  headers.set("Content-Type", "application/json");
+  if (authenticated) {
+    const user = getFirebaseAuth().currentUser;
+    if (!user) throw new Error("auth/invalid-credential");
+    headers.set("Authorization", `Bearer ${await user.getIdToken()}`);
+  }
   const response = await fetch(`${API_BASE}${path}`, {
     ...init,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-      ...init.headers,
-    },
+    headers,
   });
   const result = await response.json().catch(() => null) as {
     success?: boolean;
@@ -176,6 +180,61 @@ export async function getStreakSummary(uid: string) {
 export async function getMemberProfile(uid: string) {
   void uid;
   return backendRequest<Record<string, unknown>>("/me");
+}
+
+export type AnnouncementStatus = "draft" | "published" | "completed" | "cancelled";
+
+export type Announcement = {
+  id: string;
+  title: string;
+  slug: string;
+  details: string;
+  softSkillFocus: string;
+  status: AnnouncementStatus;
+  actionLabel: string | null;
+  actionUrl: string | null;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type AnnouncementInput = {
+  title: string;
+  details: string;
+  softSkillFocus: string;
+  status: AnnouncementStatus;
+  actionLabel: string;
+  actionUrl: string;
+};
+
+export function getAnnouncements() {
+  return backendRequest<Announcement[]>("/announcements", {}, false);
+}
+
+export function getAnnouncement(slug: string) {
+  return backendRequest<Announcement>(
+    `/announcements/${encodeURIComponent(slug)}`,
+    {},
+    false,
+  );
+}
+
+export function getAdminAnnouncements() {
+  return backendRequest<Announcement[]>("/admin/announcements");
+}
+
+export function createAnnouncement(input: AnnouncementInput) {
+  return backendRequest<Announcement>("/admin/announcements", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export function updateAnnouncement(id: string, input: AnnouncementInput) {
+  return backendRequest<Announcement>(`/admin/announcements/${encodeURIComponent(id)}`, {
+    method: "PUT",
+    body: JSON.stringify(input),
+  });
 }
 
 export async function uploadProfilePhoto(uid: string, file: File) {
