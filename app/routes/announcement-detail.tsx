@@ -220,7 +220,7 @@ export default function AnnouncementDetailPage() {
                     <li key={related.id}>
                       <a
                         href={`/announcements/${encodeURIComponent(related.slug)}`}
-                        className="block rounded-2xl border border-black/10 p-4 text-inherit no-underline transition-colors hover:border-black/25 hover:bg-black/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a574f4]"
+                        className="block rounded-2xl border border-black/10 p-4 text-inherit no-underline transition-colors hover:border-black/25 hover:bg-black/2.5 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#a574f4]"
                       >
                         <span className="font-mono-nc text-[10px] uppercase tracking-widest text-red-500">
                           {announcementStatusLabels[related.status]}
