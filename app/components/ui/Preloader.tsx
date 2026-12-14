@@ -69,7 +69,7 @@ export function Preloader() {
       role="status"
       aria-live="polite"
       aria-label="Loading InteractUp"
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0a0a0a] transition-opacity duration-400 ease-out ${
+      className={`fixed inset-0 z-9999 flex flex-col items-center justify-center bg-[#0a0a0a] transition-opacity duration-400 ease-out ${
         fading ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
