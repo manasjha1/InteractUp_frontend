@@ -51,7 +51,7 @@ export function AnnouncementNotifications() {
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={openDrawer}
-        className="pointer-events-auto relative grid size-10 place-items-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a574f4]"
+        className="pointer-events-auto relative grid size-10 place-items-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a574f4]"
       >
         <Bell size={18} aria-hidden="true" />
         {announcements.length > 0 && (
@@ -67,7 +67,7 @@ export function AnnouncementNotifications() {
             open ? (
               <div
                 role="status"
-                className="fixed inset-y-0 right-0 z-[51] w-[min(90vw,24rem)] bg-white p-6 text-sm text-black shadow-2xl"
+                className="fixed inset-y-0 right-0 z-51 w-[min(90vw,24rem)] bg-white p-6 text-sm text-black shadow-2xl"
               >
                 Loading announcements…
               </div>
