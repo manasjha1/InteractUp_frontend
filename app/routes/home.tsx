@@ -10,7 +10,7 @@ import { CommunityTestimonialsSection } from "../components/home/CommunityTestim
 import { StartupLaunchpadSection } from "../components/home/StartupLaunchpadSection";
 import { MindNutrientsSection } from "../components/home/MindNutrientsSection";
 import { QuickDock } from "../components/nicecrate/QuickDock";
-import StackScrollReveal from "../components/stack-scroll-reveal";
+import StackScrollReveal from "../components/home/EverydayMove";
 
 export function meta({ }: Route.MetaArgs) {
   return [
