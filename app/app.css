@@ -7804,7 +7804,8 @@ button:focus-visible {
   color: #fff !important;
 }
 
-.launchpad-story-section-startup .launchpad-story-card :is(h3, p, span) {
+.launchpad-story-section-startup .launchpad-story-card :is(h3, p),
+.launchpad-story-section-startup .launchpad-story-card > span {
   color: #fff !important;
 }
 
