@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router";
 import { Navbar } from "~/components/layout/Navbar";
 import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 import {
+  announcementStatusLabels,
   getAnnouncement,
   type Announcement,
 } from "~/lib/firebase";
@@ -84,7 +85,7 @@ export default function AnnouncementDetailPage() {
           ) : announcement ? (
             <div className="mt-8 rounded-[28px] border border-black/10 bg-white p-6 shadow-[0_18px_50px_rgba(0,0,0,0.06)] sm:p-10">
               <span className="inline-flex rounded-full bg-[#a574f4]/10 px-3 py-1 font-mono-nc text-[10px] uppercase tracking-widest text-[#7b4bd0]">
-                {announcement.status}
+                {announcementStatusLabels[announcement.status]}
               </span>
               <h1 className="mb-0 mt-5 text-4xl font-semibold tracking-tighter sm:text-5xl">
                 {announcement.title}
