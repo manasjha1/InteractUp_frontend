@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { Navbar } from "~/components/layout/Navbar";
+import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 import {
   getAnnouncement,
   type Announcement,
@@ -13,11 +14,21 @@ export function meta() {
 
 export default function AnnouncementDetailPage() {
   const { slug } = useParams();
+  const { user, loading: authLoading } = useFirebaseAuth();
+  const navigate = useNavigate();
   const [announcement, setAnnouncement] = useState<Announcement | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (authLoading) return;
+    if (!user) {
+      const path = `/announcements/${encodeURIComponent(slug ?? "")}`;
+      navigate(`/login?redirect=${encodeURIComponent(path)}`, {
+        replace: true,
+      });
+      return;
+    }
     if (!slug) {
       setError("Announcement not found.");
       setLoading(false);
@@ -46,7 +57,7 @@ export default function AnnouncementDetailPage() {
     return () => {
       active = false;
     };
-  }, [slug]);
+  }, [authLoading, navigate, slug, user]);
 
   return (
     <>
@@ -61,9 +72,9 @@ export default function AnnouncementDetailPage() {
             All announcements
           </a>
 
-          {loading ? (
+          {authLoading || !user || loading ? (
             <p role="status" className="mt-10 text-sm text-black/60">
-              Loading announcement…
+              {authLoading || !user ? "Checking your account…" : "Loading announcement…"}
             </p>
           ) : error ? (
             <div className="mt-10 rounded-3xl border border-black/10 bg-white p-8">
