@@ -42,15 +42,12 @@ const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000/api/v1"
 async function backendRequest<T>(
   path: string,
   init: RequestInit = {},
-  authenticated = true,
 ): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set("Content-Type", "application/json");
-  if (authenticated) {
-    const user = getFirebaseAuth().currentUser;
-    if (!user) throw new Error("auth/invalid-credential");
-    headers.set("Authorization", `Bearer ${await user.getIdToken()}`);
-  }
+  const user = getFirebaseAuth().currentUser;
+  if (!user) throw new Error("auth/invalid-credential");
+  headers.set("Authorization", `Bearer ${await user.getIdToken()}`);
   const response = await fetch(`${API_BASE}${path}`, {
     ...init,
     headers,
@@ -208,15 +205,11 @@ export type AnnouncementInput = {
 };
 
 export function getAnnouncements() {
-  return backendRequest<Announcement[]>("/announcements", {}, false);
+  return backendRequest<Announcement[]>("/announcements");
 }
 
 export function getAnnouncement(slug: string) {
-  return backendRequest<Announcement>(
-    `/announcements/${encodeURIComponent(slug)}`,
-    {},
-    false,
-  );
+  return backendRequest<Announcement>(`/announcements/${encodeURIComponent(slug)}`);
 }
 
 export function getAdminAnnouncements() {
