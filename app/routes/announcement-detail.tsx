@@ -6,6 +6,7 @@ import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 import {
   announcementStatusLabels,
   getAnnouncement,
+  getAnnouncements,
   type Announcement,
 } from "~/lib/firebase";
 import { InkButton } from "~/components/ui/InkButton";
@@ -15,6 +16,31 @@ function getSoftSkillItems(value: string) {
     .split(/\s+-\s+|\r?\n/)
     .map((skill) => skill.replace(/^\s*[-•]\s*/, "").trim())
     .filter(Boolean);
+}
+
+function getRelatedAnnouncements(
+  current: Announcement,
+  candidates: Announcement[],
+) {
+  const currentSkills = new Set(
+    getSoftSkillItems(current.softSkillFocus).map((skill) => skill.toLowerCase()),
+  );
+
+  return candidates
+    .filter((candidate) => candidate.slug !== current.slug)
+    .map((candidate, index) => ({
+      candidate,
+      index,
+      sharedSkills: getSoftSkillItems(candidate.softSkillFocus).filter((skill) =>
+        currentSkills.has(skill.toLowerCase()),
+      ).length,
+    }))
+    .sort(
+      (left, right) =>
+        right.sharedSkills - left.sharedSkills || left.index - right.index,
+    )
+    .slice(0, 4)
+    .map(({ candidate }) => candidate);
 }
 
 export function meta() {
@@ -28,6 +54,9 @@ export default function AnnouncementDetailPage() {
   const [announcement, setAnnouncement] = useState<Announcement | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [relatedAnnouncements, setRelatedAnnouncements] = useState<Announcement[]>([]);
+  const [relatedLoading, setRelatedLoading] = useState(false);
+  const [relatedError, setRelatedError] = useState<string | null>(null);
 
   useEffect(() => {
     if (authLoading) return;
@@ -47,9 +76,29 @@ export default function AnnouncementDetailPage() {
     let active = true;
     setLoading(true);
     setError(null);
+    setRelatedAnnouncements([]);
+    setRelatedLoading(true);
+    setRelatedError(null);
     void getAnnouncement(slug)
       .then((item) => {
-        if (active) setAnnouncement(item);
+        if (!active) return;
+        setAnnouncement(item);
+        void getAnnouncements()
+          .then((items) => {
+            if (active) setRelatedAnnouncements(getRelatedAnnouncements(item, items));
+          })
+          .catch((caughtError: unknown) => {
+            if (active) {
+              setRelatedError(
+                caughtError instanceof Error
+                  ? caughtError.message
+                  : "Related announcements could not be loaded.",
+              );
+            }
+          })
+          .finally(() => {
+            if (active) setRelatedLoading(false);
+          });
       })
       .catch((caughtError: unknown) => {
         if (active) {
@@ -59,6 +108,7 @@ export default function AnnouncementDetailPage() {
               : "Announcement could not be loaded.",
           );
         }
+        if (active) setRelatedLoading(false);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -72,7 +122,8 @@ export default function AnnouncementDetailPage() {
     <>
       <Navbar />
       <main className="min-h-screen px-5 pb-20 pt-28 text-black sm:px-8">
-        <article className="mx-auto max-w-3xl">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+          <article className="max-w-3xl">
           <a
             href="/announcements"
             className="inline-flex items-center gap-2 text-sm text-black/60 no-underline transition-colors hover:text-black"
@@ -139,7 +190,55 @@ export default function AnnouncementDetailPage() {
               )}
             </div>
           ) : null}
-        </article>
+          </article>
+          {announcement && !loading && !error && (
+            <aside
+              aria-labelledby="related-announcements-title"
+              className="mt-8 lg:sticky lg:top-28"
+            >
+              <h2
+                id="related-announcements-title"
+                className="m-0 text-lg font-semibold tracking-tight"
+              >
+                Related announcements
+              </h2>
+              {relatedLoading ? (
+                <p className="mt-4 text-sm text-black/60" role="status">
+                  Finding related announcements…
+                </p>
+              ) : relatedError ? (
+                <p className="mt-4 text-sm text-red-700" role="alert">
+                  {relatedError}
+                </p>
+              ) : relatedAnnouncements.length === 0 ? (
+                <p className="mt-4 text-sm text-black/60">
+                  No other announcements yet.
+                </p>
+              ) : (
+                <ul className="mt-4 grid list-none gap-3 p-0">
+                  {relatedAnnouncements.map((related) => (
+                    <li key={related.id}>
+                      <a
+                        href={`/announcements/${encodeURIComponent(related.slug)}`}
+                        className="block rounded-2xl border border-black/10 p-4 text-inherit no-underline transition-colors hover:border-black/25 hover:bg-black/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a574f4]"
+                      >
+                        <span className="font-mono-nc text-[10px] uppercase tracking-widest text-red-500">
+                          {announcementStatusLabels[related.status]}
+                        </span>
+                        <h3 className="mb-0 mt-2 text-base font-semibold leading-snug">
+                          {related.title}
+                        </h3>
+                        <p className="mb-0 mt-2 line-clamp-2 text-sm leading-relaxed text-black/60">
+                          {related.details}
+                        </p>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </aside>
+          )}
+        </div>
       </main>
     </>
   );
