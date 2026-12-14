@@ -7,7 +7,10 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "~/components/ui/drawer";
-import type { Announcement } from "~/lib/firebase";
+import {
+  announcementStatusLabels,
+  type Announcement,
+} from "~/lib/firebase";
 
 export function AnnouncementDrawerContent({
   open,
@@ -81,7 +84,7 @@ export function AnnouncementDrawerContent({
                           {announcement.title}
                         </span>
                         <span className="mt-1 block text-xs capitalize text-black/55">
-                          {announcement.status}
+                          {announcementStatusLabels[announcement.status]}
                         </span>
                       </span>
                       <ArrowRight
