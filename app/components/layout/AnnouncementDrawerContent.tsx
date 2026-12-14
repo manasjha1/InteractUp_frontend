@@ -77,7 +77,7 @@ export function AnnouncementDrawerContent({
                     <a
                       href={`/announcements/${encodeURIComponent(announcement.slug)}`}
                       onClick={() => onOpenChange(false)}
-                      className="flex items-start justify-between gap-3 border-b border-black/5 px-1 py-4 text-inherit no-underline transition-colors last:border-b-0 hover:text-[#ff5230] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a574f4]"
+                      className="flex items-start justify-between gap-3 border-b border-black/5 px-1 py-4 text-inherit no-underline transition-colors last:border-b-0 hover:text-[#ff5230] focus-visible:outline focus-visible:outline-[#a574f4]"
                     >
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold">
