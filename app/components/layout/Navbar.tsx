@@ -10,6 +10,7 @@ import {
 } from "~/lib/gsap";
 import { InkButton } from "../ui/InkButton";
 import { BrandLogo } from "~/components/ui/BrandLogo";
+import { AnnouncementNotifications } from "./AnnouncementNotifications";
 import { useFirebaseAuth } from "~/lib/useFirebaseAuth";
 import { getFirebaseErrorMessage, logout } from "~/lib/firebase";
 
@@ -417,6 +418,7 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
         >
           <DesktopNavigation instant={simple} user={user} />
           <div className="nav-divider ml-1 flex shrink-0 items-center gap-1 border-l border-white/10 pl-2">
+            <AnnouncementNotifications />
             {loading ? null : user ? (
               <ProfileButton user={user} />
             ) : (
@@ -449,18 +451,21 @@ export function Navbar({ simple = false }: { simple?: boolean } = {}) {
         >
           <Brand compact />
         </a>
-        <button
-          type="button"
-          aria-label={
-            menuOpen ? "Close navigation menu" : "Open navigation menu"
-          }
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((isOpen) => !isOpen)}
-          className="nav-menu-trigger pointer-events-auto grid h-12 w-12 place-items-center rounded-b-[20px] bg-[#0a0a0a] text-white"
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="pointer-events-auto flex items-center gap-1">
+          <AnnouncementNotifications />
+          <button
+            type="button"
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((isOpen) => !isOpen)}
+            className="nav-menu-trigger grid h-12 w-12 place-items-center rounded-b-[20px] bg-[#0a0a0a] text-white"
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
       <MobileNavigation
