@@ -70,10 +70,10 @@ export default function AnnouncementsPage() {
             Back to InteractUp
           </a>
           <header className="mb-9 mt-8 max-w-2xl">
-            <p className="m-0 font-mono-nc text-xs uppercase tracking-[0.18em] text-[#a574f4]">
+            <p className="m-0 font-mono-nc font-medium text-xs uppercase tracking-[0.18em] text-[#eb6f23]">
               InteractUp updates
             </p>
-            <h1 className="m-0 mt-3 text-4xl font-semibold tracking-tighter sm:text-6xl">
+            <h1 className="m-0 mt-3 text-3xl md:text-4xl lg:text-5xl font-medium tracking-tighter">
               Announcements
             </h1>
             <p className="mb-0 mt-4 text-base leading-relaxed text-black/60">
@@ -89,18 +89,18 @@ export default function AnnouncementsPage() {
           ) : error ? (
             <p role="alert" className="text-sm text-red-700">{error}</p>
           ) : announcements.length === 0 ? (
-            <div className="rounded-3xl border border-black/10 bg-white p-8 text-sm text-black/60">
+            <div className="rounded-3xl border border-black/10 bg-transparent p-8 text-sm text-black/60">
               No announcements have been posted yet. Check back soon.
             </div>
           ) : (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 grid-cols-1">
               {announcements.map((announcement) => (
                 <a
                   key={announcement.id}
                   href={`/announcements/${encodeURIComponent(announcement.slug)}`}
-                  className="group rounded-3xl border border-black/10 bg-white p-6 text-inherit no-underline shadow-[0_12px_35px_rgba(0,0,0,0.04)] transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#a574f4]"
+                  className="group rounded-3xl  bg-transparent p-6 text-inherit no-underline transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#a574f4]"
                 >
-                  <span className="flex items-baseline justify-end gap-1 rounded-full bg-red-500/10 px-3 py-1 font-mono-nc font-medium text-[10px] uppercase tracking-widest text-red-500">
+                  <span className="flex items-center justify-end gap-1 rounded-full px-3 py-1 font-mono-nc font-medium text-[10px] uppercase tracking-widest text-red-500">
                     <Dot className="size-10 text-red-500" /> {announcementStatusLabels[announcement.status]}
                   </span>
                   <h2 className="mb-0 mt-5 text-2xl font-semibold tracking-tight">
